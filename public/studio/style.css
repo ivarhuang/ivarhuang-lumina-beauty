@@ -23,6 +23,7 @@
 @media(max-width:700px){#firmwareList .firmwareChoice{padding:14px!important;gap:11px}}
 
 /* Main-site integration: keep Studio's internal home tab and add a separate brand-home link. */
+body{overflow-x:hidden}
 .topActions{display:flex;align-items:center;gap:16px}
 .siteHomeLink{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:10px 15px;border:1px solid #ffffff24;border-radius:12px;color:#f5f2f7;text-decoration:none;font-size:13px;font-weight:650;white-space:nowrap;transition:background .15s,border-color .15s}
 .siteHomeLink:hover{background:#ffffff0d;border-color:#e6aec980}
