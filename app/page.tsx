@@ -576,6 +576,7 @@ export default function Home() {
             <a href="#technology">EXPERIENCE</a>
             <a href="#about">ABOUT</a>
             <a href="#shop">SHOP</a>
+            <a href="/studio/index.html">STUDIO</a>
           </nav>
 
         </section>
@@ -615,6 +616,7 @@ export default function Home() {
               <a href="#technology">EXPERIENCE</a>
               <a href="#about">ABOUT</a>
               <a href="#shop">SHOP</a>
+              <a href="/studio/index.html">STUDIO</a>
             </nav>
           </div>
 
@@ -881,6 +883,7 @@ export default function Home() {
               <a href="#technology">EXPERIENCE</a>
               <a href="#about">ABOUT</a>
               <a href="#shop">SHOP</a>
+              <a href="/studio/index.html">STUDIO</a>
             </nav>
           </div>
 
@@ -998,6 +1001,7 @@ export default function Home() {
               <a href="#technology">EXPERIENCE</a>
               <a href="#about">ABOUT</a>
               <a href="#shop">SHOP</a>
+              <a href="/studio/index.html">STUDIO</a>
             </nav>
           </div>
 
@@ -1081,6 +1085,7 @@ export default function Home() {
               <a href="#technology">EXPERIENCE</a>
               <a href="#about">ABOUT</a>
               <a href="#shop">SHOP</a>
+              <a href="/studio/index.html">STUDIO</a>
             </nav>
           </div>
 
@@ -2913,7 +2918,7 @@ export default function Home() {
 
         /* ==================================================
            MOBILE ONLY: COMPACT TOP NAV
-           HOME | PRODUCT | TECHNOLOGY | ABOUT | SHOP
+           HOME | PRODUCT | TECHNOLOGY | ABOUT | SHOP | STUDIO
            Desktop / tablet remain unchanged.
         ================================================== */
         @media (max-width: 700px) {
