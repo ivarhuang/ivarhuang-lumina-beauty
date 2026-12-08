@@ -194,4 +194,4 @@ await Promise.all([
   writeFile(new URL("regions.json", OUTPUT_DIR), `${JSON.stringify(regionData, null, 2)}\n`),
 ]);
 
-console.log(`Generated ${kols.length} demo KOL profiles and ${presets.length} display-only presets with seed ${SEED}.`);
+console.log(`Generated ${kols.length} demo KOL profiles with seed ${SEED}.`);

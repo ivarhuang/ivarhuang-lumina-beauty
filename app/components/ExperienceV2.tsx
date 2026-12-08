@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { geoContains } from "d3-geo";
 import Image from "next/image";
 import * as THREE from "three";
@@ -8,18 +8,18 @@ import { feature } from "topojson-client";
 import landTopology from "world-atlas/land-110m.json";
 import kolData from "@/public/experience/data/kol.json";
 import presetData from "@/public/experience/data/presets.json";
-import regionData from "@/public/experience/data/regions.json";
+import { countryLabel, placeKols, type LatLon } from "./kolPlacement";
+import { buildPresetLibrary, type Preset } from "./presetGenerator";
 import styles from "./ExperienceV2.module.css";
 
-type RegionCode = "TW" | "CN" | "JP";
+/** ISO 3166-1 alpha-2 country code, e.g. "TW". */
+type CountryCode = string;
 
 type Kol = {
   id: string;
-  region: RegionCode;
-  regionLabel: string;
-  city: string;
-  latitude: number;
-  longitude: number;
+  region: CountryCode;
+  regionLabel?: string;
+  city?: string;
   name: string;
   profession: string;
   bio: string;
@@ -28,47 +28,48 @@ type Kol = {
   presetIds: string[];
   isDemo: boolean;
   isPlaceholder: boolean;
+  /** "official" = only show uploaded official presets, never generate Demo ones. */
+  presetMode?: "auto" | "official";
 };
 
-type PresetStep = {
-  mode: number;
-  function: string;
-  level: number;
-  heat: boolean;
-  nir: boolean;
-  red: number;
-  yellow: number;
-  blue: number;
-  brightness: number;
-  display: number;
-  displayLabel: string;
-  duration: number;
-};
+type Region = { code: CountryCode; label: string; count: number };
 
-type Preset = {
-  id: string;
-  kolId: string;
-  name: string;
-  sourceSchema: string;
-  validationStatus: string;
-  deviceTransferEnabled: false;
-  totalDuration: number;
-  steps: PresetStep[];
-};
-
-type Region = {
-  code: RegionCode;
-  label: string;
-  count: number;
-  camera: { latitude: number; longitude: number };
-};
-
-const KOLS = kolData as Kol[];
-const PRESETS = presetData as Preset[];
-const REGIONS = regionData as Region[];
+const BASE_KOLS = kolData as unknown as Kol[];
+// presets.json holds official presets only; they always win over generated ones.
+const OFFICIAL_PRESETS = (presetData as unknown as Preset[]).filter(
+  (preset) => preset.source === "official",
+);
 
 const padTime = (seconds: number) =>
   `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+
+const kolPlace = (kol: Kol) => kol.city ?? countryLabel(kol.region);
+
+/**
+ * Test data for checking dot spread and zoom, e.g. `?kolTest=TW:200,SG:50`.
+ * Generates that many Demo creators per country, reusing existing avatars. Only active when the query parameter is present.
+ */
+function buildTestKols(spec: string): Kol[] {
+  const result: Kol[] = [];
+  for (const part of spec.split(",")) {
+    const [rawCode, rawCount] = part.split(":");
+    const code = rawCode?.trim().toUpperCase();
+    const count = Math.min(500, Math.max(0, Number(rawCount) || 0));
+    if (!code || !count) continue;
+    for (let index = 0; index < count; index += 1) {
+      const source = BASE_KOLS[index % BASE_KOLS.length];
+      result.push({
+        ...source,
+        id: `TEST_${code}_${String(index + 1).padStart(3, "0")}`,
+        region: code,
+        regionLabel: countryLabel(code),
+        city: undefined,
+        name: `Test Creator ${index + 1}`,
+      });
+    }
+  }
+  return result;
+}
 
 function latLonVector(latitude: number, longitude: number, radius = 1) {
   const lat = THREE.MathUtils.degToRad(latitude);
@@ -111,29 +112,72 @@ const MOBILE_GLOBE_BREAKPOINT = 700;
 const DESKTOP_CAMERA_DISTANCE = 3.1;
 const GLOBE_FIT_RADIUS = 1.1;
 const GLOBE_FIT_MARGIN = 1.04;
+const BASE_FOV = 38;
+const LAND_POINT_SIZE = 0.018;
+
+/* ---------- Adaptive zoom ----------
+ * Zoom narrows the camera's field of view. For the active country it is the
+ * smallest zoom at which the closest two dots are TARGET_DOT_SPACING px apart,
+ * but never so much that the country's dots leave the view, and never beyond
+ * MAX_ZOOM. The same rule applies to every country and every KOL count: more
+ * KOLs means a smaller nearest-neighbour distance, so more zoom.
+ */
+const TARGET_DOT_SPACING = 22; // px between the two closest dot centres
+const MIN_DOT_SEPARATION = 13; // px; closer dots are spread apart on screen
+const COUNTRY_FIT = 0.44; // country dots stay within 44% of the short side from centre
+const MAX_ZOOM = 120;
+
+type CountryView = {
+  center: LatLon;
+  /** Unit vector of the view centre. */
+  centerVector: THREE.Vector3;
+  /** Smallest great-circle distance between two dots (radians). */
+  minSpacing: number;
+  /** Angular distance of every dot from the centre (radians). */
+  angles: number[];
+};
+
+function computeCountryView(points: LatLon[]): CountryView | null {
+  if (!points.length) return null;
+  const vectors = points.map((point) => latLonVector(point.latitude, point.longitude));
+  const centerVector = vectors
+    .reduce((sum, vector) => sum.add(vector), new THREE.Vector3())
+    .normalize();
+  const center = {
+    latitude: THREE.MathUtils.radToDeg(Math.asin(THREE.MathUtils.clamp(centerVector.y, -1, 1))),
+    longitude: THREE.MathUtils.radToDeg(Math.atan2(centerVector.x, centerVector.z)),
+  };
+  let minSpacing = Number.POSITIVE_INFINITY;
+  for (let i = 0; i < vectors.length; i += 1) {
+    for (let j = 0; j < i; j += 1) {
+      const angle = vectors[i].angleTo(vectors[j]);
+      if (angle < minSpacing) minSpacing = angle;
+    }
+  }
+  const angles = vectors.map((vector) => vector.angleTo(centerVector));
+  return { center, centerVector, minSpacing, angles };
+}
 
 function Globe3D({
+  kols,
+  positions,
   selectedId,
   activeRegion,
-  focus,
-  focusRevision,
   onSelect,
   onClearSelection,
 }: {
+  kols: Kol[];
+  positions: Map<string, LatLon> | null;
   selectedId: string | null;
-  activeRegion: RegionCode;
-  focus: Region["camera"];
-  focusRevision: number;
+  activeRegion: CountryCode;
   onSelect: (kol: Kol) => void;
   onClearSelection: () => void;
 }) {
   const hostRef = useRef<HTMLDivElement>(null);
   const markerRefs = useRef(new Map<string, HTMLButtonElement>());
   const avatarPinRef = useRef<HTMLButtonElement>(null);
-  const rotationTarget = useRef({
-    x: THREE.MathUtils.degToRad(focus.latitude),
-    y: THREE.MathUtils.degToRad(-focus.longitude),
-  });
+  const kolsRef = useRef(kols);
+  const positionsRef = useRef(positions);
   const activeRegionRef = useRef(activeRegion);
   const selectedIdRef = useRef(selectedId);
   const hoveredIdRef = useRef<string | null>(null);
@@ -141,20 +185,18 @@ function Globe3D({
   const paused = useRef(false);
 
   useEffect(() => {
+    kolsRef.current = kols;
+    positionsRef.current = positions;
     activeRegionRef.current = activeRegion;
     selectedIdRef.current = selectedId;
-    rotationTarget.current = {
-      x: THREE.MathUtils.degToRad(focus.latitude),
-      y: THREE.MathUtils.degToRad(-focus.longitude),
-    };
-  }, [activeRegion, focus.latitude, focus.longitude, focusRevision, selectedId]);
+  }, [kols, positions, activeRegion, selectedId]);
 
   useEffect(() => {
     const host = hostRef.current;
     if (!host) return;
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+    const camera = new THREE.PerspectiveCamera(BASE_FOV, 1, 0.1, 100);
     camera.position.set(0, 0.05, DESKTOP_CAMERA_DISTANCE);
 
     const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
@@ -163,8 +205,9 @@ function Globe3D({
     renderer.domElement.setAttribute("aria-hidden", "true");
     host.prepend(renderer.domElement);
 
+    const rotationTarget = { x: 0.42, y: -2.1 };
     const globe = new THREE.Group();
-    globe.rotation.set(rotationTarget.current.x, rotationTarget.current.y, 0);
+    globe.rotation.set(rotationTarget.x, rotationTarget.y, 0);
     scene.add(globe);
 
     const ocean = new THREE.Mesh(
@@ -185,7 +228,7 @@ function Globe3D({
     );
     const landMaterial = new THREE.PointsMaterial({
       color: 0xffffff,
-      size: 0.018,
+      size: LAND_POINT_SIZE,
       transparent: true,
       opacity: 0.54,
       sizeAttenuation: true,
@@ -220,7 +263,46 @@ function Globe3D({
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     );
+    const baseTan = Math.tan(THREE.MathUtils.degToRad(BASE_FOV / 2));
     const size = { width: 1, height: 1 };
+    let cameraDistance = DESKTOP_CAMERA_DISTANCE;
+    // tan(fov / 2): baseTan = whole globe, smaller = zoomed in.
+    let currentTan = baseTan;
+    let targetTan = baseTan;
+    let countryView: CountryView | null = null;
+    let viewKey = "";
+
+    const computeTargetTan = () => {
+      if (!countryView) return baseTan;
+      const halfHeight = size.height / 2;
+      const surfaceDistance = cameraDistance - 1;
+      // px per radian on the globe surface at the view centre = halfHeight / (tan * surfaceDistance)
+      const spacingTan = Number.isFinite(countryView.minSpacing)
+        ? (halfHeight * countryView.minSpacing) / (surfaceDistance * TARGET_DOT_SPACING)
+        : baseTan;
+      const fitRadius = COUNTRY_FIT * Math.min(size.width, size.height);
+      let fitTan = 0;
+      for (const angle of countryView.angles) {
+        const offset = Math.sin(angle) / (cameraDistance - Math.cos(angle));
+        fitTan = Math.max(fitTan, (halfHeight * offset) / fitRadius);
+      }
+      let tan = Math.min(baseTan, spacingTan);
+      tan = Math.max(tan, fitTan, baseTan / MAX_ZOOM);
+      return Math.min(tan, baseTan);
+    };
+
+    const applyFov = () => {
+      camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(currentTan));
+      // The original slight downward camera tilt is kept at full-globe view
+      // and faded out with zoom, so the focused country stays centred.
+      const tilt = 0.05 * (cameraDistance / DESKTOP_CAMERA_DISTANCE) * (currentTan / baseTan);
+      camera.position.set(0, tilt, cameraDistance);
+      camera.lookAt(0, 0, 0);
+      camera.updateProjectionMatrix();
+      // Keep land dots at the same on-screen size at every zoom level.
+      landMaterial.size = LAND_POINT_SIZE * (currentTan / baseTan);
+    };
+
     const resize = () => {
       size.width = Math.max(1, host.clientWidth);
       size.height = Math.max(1, host.clientHeight);
@@ -230,33 +312,63 @@ function Globe3D({
       let distance = DESKTOP_CAMERA_DISTANCE;
       if (window.innerWidth <= MOBILE_GLOBE_BREAKPOINT) {
         // Fit the sphere to the narrower field of view of the real container.
-        const halfV = THREE.MathUtils.degToRad(camera.fov / 2);
+        const halfV = THREE.MathUtils.degToRad(BASE_FOV / 2);
         const halfH = Math.atan(Math.tan(halfV) * camera.aspect);
         const half = Math.min(halfV, halfH);
         distance = (GLOBE_FIT_RADIUS * GLOBE_FIT_MARGIN) / Math.sin(half);
       }
-      camera.position.set(0, 0.05 * (distance / DESKTOP_CAMERA_DISTANCE), distance);
-      camera.lookAt(0, 0, 0);
-      camera.updateProjectionMatrix();
+      cameraDistance = distance;
+      targetTan = computeTargetTan();
+      applyFov();
     };
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(host);
     resize();
 
+    const lookAt = (point: LatLon) => {
+      rotationTarget.x = THREE.MathUtils.degToRad(point.latitude);
+      // Take the short way round from the current rotation.
+      const wanted = THREE.MathUtils.degToRad(-point.longitude);
+      const turns = Math.round((globe.rotation.y - wanted) / (Math.PI * 2));
+      rotationTarget.y = wanted + turns * Math.PI * 2;
+    };
+
+    // Re-centres and re-zooms when the country, selection or dot data change.
+    const syncView = () => {
+      const positionsMap = positionsRef.current;
+      const key = `${activeRegionRef.current}|${selectedIdRef.current}|${positionsMap ? positionsMap.size : 0}|${kolsRef.current.length}`;
+      if (key === viewKey) return;
+      const regionChanged = !viewKey.startsWith(`${activeRegionRef.current}|`)
+        || viewKey.split("|").slice(2).join("|") !== key.split("|").slice(2).join("|");
+      viewKey = key;
+      if (!positionsMap) return;
+      if (regionChanged) {
+        const points = kolsRef.current
+          .filter((kol) => kol.region === activeRegionRef.current)
+          .map((kol) => positionsMap.get(kol.id))
+          .filter((point): point is LatLon => Boolean(point));
+        countryView = computeCountryView(points);
+        targetTan = computeTargetTan();
+      }
+      const selected = selectedIdRef.current ? positionsMap.get(selectedIdRef.current) : undefined;
+      if (selected) lookAt(selected);
+      else if (countryView) lookAt(countryView.center);
+    };
+
     let frame = 0;
+    let lastFrameTime = performance.now();
     const projected = new THREE.Vector3();
     const world = new THREE.Vector3();
 
-    const projectLocation = (latitude: number, longitude: number) => {
-      world.copy(latLonVector(latitude, longitude, 1.075));
+    const projectLocation = (point: LatLon) => {
+      world.copy(latLonVector(point.latitude, point.longitude, 1.0));
       world.applyMatrix4(globe.matrixWorld);
       if (world.z <= 0.08) return null;
       projected.copy(world).project(camera);
-      return {
-        x: (projected.x * 0.5 + 0.5) * size.width,
-        y: (-projected.y * 0.5 + 0.5) * size.height,
-        z: world.z,
-      };
+      const x = (projected.x * 0.5 + 0.5) * size.width;
+      const y = (-projected.y * 0.5 + 0.5) * size.height;
+      if (x < 2 || x > size.width - 2 || y < 2 || y > size.height - 2) return null;
+      return { x, y, z: world.z };
     };
 
     const setShown = (element: HTMLElement, shown: boolean) => {
@@ -276,6 +388,66 @@ function Globe3D({
       card.style.top = `${top}px`;
     };
 
+    type ScreenDot = { kol: Kol; marker: HTMLButtonElement; x: number; y: number; z: number };
+
+    /**
+     * If the zoom limit still leaves dots too close, spread them apart on
+     * screen (local expansion). Dots are never merged. Uses a spatial grid so
+     * hundreds of dots stay cheap every frame.
+     */
+    const separateDots = (dots: ScreenDot[]) => {
+      if (dots.length < 2) return;
+      const cell = MIN_DOT_SEPARATION;
+      const grid = new Map<number, number[]>();
+      const keyOf = (cx: number, cy: number) => cx * 73856093 ^ cy * 19349663;
+      for (let iteration = 0; iteration < 80; iteration += 1) {
+        grid.clear();
+        dots.forEach((dot, index) => {
+          const key = keyOf(Math.floor(dot.x / cell), Math.floor(dot.y / cell));
+          const bucket = grid.get(key);
+          if (bucket) bucket.push(index);
+          else grid.set(key, [index]);
+        });
+        let moved = false;
+        for (let i = 0; i < dots.length; i += 1) {
+          const a = dots[i];
+          const cx = Math.floor(a.x / cell);
+          const cy = Math.floor(a.y / cell);
+          for (let ox = -1; ox <= 1; ox += 1) {
+            for (let oy = -1; oy <= 1; oy += 1) {
+              const bucket = grid.get(keyOf(cx + ox, cy + oy));
+              if (!bucket) continue;
+              for (const j of bucket) {
+                if (j <= i) continue;
+                const b = dots[j];
+                let dx = b.x - a.x;
+                let dy = b.y - a.y;
+                let distance = Math.hypot(dx, dy);
+                if (distance >= MIN_DOT_SEPARATION) continue;
+                if (distance < 0.01) {
+                  const angle = ((i * 7 + j * 13) % 24) * (Math.PI / 12);
+                  dx = Math.cos(angle);
+                  dy = Math.sin(angle);
+                  distance = 1;
+                }
+                const push = (MIN_DOT_SEPARATION - distance) / 2 + 0.05;
+                const ux = dx / distance;
+                const uy = dy / distance;
+                a.x -= ux * push; a.y -= uy * push;
+                b.x += ux * push; b.y += uy * push;
+                moved = true;
+              }
+            }
+          }
+        }
+        for (const dot of dots) {
+          dot.x = THREE.MathUtils.clamp(dot.x, 6, size.width - 6);
+          dot.y = THREE.MathUtils.clamp(dot.y, 6, size.height - 6);
+        }
+        if (!moved) break;
+      }
+    };
+
     const animate = () => {
       frame = requestAnimationFrame(animate);
       // Safety net in case a ResizeObserver callback is missed (e.g. viewport
@@ -284,44 +456,73 @@ function Globe3D({
         Math.max(1, host.clientWidth) !== size.width
         || Math.max(1, host.clientHeight) !== size.height
       ) resize();
+      syncView();
+
+      const positionsMap = positionsRef.current;
       const hasSelection = selectedIdRef.current !== null;
+      const zoom = baseTan / currentTan;
       if (
         !pointer.current.dragging
         && !paused.current
         && !hasSelection
+        && zoom < 1.15
         && !prefersReducedMotion.matches
       ) {
-        rotationTarget.current.y += 0.00045;
+        rotationTarget.y += 0.00045;
       }
-      globe.rotation.x += (rotationTarget.current.x - globe.rotation.x) * 0.055;
-      globe.rotation.y += (rotationTarget.current.y - globe.rotation.y) * 0.055;
+      const now = performance.now();
+      const dt = Math.min(0.1, (now - lastFrameTime) / 1000);
+      lastFrameTime = now;
+      // Time-based easing (same feel as the original 0.055/frame at 60 fps),
+      // so the globe always settles on the country even at low frame rates.
+      const turn = 1 - Math.exp(-dt / 0.3);
+      globe.rotation.x += (rotationTarget.x - globe.rotation.x) * turn;
+      globe.rotation.y += (rotationTarget.y - globe.rotation.y) * turn;
       globe.updateMatrixWorld(true);
+      if (Math.abs(targetTan - currentTan) > currentTan * 0.0005) {
+        // Time-based ease in log space: same speed at any frame rate, and
+        // zooming in and out feel equally smooth (~0.5 s).
+        const blend = 1 - Math.exp(-dt / 0.16);
+        currentTan = Math.exp(Math.log(currentTan) + (Math.log(targetTan) - Math.log(currentTan)) * blend);
+        applyFov();
+      }
 
-      // Browse state: one dot per KOL of the active region. Selection state: no dots.
-      for (const kol of KOLS) {
+      // Browse state: one dot per KOL of the active country. Selection state: no dots.
+      const visible: ScreenDot[] = [];
+      for (const kol of kolsRef.current) {
         const marker = markerRefs.current.get(kol.id);
         if (!marker) continue;
-        const inRegion = kol.region === activeRegionRef.current;
-        const point = inRegion && !hasSelection
-          ? projectLocation(kol.latitude, kol.longitude)
+        const position = positionsMap?.get(kol.id);
+        const point = position && kol.region === activeRegionRef.current && !hasSelection
+          ? projectLocation(position)
           : null;
-        if (point) {
-          marker.style.transform = `translate3d(${point.x}px, ${point.y}px, 0) translate(-50%, -50%)`;
-          marker.style.zIndex = String(Math.round((point.z + 2) * 100));
+        if (point) visible.push({ kol, marker, ...point });
+        else {
+          setShown(marker, false);
+          marker.dataset.preview = "false";
         }
-        setShown(marker, Boolean(point));
-        const previewed = Boolean(point) && hoveredIdRef.current === kol.id;
+      }
+      separateDots(visible);
+      for (const dot of visible) {
+        const { marker } = dot;
+        dot.x = THREE.MathUtils.clamp(dot.x, 4, size.width - 4);
+        dot.y = THREE.MathUtils.clamp(dot.y, 4, size.height - 4);
+        marker.style.transform = `translate3d(${dot.x}px, ${dot.y}px, 0) translate(-50%, -50%)`;
+        marker.style.zIndex = String(Math.round((dot.z + 2) * 100));
+        setShown(marker, true);
+        const previewed = hoveredIdRef.current === dot.kol.id;
         marker.dataset.preview = previewed ? "true" : "false";
-        if (previewed && point) placeTooltip(marker, point.x, point.y);
+        if (previewed) {
+          marker.style.zIndex = "999";
+          placeTooltip(marker, dot.x, dot.y);
+        }
       }
 
-      // Selection state: a single avatar at the selected KOL's location.
+      // Selection state: a single avatar at the selected KOL's display point.
       const pin = avatarPinRef.current;
       if (pin) {
-        const kol = hasSelection
-          ? KOLS.find((item) => item.id === selectedIdRef.current)
-          : undefined;
-        const point = kol ? projectLocation(kol.latitude, kol.longitude) : null;
+        const position = hasSelection ? positionsMap?.get(selectedIdRef.current ?? "") : undefined;
+        const point = position ? projectLocation(position) : null;
         if (point) {
           pin.style.transform = `translate3d(${point.x}px, ${point.y}px, 0) translate(-50%, -50%)`;
         }
@@ -347,9 +548,11 @@ function Globe3D({
       const dy = event.clientY - pointer.current.y;
       pointer.current.x = event.clientX;
       pointer.current.y = event.clientY;
-      rotationTarget.current.y += dx * 0.006;
-      rotationTarget.current.x = THREE.MathUtils.clamp(
-        rotationTarget.current.x + dy * 0.0045,
+      // Slower rotation when zoomed in, so a drag moves the map by about the same distance.
+      const scale = currentTan / baseTan;
+      rotationTarget.y += dx * 0.006 * scale;
+      rotationTarget.x = THREE.MathUtils.clamp(
+        rotationTarget.x + dy * 0.0045 * scale,
         -1.1,
         1.1,
       );
@@ -380,13 +583,13 @@ function Globe3D({
     };
   }, []);
 
-  const selectedKol = selectedId ? KOLS.find((kol) => kol.id === selectedId) : undefined;
+  const selectedKol = selectedId ? kols.find((kol) => kol.id === selectedId) : undefined;
 
   return (
     <div
       ref={hostRef}
       className={styles.globeHost}
-      aria-label="Interactive 3D globe showing Demo creator locations in East Asia"
+      aria-label="Interactive 3D globe showing Demo creator locations"
       onPointerEnter={(event) => {
         if (event.pointerType === "mouse") paused.current = true;
       }}
@@ -396,7 +599,7 @@ function Globe3D({
       }}
     >
       <div className={styles.globeHint}>DRAG TO ROTATE · SELECT A LOCATION</div>
-      {KOLS.map((kol) => (
+      {kols.map((kol) => (
         <button
           key={kol.id}
           ref={(node) => {
@@ -408,7 +611,7 @@ function Globe3D({
           data-shown="false"
           tabIndex={kol.region === activeRegion && !selectedId ? 0 : -1}
           aria-hidden={kol.region !== activeRegion || Boolean(selectedId)}
-          aria-label={`Select ${kol.name}, Demo creator in ${kol.city}`}
+          aria-label={`Select ${kol.name}, Demo creator in ${kolPlace(kol)}`}
           onPointerEnter={() => { hoveredIdRef.current = kol.id; }}
           onPointerLeave={() => {
             if (hoveredIdRef.current === kol.id) hoveredIdRef.current = null;
@@ -425,7 +628,7 @@ function Globe3D({
           <span className={styles.markerDot} />
           <span className={styles.markerPreview}>
             <strong>{kol.name}</strong>
-            <small>{kol.city}</small>
+            <small>{countryLabel(kol.region)}</small>
           </span>
         </button>
       ))}
@@ -436,7 +639,7 @@ function Globe3D({
         data-shown="false"
         tabIndex={selectedKol ? 0 : -1}
         aria-hidden={!selectedKol}
-        aria-label={selectedKol ? `${selectedKol.name}, ${selectedKol.city}. Show all locations` : undefined}
+        aria-label={selectedKol ? `${selectedKol.name}, ${kolPlace(selectedKol)}. Show all locations` : undefined}
         onClick={onClearSelection}
       >
         {selectedKol ? (
@@ -448,34 +651,61 @@ function Globe3D({
 }
 
 export default function ExperienceV2() {
-  const [activeRegion, setActiveRegion] = useState<RegionCode>("TW");
-  // null = region browse state (dots); an id = person selection state (avatar).
+  const [kols, setKols] = useState<Kol[]>(BASE_KOLS);
+  const [placement, setPlacement] = useState<{ kols: Kol[]; positions: Map<string, LatLon> } | null>(null);
+  const regions = useMemo<Region[]>(() => {
+    const byCode = new Map<CountryCode, Region>();
+    for (const kol of kols) {
+      const region = byCode.get(kol.region)
+        ?? { code: kol.region, label: countryLabel(kol.region), count: 0 };
+      region.count += 1;
+      byCode.set(kol.region, region);
+    }
+    return [...byCode.values()];
+  }, [kols]);
+  const [activeRegion, setActiveRegion] = useState<CountryCode>(() => BASE_KOLS[0]?.region ?? "TW");
+  // null = country browse state (dots); an id = person selection state (avatar).
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  // KOL shown in the right panels. Follows the selection; on region switch it
-  // shows the new region's first creator without selecting anyone.
-  const [panelId, setPanelId] = useState(
-    () => KOLS.find((kol) => kol.region === "TW")?.id ?? KOLS[0].id,
-  );
-  const [focusPoint, setFocusPoint] = useState<Region["camera"]>(REGIONS[0].camera);
-  const [focusRevision, setFocusRevision] = useState(0);
+  // KOL shown in the right panels. Follows the selection; on country switch it
+  // shows the new country's first creator without selecting anyone.
+  const [panelId, setPanelId] = useState(() => BASE_KOLS[0]?.id ?? "");
   const [presetIndex, setPresetIndex] = useState(0);
 
-  const region = REGIONS.find((item) => item.code === activeRegion) ?? REGIONS[0];
-  const selectedKol = KOLS.find((kol) => kol.id === panelId) ?? KOLS[0];
-  const regionKols = useMemo(
-    () => KOLS.filter((kol) => kol.region === activeRegion),
-    [activeRegion],
-  );
-  const regionCounts = useMemo(() => {
-    const counts = new Map<RegionCode, number>();
-    for (const kol of KOLS) counts.set(kol.region, (counts.get(kol.region) ?? 0) + 1);
-    return counts;
+  // Optional test data (?kolTest=TW:200,SG:50) replaces the real list.
+  useEffect(() => {
+    const spec = new URLSearchParams(window.location.search).get("kolTest");
+    if (!spec) return;
+    const testKols = buildTestKols(spec);
+    if (!testKols.length) return;
+    // Deferred so the first render always matches the server-rendered page.
+    queueMicrotask(() => {
+      setKols(testKols);
+      setActiveRegion(testKols[0].region);
+      setPanelId(testKols[0].id);
+    });
   }, []);
-  const selectedPresets = useMemo(
-    () => PRESETS.filter((preset) => preset.kolId === selectedKol.id),
-    [selectedKol.id],
+
+  useEffect(() => {
+    let cancelled = false;
+    placeKols(kols).then((result) => {
+      if (!cancelled) setPlacement({ kols, positions: result });
+    });
+    return () => { cancelled = true; };
+  }, [kols]);
+
+  // Only use positions computed for the current KOL list.
+  const positions = placement?.kols === kols ? placement.positions : null;
+  const region = regions.find((item) => item.code === activeRegion) ?? regions[0];
+  const selectedKol = kols.find((kol) => kol.id === panelId) ?? kols[0];
+  const regionKols = useMemo(
+    () => kols.filter((kol) => kol.region === activeRegion),
+    [kols, activeRegion],
   );
-  const selectedPreset = selectedPresets[presetIndex] ?? selectedPresets[0];
+  // Seeded by KOL id: the same KOL always gets the same three routines.
+  const presetLibrary = useMemo(() => buildPresetLibrary(kols, OFFICIAL_PRESETS), [kols]);
+  const selectedPresets = presetLibrary.get(selectedKol.id) ?? [];
+  const selectedPreset: Preset | undefined = selectedPresets[presetIndex] ?? selectedPresets[0];
+  const toPercent = (value: number) => Math.round((value / 255) * 100);
   const railRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -486,8 +716,6 @@ export default function ExperienceV2() {
     setActiveRegion(kol.region);
     setSelectedId(kol.id);
     setPanelId(kol.id);
-    setFocusPoint({ latitude: kol.latitude, longitude: kol.longitude });
-    setFocusRevision((value) => value + 1);
     setPresetIndex(0);
   }, []);
 
@@ -495,15 +723,12 @@ export default function ExperienceV2() {
     setSelectedId(null);
   }, []);
 
-  const selectRegion = (code: RegionCode) => {
-    const first = KOLS.find((kol) => kol.region === code && !kol.isPlaceholder)
-      ?? KOLS.find((kol) => kol.region === code);
+  const selectRegion = (code: CountryCode) => {
+    const first = kols.find((kol) => kol.region === code && !kol.isPlaceholder)
+      ?? kols.find((kol) => kol.region === code);
     setActiveRegion(code);
     setSelectedId(null);
     if (first) setPanelId(first.id);
-    const nextRegion = REGIONS.find((item) => item.code === code);
-    if (nextRegion) setFocusPoint({ ...nextRegion.camera });
-    setFocusRevision((value) => value + 1);
     setPresetIndex(0);
   };
 
@@ -511,10 +736,10 @@ export default function ExperienceV2() {
     <div className={styles.root}>
       <div className={styles.globeStage}>
         <Globe3D
+          kols={kols}
+          positions={positions}
           selectedId={selectedId}
           activeRegion={activeRegion}
-          focus={focusPoint}
-          focusRevision={focusRevision}
           onSelect={selectKol}
           onClearSelection={clearSelection}
         />
@@ -546,14 +771,14 @@ export default function ExperienceV2() {
             <div className={styles.profileHeading}>
               <div>
                 <h3>{selectedKol.name}</h3>
-                <p>{selectedKol.city}, {selectedKol.region}</p>
+                <p>{kolPlace(selectedKol)}, {selectedKol.region}</p>
               </div>
               <span className={styles.demoBadge}>DEMO</span>
             </div>
             <div className={styles.tags}>
               <span>{selectedKol.profession}</span>
               <span>Skin Care</span>
-              <span>{selectedKol.regionLabel}</span>
+              <span>{selectedKol.regionLabel ?? countryLabel(selectedKol.region)}</span>
             </div>
             <p className={styles.bio}>{selectedKol.bio}</p>
             <div className={styles.preference}>
@@ -584,41 +809,58 @@ export default function ExperienceV2() {
                 </button>
               ))}
             </div>
-            <div className={styles.routineHeading}>
-              <div>
-                <h3>{selectedPreset.name}</h3>
-                <p>DEMO DISPLAY ROUTINE</p>
-              </div>
-              <strong>{padTime(selectedPreset.totalDuration)}</strong>
-            </div>
-            <div className={styles.steps}>
-              {selectedPreset.steps.map((step, index) => (
-                <div className={styles.step} key={`${selectedPreset.id}-${index}`}>
-                  <div className={styles.stepIcon}>{step.function.includes("NIR") ? "✳" : step.function.includes("Heat") ? "♨" : "◌"}</div>
-                  <div className={styles.stepBody}>
-                    <div><strong>{step.function}</strong><span>{step.level ? `LV ${step.level}` : "ASSIST"}</span></div>
-                    <div className={styles.progress}><span style={{ width: `${Math.min(100, step.duration / 1.8)}%` }} /></div>
+            {selectedPreset ? (
+              <>
+                <div className={styles.routineHeading}>
+                  <div>
+                    <h3>{selectedPreset.name}</h3>
+                    <p>{selectedPreset.source === "official" ? "OFFICIAL ROUTINE" : "DEMO DISPLAY ROUTINE"}</p>
                   </div>
-                  <strong>{padTime(step.duration)}</strong>
+                  <strong>{padTime(selectedPreset.totalDuration)}</strong>
                 </div>
-              ))}
-            </div>
-            <div className={styles.lightSettings}>
-              <span><i className={styles.redDot} />RED {selectedPreset.steps[0].red}%</span>
-              <span><i className={styles.yellowDot} />YELLOW {selectedPreset.steps[0].yellow}%</span>
-              <span><i className={styles.blueDot} />BLUE {selectedPreset.steps[0].blue}%</span>
-              <span>{selectedPreset.steps[0].displayLabel}</span>
-            </div>
+                <p className={styles.presetDescription}>{selectedPreset.description}</p>
+                <div className={styles.steps}>
+                  {selectedPreset.steps.map((step, index) => (
+                    <div className={styles.step} key={`${selectedPreset.id}-${index}`}>
+                      <div className={styles.stepIcon}>{step.function.includes("NIR") ? "✳" : step.function.includes("Heat") ? "♨" : "◌"}</div>
+                      <div className={styles.stepBody}>
+                        <div><strong>{step.function}</strong><span>{step.level ? `LV ${step.level}` : "ASSIST"}</span></div>
+                        <div className={styles.progress}><span style={{ width: `${Math.min(100, step.duration / 1.8)}%` }} /></div>
+                      </div>
+                      <strong>{padTime(step.duration)}</strong>
+                    </div>
+                  ))}
+                </div>
+                <div className={styles.lightSettings}>
+                  <span><i className={styles.redDot} />RED {toPercent(selectedPreset.steps[0].red)}%</span>
+                  <span><i className={styles.yellowDot} />YELLOW {toPercent(selectedPreset.steps[0].yellow)}%</span>
+                  <span><i className={styles.blueDot} />BLUE {toPercent(selectedPreset.steps[0].blue)}%</span>
+                  <span>{selectedPreset.steps[0].displayLabel} · {selectedPreset.steps[0].brightness}%</span>
+                </div>
+              </>
+            ) : (
+              <p className={styles.presetDescription}>No routine has been published for this creator yet.</p>
+            )}
             <button className={styles.previewOnly} type="button" disabled>
               PREVIEW ONLY · DEVICE TRANSFER DISABLED
             </button>
-            <p className={styles.schemaNote}>Uses the existing LUMINA step fields and mode enum. Demo preset has not been approved for device transfer.</p>
+            <p className={styles.schemaNote}>
+              {selectedPreset?.source === "official"
+                ? "Official preset within LUMINA A1 limits."
+                : "Auto-generated Demo routine within LUMINA A1 limits (max 180 s per step, 270 s in total). Not safety-verified, not sent to any device, and not a recommendation by this creator."}
+            </p>
           </div>
         </article>
       </div>
 
-      <div className={styles.regionTabs} role="tablist" aria-label="Creator regions">
-        {REGIONS.map((item) => (
+      <div
+        className={styles.regionTabs}
+        role="tablist"
+        aria-label="Creator regions"
+        data-many={regions.length > 4 ? "true" : "false"}
+        style={{ "--region-count": regions.length } as CSSProperties}
+      >
+        {regions.map((item) => (
           <button
             key={item.code}
             type="button"
@@ -627,20 +869,20 @@ export default function ExperienceV2() {
             className={activeRegion === item.code ? styles.regionActive : ""}
             onClick={() => selectRegion(item.code)}
           >
-            {item.label} ({regionCounts.get(item.code) ?? 0})
+            {item.label} ({item.count})
           </button>
         ))}
       </div>
 
       <div className={styles.avatarRailWrap}>
-        <span className={styles.railLabel}>{region.label} · {regionKols.length} DEMO CREATORS</span>
-        <div ref={railRef} className={styles.avatarRail} aria-label={`${region.label} Demo creator list`}>
+        <span className={styles.railLabel}>{region?.label} · {regionKols.length} DEMO CREATORS</span>
+        <div ref={railRef} className={styles.avatarRail} aria-label={`${region?.label ?? ""} Demo creator list`}>
           {regionKols.map((kol) => (
             <button
               key={kol.id}
               type="button"
               className={selectedId === kol.id ? styles.avatarSelected : ""}
-              aria-label={`Select ${kol.name}, ${kol.city}`}
+              aria-label={`Select ${kol.name}, ${kolPlace(kol)}`}
               aria-pressed={selectedId === kol.id}
               onClick={() => selectKol(kol)}
             >

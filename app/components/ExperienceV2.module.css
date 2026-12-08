@@ -150,8 +150,8 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.92);
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.16), 0 0 6px rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 0 3px rgba(255, 255, 255, 0.28);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -159,7 +159,7 @@
 .marker:focus-visible .markerDot,
 .marker[data-preview="true"] .markerDot {
   transform: scale(1.6);
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.28), 0 0 9px rgba(255, 255, 255, 0.6);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.3), 0 0 4px rgba(255, 255, 255, 0.4);
 }
 
 .marker:focus-visible {
@@ -459,6 +459,13 @@
   letter-spacing: -0.04em;
 }
 
+.presetDescription {
+  margin: 10px 0 0;
+  font-size: 10px;
+  line-height: 1.45;
+  opacity: 0.82;
+}
+
 .steps {
   display: grid;
   gap: 8px;
@@ -569,7 +576,7 @@
   position: relative;
   z-index: 6;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(var(--region-count, 3), minmax(0, 1fr));
   width: min(100%, 560px);
   min-height: 46px;
   overflow: hidden;
@@ -592,6 +599,21 @@
 
 .regionTabs button:last-child {
   border-right: 0;
+}
+
+/* More than four countries: tabs keep a readable width and scroll sideways
+   inside the bar instead of squeezing. */
+.regionTabs[data-many="true"] {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(108px, 1fr);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.regionTabs[data-many="true"] button {
+  white-space: nowrap;
+  padding: 0 12px;
 }
 
 .regionTabs .regionActive {
@@ -845,8 +867,8 @@
   }
 
   .marker {
-    width: 22px;
-    height: 22px;
+    width: 18px;
+    height: 18px;
   }
 }
 

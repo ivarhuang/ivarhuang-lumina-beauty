@@ -1,4 +1,5 @@
 import { access, readFile } from "node:fs/promises";
+import { buildPresetLibrary, presetSignature, validatePreset } from "../app/components/presetGenerator.ts";
 
 const dataUrl = new URL("../public/experience/data/", import.meta.url);
 const avatarsUrl = new URL("../public/experience/avatars/", import.meta.url);
@@ -10,10 +11,8 @@ const [kols, presets, cities] = await Promise.all([
 
 const fail = (message) => { throw new Error(message); };
 const unique = (values) => new Set(values).size === values.length;
-const allowedModes = new Set([1, 2, 3, 4, 5, 7, 8]);
 
 if (kols.length !== 60) fail(`Expected 60 KOL profiles, received ${kols.length}`);
-if (presets.length !== 180) fail(`Expected 180 presets, received ${presets.length}`);
 if (!unique(kols.map((kol) => kol.id))) fail("KOL IDs are not unique");
 if (!unique(presets.map((preset) => preset.id))) fail("Preset IDs are not unique");
 
@@ -29,26 +28,35 @@ const cityKeys = new Set(cities.map((city) => `${city.region}:${city.name}`));
 for (const kol of kols) {
   if (!kol.isDemo) fail(`${kol.id} is not marked Demo`);
   if (!cityKeys.has(`${kol.region}:${kol.city}`)) fail(`${kol.id} has an invalid city`);
-  if (kol.presetIds.length !== 3) fail(`${kol.id} must reference three presets`);
   await access(new URL(`${kol.id}.webp`, avatarsUrl));
 }
 
+// Official presets (presets.json) must pass the same firmware rules.
 for (const preset of presets) {
-  if (preset.deviceTransferEnabled !== false) fail(`${preset.id} must be display-only`);
-  if (preset.validationStatus !== "DEMO_DISPLAY_ONLY_UNVERIFIED") fail(`${preset.id} is missing the unverified label`);
-  if (!preset.steps.length) fail(`${preset.id} has no steps`);
-  const total = preset.steps.reduce((sum, step) => sum + step.duration, 0);
-  if (total !== preset.totalDuration || total > 270) fail(`${preset.id} has an invalid total duration`);
-  for (const step of preset.steps) {
-    if (!allowedModes.has(step.mode)) fail(`${preset.id} uses unsupported mode ${step.mode}`);
-    if (step.duration < 1 || step.duration > 180) fail(`${preset.id} has an invalid step duration`);
-    if (step.heat && step.nir) fail(`${preset.id} enables Heat and NIR together`);
-    if (step.mode === 8 && step.display !== 1) fail(`${preset.id} must keep NIR solid`);
-    if (step.level < 0 || step.level > 3) fail(`${preset.id} has an invalid intensity`);
-    for (const key of ["red", "yellow", "blue", "brightness"]) {
-      if (step[key] < 0 || step[key] > 100) fail(`${preset.id} has an invalid ${key} value`);
+  if (preset.source !== "official") fail(`${preset.id} in presets.json must have source "official"`);
+  const errors = validatePreset(preset);
+  if (errors.length) fail(`${preset.id}: ${errors.join("; ")}`);
+}
+
+// Generated Demo presets: three per KOL, all valid, none duplicated.
+const library = buildPresetLibrary(kols, presets);
+const signatures = new Set();
+let generated = 0;
+for (const kol of kols) {
+  const list = library.get(kol.id) ?? [];
+  const official = list.some((preset) => preset.source === "official");
+  if (official ? !list.length : list.length !== 3) fail(`${kol.id} has ${list.length} presets`);
+  for (const preset of list) {
+    const errors = validatePreset(preset);
+    if (errors.length) fail(`${preset.id}: ${errors.join("; ")}`);
+    if (preset.source === "auto-demo") {
+      generated += 1;
+      if (!preset.isDemo || preset.deviceTransferEnabled !== false) fail(`${preset.id} must be a display-only Demo`);
     }
+    const signature = presetSignature(preset.steps);
+    if (signatures.has(signature)) fail(`${preset.id} duplicates another routine`);
+    signatures.add(signature);
   }
 }
 
-console.log("Experience data valid: 60 Demo KOLs, 180 display-only presets, 60 avatars, and all schema constraints passed.");
+console.log(`Experience data valid: ${kols.length} Demo KOLs, ${presets.length} official presets, ${generated} generated Demo presets, avatars present, all firmware rules passed.`);
