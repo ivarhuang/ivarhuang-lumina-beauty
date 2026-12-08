@@ -1,14 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
-import { geoContains } from "d3-geo";
 import Image from "next/image";
 import * as THREE from "three";
-import { feature } from "topojson-client";
-import landTopology from "world-atlas/land-110m.json";
 import kolData from "@/public/experience/data/kol.json";
 import presetData from "@/public/experience/data/presets.json";
 import { countryLabel, loadCountryRings, placeKols, type LatLon } from "./kolPlacement";
+import { LAND_MASK_BASE64, LAND_MASK_POINTS } from "./landMask";
 import { buildPresetLibrary, type Preset } from "./presetGenerator";
 import styles from "./ExperienceV2.module.css";
 
@@ -81,15 +79,13 @@ function latLonVector(latitude: number, longitude: number, radius = 1) {
   );
 }
 
+// Land/sea for each grid point is precomputed (scripts/generate-land-mask.mjs)
+// from Natural Earth 1:110m; testing it at runtime blocked the main thread for
+// seconds on page load. The loop below must match the generator's loop.
 function createLandPoints() {
-  const topology = landTopology as unknown as {
-    objects: { land: object };
-  };
-  const land = feature(
-    landTopology as never,
-    topology.objects.land as never,
-  ) as never;
+  const mask = Uint8Array.from(atob(LAND_MASK_BASE64), (char) => char.charCodeAt(0));
   const points: number[] = [];
+  let index = 0;
 
   for (let latitude = -82; latitude <= 82; latitude += 2.15) {
     const longitudeStep = Math.min(
@@ -97,12 +93,17 @@ function createLandPoints() {
       2.15 / Math.max(0.28, Math.cos(THREE.MathUtils.degToRad(latitude))),
     );
     for (let longitude = -180; longitude < 180; longitude += longitudeStep) {
-      if (!geoContains(land, [longitude, latitude])) continue;
+      const onLand = (mask[index >> 3] >> (index & 7)) & 1;
+      index += 1;
+      if (!onLand) continue;
       const point = latLonVector(latitude, longitude, 1.012);
       points.push(point.x, point.y, point.z);
     }
   }
 
+  if (index !== LAND_MASK_POINTS) {
+    console.warn("[experience] Land mask is out of date; run scripts/generate-land-mask.mjs.");
+  }
   return new Float32Array(points);
 }
 
