@@ -242,3 +242,21 @@ export async function placeKols(
   }
   return result;
 }
+
+/** Border rings ([longitude, latitude] lists) of a country, for drawing its outline. */
+export async function loadCountryRings(code: string): Promise<Array<Array<[number, number]>>> {
+  const info = COUNTRIES[code];
+  if (!info) return [];
+  const countryFeature = (await loadCountryFeatures()).get(info.isoNumeric);
+  const geometry = countryFeature?.geometry;
+  if (!geometry) return [];
+  const polygons =
+    geometry.type === "Polygon"
+      ? [geometry.coordinates]
+      : geometry.type === "MultiPolygon"
+        ? geometry.coordinates
+        : [];
+  return polygons.flatMap((polygon) =>
+    polygon.map((ring) => ring.map(([longitude, latitude]) => [longitude, latitude] as [number, number])),
+  );
+}

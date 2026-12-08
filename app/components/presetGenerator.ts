@@ -11,8 +11,8 @@
  *   level 1–3 for modes 1–5, 0 for modes 6–8
  *   Heat and NIR never together; mode 7 = Heat on, mode 8 = NIR on
  *   NIR (mode 8 or NIR add-on) only with a constant (Solid) LED
- *   RF and EP never combined: only EP + EMS and RF + EMS are composite modes,
- *   and a routine never mixes RF-type and EP-type steps
+ *   RF and EP never in the same step: the only composite modes are EP + EMS
+ *   and RF + EMS (separate RF and EP steps in one routine are allowed)
  *   1–180 s per step, at most 270 s per routine
  *   RGB 0–255, brightness 0–100, LED pattern 0 Off · 1 Solid · 2 Breath · 3 Pulse
  *
@@ -77,8 +77,6 @@ export const LIMITS = {
   brightnessMax: 100,
 } as const;
 
-const EP_TYPE = new Set([1, 4]);
-const RF_TYPE = new Set([3, 5]);
 const HAS_LEVEL = new Set([1, 2, 3, 4, 5]);
 
 /* ---------- Seeded random ---------- */
@@ -252,15 +250,11 @@ function THREE_CLAMP(value: number, min: number, max: number) {
 
 function pickModes(random: Random, template: Template, count: number): number[] {
   const modes: number[] = [];
-  let family: "ep" | "rf" | null = null;
   for (let attempt = 0; modes.length < count && attempt < 60; attempt += 1) {
+    // Each mode is a single legal function or composite (never RF + EP in one step).
     const mode = pickWeighted(random, template.modes);
-    // RF and EP are mutually exclusive: keep one type per routine.
-    const type = EP_TYPE.has(mode) ? "ep" : RF_TYPE.has(mode) ? "rf" : null;
-    if (type && family && type !== family) continue;
     // Avoid the same mode twice in a row so steps read as a sequence.
     if (modes.length && modes[modes.length - 1] === mode && template.modes.length > 1) continue;
-    if (type) family = type;
     modes.push(mode);
   }
   return modes;
@@ -299,9 +293,6 @@ export function validatePreset(preset: Pick<Preset, "steps" | "totalDuration">):
   if (!preset.steps.length) errors.push("no steps");
   if (total !== preset.totalDuration) errors.push("total mismatch");
   if (total > LIMITS.maxTotalSeconds) errors.push(`total ${total}s > ${LIMITS.maxTotalSeconds}s`);
-  const hasEp = preset.steps.some((step) => EP_TYPE.has(step.mode));
-  const hasRf = preset.steps.some((step) => RF_TYPE.has(step.mode));
-  if (hasEp && hasRf) errors.push("RF and EP in one routine");
   for (const step of preset.steps) {
     if (!MODE_NAMES[step.mode]) errors.push(`mode ${step.mode} unsupported`);
     if (!Number.isInteger(step.duration) || step.duration < 1 || step.duration > LIMITS.maxStepSeconds) errors.push(`step ${step.duration}s out of range`);

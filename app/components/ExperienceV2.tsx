@@ -8,7 +8,7 @@ import { feature } from "topojson-client";
 import landTopology from "world-atlas/land-110m.json";
 import kolData from "@/public/experience/data/kol.json";
 import presetData from "@/public/experience/data/presets.json";
-import { countryLabel, placeKols, type LatLon } from "./kolPlacement";
+import { countryLabel, loadCountryRings, placeKols, type LatLon } from "./kolPlacement";
 import { buildPresetLibrary, type Preset } from "./presetGenerator";
 import styles from "./ExperienceV2.module.css";
 
@@ -210,15 +210,13 @@ function Globe3D({
     globe.rotation.set(rotationTarget.x, rotationTarget.y, 0);
     scene.add(globe);
 
-    const ocean = new THREE.Mesh(
-      new THREE.SphereGeometry(0.996, 64, 64),
-      new THREE.MeshBasicMaterial({
-        color: 0xffffff,
-        transparent: true,
-        opacity: 0.025,
-        depthWrite: false,
-      }),
-    );
+    const oceanMaterial = new THREE.MeshBasicMaterial({
+      color: 0xffffff,
+      transparent: true,
+      opacity: 0.025,
+      depthWrite: false,
+    });
+    const ocean = new THREE.Mesh(new THREE.SphereGeometry(0.996, 64, 64), oceanMaterial);
     globe.add(ocean);
 
     const landGeometry = new THREE.BufferGeometry();
@@ -248,17 +246,45 @@ function Globe3D({
     );
     globe.add(wireframe);
 
-    const atmosphere = new THREE.Mesh(
-      new THREE.SphereGeometry(1.065, 48, 48),
-      new THREE.MeshBasicMaterial({
-        color: 0xffffff,
-        side: THREE.BackSide,
-        transparent: true,
-        opacity: 0.07,
-        depthWrite: false,
-      }),
-    );
+    const atmosphereMaterial = new THREE.MeshBasicMaterial({
+      color: 0xffffff,
+      side: THREE.BackSide,
+      transparent: true,
+      opacity: 0.07,
+      depthWrite: false,
+    });
+    const atmosphere = new THREE.Mesh(new THREE.SphereGeometry(1.065, 48, 48), atmosphereMaterial);
     globe.add(atmosphere);
+
+    // Faint outline of the active country; fades in only when zoomed in, where
+    // the coarse land dot grid no longer shows the country's shape.
+    const outlineMaterial = new THREE.LineBasicMaterial({
+      color: 0xffffff,
+      transparent: true,
+      opacity: 0,
+      depthWrite: false,
+    });
+    const outline = new THREE.LineSegments(new THREE.BufferGeometry(), outlineMaterial);
+    outline.visible = false;
+    globe.add(outline);
+    let outlineRequest = 0;
+    const loadOutline = (code: string) => {
+      const request = ++outlineRequest;
+      loadCountryRings(code).then((rings) => {
+        if (request !== outlineRequest) return;
+        const positions: number[] = [];
+        for (const ring of rings) {
+          for (let i = 1; i < ring.length; i += 1) {
+            const a = latLonVector(ring[i - 1][1], ring[i - 1][0], 1.002);
+            const b = latLonVector(ring[i][1], ring[i][0], 1.002);
+            positions.push(a.x, a.y, a.z, b.x, b.y, b.z);
+          }
+        }
+        outline.geometry.dispose();
+        outline.geometry = new THREE.BufferGeometry();
+        outline.geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+      });
+    };
 
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
@@ -349,6 +375,7 @@ function Globe3D({
           .filter((point): point is LatLon => Boolean(point));
         countryView = computeCountryView(points);
         targetTan = computeTargetTan();
+        loadOutline(activeRegionRef.current);
       }
       const selected = selectedIdRef.current ? positionsMap.get(selectedIdRef.current) : undefined;
       if (selected) lookAt(selected);
@@ -487,6 +514,16 @@ function Globe3D({
         applyFov();
       }
 
+      // Outline: invisible at full-globe view, up to 0.32 opacity from ~5x zoom.
+      const outlineOpacity = 0.32 * THREE.MathUtils.clamp((baseTan / currentTan - 1.6) / 3.4, 0, 1);
+      outlineMaterial.opacity = outlineOpacity;
+      outline.visible = outlineOpacity > 0.001;
+      // Once zoomed in, the ocean and atmosphere shells cover the whole canvas
+      // and would show its rectangular edge, so they fade out with zoom.
+      const shellFade = 1 - THREE.MathUtils.clamp((baseTan / currentTan - 1.25) / 1.0, 0, 1);
+      oceanMaterial.opacity = 0.025 * shellFade;
+      atmosphereMaterial.opacity = 0.07 * shellFade;
+
       // Browse state: one dot per KOL of the active country. Selection state: no dots.
       const visible: ScreenDot[] = [];
       for (const kol of kolsRef.current) {
@@ -579,6 +616,9 @@ function Globe3D({
       renderer.dispose();
       landGeometry.dispose();
       landMaterial.dispose();
+      outline.geometry.dispose();
+      outlineMaterial.dispose();
+      outlineRequest += 1;
       host.removeChild(renderer.domElement);
     };
   }, []);
