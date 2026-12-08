@@ -1946,16 +1946,18 @@ a {
   }
 }
 
-/* EXPERIENCE — very narrow phones (≤359px, e.g. 320px):
+/* ALL SECTION HEADERS — very narrow phones (≤359px, e.g. 320px):
    the header nav no longer fits beside the logo, so it drops to
    its own full-width row instead of overlapping "BEAUTY". */
 @media (max-width: 359px) {
-  section.experienceSection .contentSectionHeader {
+  section .productHeader,
+  section .contentSectionHeader {
     flex-wrap: wrap !important;
     row-gap: 10px !important;
   }
 
-  section.experienceSection .contentSectionHeader .sectionNav {
+  section .productHeader .sectionNav,
+  section .contentSectionHeader .sectionNav {
     flex: 1 0 100% !important;
     margin-left: 0 !important;
     justify-content: flex-start !important;
