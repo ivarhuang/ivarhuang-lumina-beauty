@@ -1,0 +1,864 @@
+.root {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(430px, 1.08fr) minmax(610px, 0.92fr);
+  grid-template-rows: minmax(470px, 1fr) auto;
+  grid-template-areas:
+    "globe panels"
+    "regions avatars";
+  column-gap: clamp(26px, 3.2vw, 58px);
+  row-gap: 16px;
+  align-items: stretch;
+}
+
+.globeStage {
+  grid-area: globe;
+  position: relative;
+  min-width: 0;
+  min-height: 470px;
+  isolation: isolate;
+}
+
+.globeHost {
+  position: absolute;
+  inset: -5% 0 0 1%;
+  z-index: 2;
+  overflow: visible;
+  touch-action: none;
+  cursor: grab;
+  filter: drop-shadow(0 28px 54px rgba(77, 43, 118, 0.13));
+}
+
+.globeHost.dragging,
+.dragging {
+  cursor: grabbing;
+}
+
+.globeHost canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.globeHint {
+  position: absolute;
+  z-index: 3;
+  top: 9%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 7px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  pointer-events: none;
+  backdrop-filter: blur(8px);
+}
+
+.heroTitle {
+  position: absolute !important;
+  z-index: 1 !important;
+  left: 0;
+  bottom: -4px;
+  width: min(100%, 760px);
+  margin: 0 !important;
+  color: #fff;
+  opacity: 0.34 !important;
+  font-size: clamp(64px, 6.4vw, 124px) !important;
+  line-height: 0.82 !important;
+  letter-spacing: -0.065em !important;
+  pointer-events: none;
+  user-select: none;
+}
+
+.livePreview {
+  position: absolute;
+  z-index: 7;
+  left: 4%;
+  top: 16%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 13px 9px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.13);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 14px 32px rgba(58, 30, 92, 0.16);
+  pointer-events: none;
+}
+
+.livePreview img {
+  width: 38px;
+  height: 38px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.livePreview span {
+  display: grid;
+  gap: 3px;
+}
+
+.livePreview strong {
+  font-size: 12px;
+}
+
+.livePreview small {
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  opacity: 0.75;
+}
+
+/* KOL location dots: one per creator, small and soft. Faded in/out by data-shown. */
+.marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 4;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+}
+
+.marker[data-shown="true"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.25s ease, visibility 0s linear 0s;
+}
+
+.markerDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.16), 0 0 6px rgba(255, 255, 255, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.marker:hover .markerDot,
+.marker:focus-visible .markerDot,
+.marker[data-preview="true"] .markerDot {
+  transform: scale(1.6);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.28), 0 0 9px rgba(255, 255, 255, 0.6);
+}
+
+.marker:focus-visible {
+  outline: none;
+}
+
+/* Selected creator: the only thing drawn on the globe in selection state. */
+.avatarPin {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 6;
+  width: 44px;
+  height: 44px;
+  padding: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.1), 0 6px 18px rgba(58, 30, 92, 0.18);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+}
+
+.avatarPin[data-shown="true"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.25s ease, visibility 0s linear 0s;
+}
+
+.avatarPin > img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 50%;
+  object-fit: cover;
+  animation: avatarPinIn 0.25s ease both;
+}
+
+@keyframes avatarPinIn {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.markerPreview {
+  position: absolute;
+  left: 18px;
+  top: -18px;
+  display: grid;
+  gap: 2px;
+  width: max-content;
+  max-width: 190px;
+  padding: 6px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  text-align: left;
+  opacity: 0;
+  pointer-events: none;
+  backdrop-filter: blur(14px);
+  transition: opacity 0.2s ease;
+}
+
+.marker[data-preview="true"] .markerPreview {
+  opacity: 1;
+}
+
+.markerPreview::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.58);
+}
+
+.markerPreview[data-side="right"]::before {
+  right: 100%;
+}
+
+.markerPreview[data-side="left"]::before {
+  left: 100%;
+}
+
+.markerPreview strong {
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.markerPreview small {
+  font-size: 8px;
+  letter-spacing: 0.06em;
+  opacity: 0.75;
+  white-space: nowrap;
+}
+
+.panelGrid {
+  grid-area: panels;
+  position: relative;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(15px, 1.4vw, 24px);
+  min-width: 0;
+  align-self: stretch;
+}
+
+.column {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.columnMeta {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 10px;
+  align-items: center;
+  min-height: 18px;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+}
+
+.columnMeta span:first-child {
+  opacity: 0.72;
+}
+
+.glassPanel {
+  flex: 1;
+  min-height: 0;
+  padding: clamp(13px, 1.2vw, 19px);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  border-radius: 24px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.19), rgba(255, 255, 255, 0.08));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07), 0 22px 48px rgba(69, 39, 92, 0.09);
+  backdrop-filter: blur(13px) saturate(112%);
+}
+
+.profileImageWrap {
+  position: relative;
+  height: clamp(145px, 15vw, 235px);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 17px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.profileImageWrap img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 20%;
+  transform: scale(1.07);
+}
+
+.profileImageWrap > span {
+  position: absolute;
+  left: 11px;
+  bottom: 10px;
+  padding: 5px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 999px;
+  background: rgba(30, 20, 42, 0.15);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  backdrop-filter: blur(8px);
+}
+
+.profileHeading,
+.routineHeading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.profileHeading h3,
+.routineHeading h3 {
+  margin: 0;
+  font-size: clamp(20px, 1.7vw, 30px);
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+}
+
+.profileHeading p,
+.routineHeading p {
+  margin: 6px 0 0;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  opacity: 0.76;
+}
+
+.demoBadge {
+  padding: 5px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 999px;
+  font-size: 8px;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 11px;
+}
+
+.tags span {
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15);
+  font-size: 9px;
+  line-height: 1;
+}
+
+.bio {
+  margin: 13px 0 0;
+  font-size: 11px;
+  line-height: 1.48;
+  opacity: 0.9;
+}
+
+.preference {
+  margin-top: 12px;
+  padding-top: 11px;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.preference small {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  opacity: 0.66;
+}
+
+.preference p {
+  margin: 5px 0 0;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.disclaimer,
+.schemaNote {
+  margin: 11px 0 0;
+  font-size: 8px;
+  line-height: 1.4;
+  opacity: 0.62;
+}
+
+.routinePanel {
+  display: flex;
+  flex-direction: column;
+}
+
+.presetTabs {
+  display: flex;
+  gap: 7px;
+}
+
+.presetTabs button {
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.presetTabs .presetTabActive {
+  background: rgba(255, 255, 255, 0.88);
+  color: #6f5578;
+}
+
+.routineHeading {
+  margin-top: 13px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.routineHeading > strong {
+  font-size: 18px;
+  letter-spacing: -0.04em;
+}
+
+.steps {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  gap: 9px;
+  align-items: center;
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.17);
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.075);
+}
+
+.stepIcon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.13);
+  font-size: 15px;
+}
+
+.stepBody {
+  min-width: 0;
+}
+
+.stepBody > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 10px;
+}
+
+.stepBody span {
+  font-size: 8px;
+  opacity: 0.65;
+}
+
+.step > strong {
+  font-size: 10px;
+}
+
+.progress {
+  height: 4px;
+  margin-top: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.progress span {
+  height: 100%;
+  display: block;
+  border-radius: inherit;
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.lightSettings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin-top: 12px;
+  padding: 11px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+.lightSettings span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 8px;
+  letter-spacing: 0.02em;
+}
+
+.lightSettings i {
+  width: 7px;
+  height: 7px;
+  display: inline-block;
+  border-radius: 50%;
+}
+
+.redDot { background: #ffd0d8; }
+.yellowDot { background: #ffe8a8; }
+.blueDot { background: #cfe2ff; }
+
+.previewOnly {
+  width: 100%;
+  margin-top: auto;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.66);
+  color: rgba(93, 65, 97, 0.78);
+  font: inherit;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+}
+
+.regionTabs {
+  grid-area: regions;
+  position: relative;
+  z-index: 6;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: min(100%, 560px);
+  min-height: 46px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.52);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+}
+
+.regionTabs button {
+  border: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.28);
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.regionTabs button:last-child {
+  border-right: 0;
+}
+
+.regionTabs .regionActive {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.84);
+  color: #694f6c;
+  box-shadow: 0 6px 18px rgba(89, 57, 102, 0.14);
+}
+
+.avatarRailWrap {
+  grid-area: avatars;
+  position: relative;
+  z-index: 6;
+  min-width: 0;
+}
+
+.railLabel {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 8px;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  opacity: 0.72;
+}
+
+.avatarRail {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 3px 3px 9px;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.54) transparent;
+}
+
+.avatarRail button {
+  position: relative;
+  flex: 0 0 auto;
+  width: 52px;
+  height: 52px;
+  padding: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.avatarRail button:hover,
+.avatarRail button:focus-visible {
+  transform: translateY(-2px);
+}
+
+.avatarRail img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.avatarRail .avatarSelected {
+  border-color: #fff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.28), 0 0 20px rgba(255, 255, 255, 0.56);
+}
+
+.avatarRail button > span {
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  transform: translateX(-50%);
+  padding: 2px 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #715778;
+  font-size: 6px;
+  font-weight: 800;
+}
+
+@media (max-width: 1250px) {
+  .root {
+    grid-template-columns: minmax(380px, 0.95fr) minmax(540px, 1.05fr);
+    grid-template-rows: minmax(440px, 1fr) auto;
+    column-gap: 24px;
+  }
+
+  .globeStage {
+    min-height: 440px;
+  }
+
+  .glassPanel {
+    padding: 13px;
+  }
+
+  .profileImageWrap {
+    height: 145px;
+  }
+
+  .bio {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 900px) {
+  .root {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto;
+    grid-template-areas:
+      "globe"
+      "regions"
+      "avatars"
+      "panels";
+    gap: 18px;
+  }
+
+  .globeStage {
+    min-height: min(78vw, 560px);
+  }
+
+  .globeHost {
+    inset: -2% 0 0;
+  }
+
+  .heroTitle {
+    bottom: 0;
+    font-size: clamp(50px, 12vw, 88px) !important;
+  }
+
+  .panelGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .regionTabs {
+    width: 100%;
+  }
+}
+
+/* ======================================================
+   MOBILE (≤700px)
+   Single column: globe → BEAUTY EXPERIENCE → regions →
+   avatar rail → KOL profile → preset. All widths fluid,
+   heights follow content. Desktop rules above untouched.
+====================================================== */
+@media (max-width: 700px) {
+  .root {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 auto;
+    width: min(100%, 94vw);
+    min-width: 0;
+    margin-inline: auto;
+    gap: 16px;
+  }
+
+  .globeStage {
+    order: 1;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .globeHost {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    /* One-finger horizontal drag rotates; vertical swipes scroll the page. */
+    touch-action: pan-y;
+    filter: drop-shadow(0 18px 36px rgba(77, 43, 118, 0.13));
+  }
+
+  .globeHost canvas {
+    touch-action: pan-y;
+  }
+
+  .globeHint {
+    top: 2%;
+    font-size: 8px;
+  }
+
+  .globeStage .heroTitle {
+    position: relative !important;
+    left: auto;
+    bottom: auto;
+    width: 100%;
+    margin: 6px 0 0 !important;
+    opacity: 0.3 !important;
+  }
+
+  .regionTabs {
+    order: 2;
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .regionTabs button {
+    min-width: 0;
+    padding: 0 4px;
+    font-size: 9px;
+    white-space: nowrap;
+  }
+
+  .avatarRailWrap {
+    order: 3;
+    width: 100%;
+  }
+
+  .avatarRail {
+    max-width: 100%;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x pan-y;
+  }
+
+  .avatarRail button {
+    width: 56px;
+    height: 56px;
+  }
+
+  .panelGrid {
+    order: 4;
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .glassPanel {
+    flex: 0 0 auto;
+    min-height: auto;
+  }
+
+  .profileImageWrap {
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+
+  .profileHeading h3,
+  .routineHeading h3 {
+    font-size: clamp(22px, 6.6vw, 26px);
+  }
+
+  .previewOnly {
+    margin-top: 18px;
+  }
+
+  .markerPreview {
+    display: none;
+  }
+
+  .marker {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marker,
+  .avatarPin,
+  .markerDot,
+  .avatarRail button {
+    transition: none;
+  }
+
+  .avatarPin > img {
+    animation: none;
+  }
+}

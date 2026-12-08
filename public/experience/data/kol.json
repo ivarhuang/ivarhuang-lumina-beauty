@@ -1,0 +1,1202 @@
+[
+  {
+    "id": "TW_01",
+    "region": "TW",
+    "regionLabel": "TAIWAN",
+    "city": "Taipei",
+    "latitude": 25.033,
+    "longitude": 121.5654,
+    "name": "Claire Lin",
+    "profession": "Beauty Editor",
+    "bio": "Claire Lin is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "radiance-focused care with short sessions",
+    "avatar": "/experience/avatars/TW_01.webp",
+    "presetIds": [
+      "TW_01-P1",
+      "TW_01-P2",
+      "TW_01-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "TW_02",
+    "region": "TW",
+    "regionLabel": "TAIWAN",
+    "city": "New Taipei",
+    "latitude": 25.012,
+    "longitude": 121.4657,
+    "name": "Mina Chen",
+    "profession": "Makeup Artist",
+    "bio": "Mina Chen is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "a warm, relaxing routine after travel",
+    "avatar": "/experience/avatars/TW_02.webp",
+    "presetIds": [
+      "TW_02-P1",
+      "TW_02-P2",
+      "TW_02-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "TW_03",
+    "region": "TW",
+    "regionLabel": "TAIWAN",
+    "city": "Taoyuan",
+    "latitude": 24.9937,
+    "longitude": 121.301,
+    "name": "Iris Wu",
+    "profession": "Lifestyle Creator",
+    "bio": "Iris Wu is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "a warm, relaxing routine after travel",
+    "avatar": "/experience/avatars/TW_03.webp",
+    "presetIds": [
+      "TW_03-P1",
+      "TW_03-P2",
+      "TW_03-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "TW_04",
+    "region": "TW",
+    "regionLabel": "TAIWAN",
+    "city": "Hsinchu",
+    "latitude": 24.8138,
+    "longitude": 120.9675,
+    "name": "Lena Tsai",
+    "profession": "Skin Care Creator",
+    "bio": "Lena Tsai is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "radiance-focused care with short sessions",
+    "avatar": "/experience/avatars/TW_04.webp",
+    "presetIds": [
+      "TW_04-P1",
+      "TW_04-P2",
+      "TW_04-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "TW_05",
+    "region": "TW",
+    "regionLabel": "TAIWAN",
+    "city": "Miaoli",
+    "latitude": 24.5602,
+    "longitude": 120.8214,
+    "name": "Eva Hsu",
+    "profession": "Wellness Stylist",
+    "bio": "Eva Hsu is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "simple maintenance for a busy schedule",
+    "avatar": "/experience/avatars/TW_05.webp",
+    "presetIds": [
+      "TW_05-P1",
+      "TW_05-P2",
+      "TW_05-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "TW_06",
+    "region": "TW",
+    "regionLabel": "TAIWAN",
+    "city": "Taichung",
+    "latitude": 24.1477,
+    "longitude": 120.6736,
+    "name": "Nora Chang",
+    "profession": "Wellness Stylist",
+    "bio": "Nora Chang is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "hydration and a calm morning finish",
+    "avatar": "/experience/avatars/TW_06.webp",
+    "presetIds": [
+      "TW_06-P1",
+      "TW_06-P2",
+      "TW_06-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "TW_07",
+    "region": "TW",
+    "regionLabel": "TAIWAN",
+    "city": "Changhua",
+    "latitude": 24.0756,
+    "longitude": 120.544,
+    "name": "Avery Kuo",
+    "profession": "Beauty Editor",
+    "bio": "Avery Kuo is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "radiance-focused care with short sessions",
+    "avatar": "/experience/avatars/TW_07.webp",
+    "presetIds": [
+      "TW_07-P1",
+      "TW_07-P2",
+      "TW_07-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "TW_08",
+    "region": "TW",
+    "regionLabel": "TAIWAN",
+    "city": "Nantou",
+    "latitude": 23.9609,
+    "longitude": 120.9719,
+    "name": "Faye Huang",
+    "profession": "Beauty Editor",
+    "bio": "Faye Huang is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "simple maintenance for a busy schedule",
+    "avatar": "/experience/avatars/TW_08.webp",
+    "presetIds": [
+      "TW_08-P1",
+      "TW_08-P2",
+      "TW_08-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "TW_09",
+    "region": "TW",
+    "regionLabel": "TAIWAN",
+    "city": "Yunlin",
+    "latitude": 23.7092,
+    "longitude": 120.4313,
+    "name": "Zoey Liu",
+    "profession": "Wellness Stylist",
+    "bio": "Zoey Liu is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "balanced texture and low-intensity care",
+    "avatar": "/experience/avatars/TW_09.webp",
+    "presetIds": [
+      "TW_09-P1",
+      "TW_09-P2",
+      "TW_09-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "TW_10",
+    "region": "TW",
+    "regionLabel": "TAIWAN",
+    "city": "Chiayi",
+    "latitude": 23.4801,
+    "longitude": 120.4491,
+    "name": "Yuna Ho",
+    "profession": "Makeup Artist",
+    "bio": "Yuna Ho is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "radiance-focused care with short sessions",
+    "avatar": "/experience/avatars/TW_10.webp",
+    "presetIds": [
+      "TW_10-P1",
+      "TW_10-P2",
+      "TW_10-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "TW_11",
+    "region": "TW",
+    "regionLabel": "TAIWAN",
+    "city": "Tainan",
+    "latitude": 22.9999,
+    "longitude": 120.2269,
+    "name": "Chloe Yeh",
+    "profession": "Lifestyle Creator",
+    "bio": "Chloe Yeh is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "simple maintenance for a busy schedule",
+    "avatar": "/experience/avatars/TW_11.webp",
+    "presetIds": [
+      "TW_11-P1",
+      "TW_11-P2",
+      "TW_11-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "TW_12",
+    "region": "TW",
+    "regionLabel": "TAIWAN",
+    "city": "Kaohsiung",
+    "latitude": 22.6273,
+    "longitude": 120.3014,
+    "name": "Rina Chou",
+    "profession": "Makeup Artist",
+    "bio": "Rina Chou is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "a lifted look with a gentle evening rhythm",
+    "avatar": "/experience/avatars/TW_12.webp",
+    "presetIds": [
+      "TW_12-P1",
+      "TW_12-P2",
+      "TW_12-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "TW_13",
+    "region": "TW",
+    "regionLabel": "TAIWAN",
+    "city": "Pingtung",
+    "latitude": 22.5519,
+    "longitude": 120.5488,
+    "name": "Mabel Kao",
+    "profession": "Lifestyle Creator",
+    "bio": "Mabel Kao is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "a warm, relaxing routine after travel",
+    "avatar": "/experience/avatars/TW_13.webp",
+    "presetIds": [
+      "TW_13-P1",
+      "TW_13-P2",
+      "TW_13-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "TW_14",
+    "region": "TW",
+    "regionLabel": "TAIWAN",
+    "city": "Yilan",
+    "latitude": 24.7021,
+    "longitude": 121.7378,
+    "name": "Sora Fang",
+    "profession": "Spa Consultant",
+    "bio": "Sora Fang is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "a lifted look with a gentle evening rhythm",
+    "avatar": "/experience/avatars/TW_14.webp",
+    "presetIds": [
+      "TW_14-P1",
+      "TW_14-P2",
+      "TW_14-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "TW_15",
+    "region": "TW",
+    "regionLabel": "TAIWAN",
+    "city": "Hualien",
+    "latitude": 23.9911,
+    "longitude": 121.6112,
+    "name": "Jade Lo",
+    "profession": "Spa Consultant",
+    "bio": "Jade Lo is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "a warm, relaxing routine after travel",
+    "avatar": "/experience/avatars/TW_15.webp",
+    "presetIds": [
+      "TW_15-P1",
+      "TW_15-P2",
+      "TW_15-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "TW_16",
+    "region": "TW",
+    "regionLabel": "TAIWAN",
+    "city": "Taitung",
+    "latitude": 22.7554,
+    "longitude": 121.15,
+    "name": "Elise Pan",
+    "profession": "Fitness Creator",
+    "bio": "Elise Pan is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "simple maintenance for a busy schedule",
+    "avatar": "/experience/avatars/TW_16.webp",
+    "presetIds": [
+      "TW_16-P1",
+      "TW_16-P2",
+      "TW_16-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "TW_17",
+    "region": "TW",
+    "regionLabel": "TAIWAN",
+    "city": "Keelung",
+    "latitude": 25.1276,
+    "longitude": 121.7392,
+    "name": "Vera Hsieh",
+    "profession": "Beauty Editor",
+    "bio": "Vera Hsieh is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "hydration and a calm morning finish",
+    "avatar": "/experience/avatars/TW_17.webp",
+    "presetIds": [
+      "TW_17-P1",
+      "TW_17-P2",
+      "TW_17-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "TW_18",
+    "region": "TW",
+    "regionLabel": "TAIWAN",
+    "city": "Penghu",
+    "latitude": 23.5712,
+    "longitude": 119.5793,
+    "name": "June Cheng",
+    "profession": "Lifestyle Creator",
+    "bio": "June Cheng is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "hydration and a calm morning finish",
+    "avatar": "/experience/avatars/TW_18.webp",
+    "presetIds": [
+      "TW_18-P1",
+      "TW_18-P2",
+      "TW_18-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "TW_19",
+    "region": "TW",
+    "regionLabel": "TAIWAN",
+    "city": "Kinmen",
+    "latitude": 24.4321,
+    "longitude": 118.3171,
+    "name": "Demo Creator 19",
+    "profession": "Demo Placeholder",
+    "bio": "Reserved demo profile. No real person or partnership is represented.",
+    "skinCarePreference": "simple maintenance for a busy schedule",
+    "avatar": "/experience/avatars/TW_19.webp",
+    "presetIds": [
+      "TW_19-P1",
+      "TW_19-P2",
+      "TW_19-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": true
+  },
+  {
+    "id": "TW_20",
+    "region": "TW",
+    "regionLabel": "TAIWAN",
+    "city": "Lienchiang",
+    "latitude": 26.1605,
+    "longitude": 119.9517,
+    "name": "Demo Creator 20",
+    "profession": "Demo Placeholder",
+    "bio": "Reserved demo profile. No real person or partnership is represented.",
+    "skinCarePreference": "simple maintenance for a busy schedule",
+    "avatar": "/experience/avatars/TW_20.webp",
+    "presetIds": [
+      "TW_20-P1",
+      "TW_20-P2",
+      "TW_20-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": true
+  },
+  {
+    "id": "CN_01",
+    "region": "CN",
+    "regionLabel": "CHINA",
+    "city": "Shanghai",
+    "latitude": 31.2304,
+    "longitude": 121.4737,
+    "name": "Aria Zhou",
+    "profession": "Skin Care Creator",
+    "bio": "Aria Zhou is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "a warm, relaxing routine after travel",
+    "avatar": "/experience/avatars/CN_01.webp",
+    "presetIds": [
+      "CN_01-P1",
+      "CN_01-P2",
+      "CN_01-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "CN_02",
+    "region": "CN",
+    "regionLabel": "CHINA",
+    "city": "Beijing",
+    "latitude": 39.9042,
+    "longitude": 116.4074,
+    "name": "Lina Xu",
+    "profession": "Spa Consultant",
+    "bio": "Lina Xu is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "balanced texture and low-intensity care",
+    "avatar": "/experience/avatars/CN_02.webp",
+    "presetIds": [
+      "CN_02-P1",
+      "CN_02-P2",
+      "CN_02-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "CN_03",
+    "region": "CN",
+    "regionLabel": "CHINA",
+    "city": "Guangzhou",
+    "latitude": 23.1291,
+    "longitude": 113.2644,
+    "name": "Mia Tang",
+    "profession": "Wellness Stylist",
+    "bio": "Mia Tang is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "simple maintenance for a busy schedule",
+    "avatar": "/experience/avatars/CN_03.webp",
+    "presetIds": [
+      "CN_03-P1",
+      "CN_03-P2",
+      "CN_03-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "CN_04",
+    "region": "CN",
+    "regionLabel": "CHINA",
+    "city": "Shenzhen",
+    "latitude": 22.5431,
+    "longitude": 114.0579,
+    "name": "Celia Gu",
+    "profession": "Spa Consultant",
+    "bio": "Celia Gu is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "a lifted look with a gentle evening rhythm",
+    "avatar": "/experience/avatars/CN_04.webp",
+    "presetIds": [
+      "CN_04-P1",
+      "CN_04-P2",
+      "CN_04-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "CN_05",
+    "region": "CN",
+    "regionLabel": "CHINA",
+    "city": "Hangzhou",
+    "latitude": 30.2741,
+    "longitude": 120.1551,
+    "name": "Nina Qiao",
+    "profession": "Wellness Stylist",
+    "bio": "Nina Qiao is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "hydration and a calm morning finish",
+    "avatar": "/experience/avatars/CN_05.webp",
+    "presetIds": [
+      "CN_05-P1",
+      "CN_05-P2",
+      "CN_05-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "CN_06",
+    "region": "CN",
+    "regionLabel": "CHINA",
+    "city": "Chengdu",
+    "latitude": 30.5728,
+    "longitude": 104.0668,
+    "name": "Sienna Lu",
+    "profession": "Makeup Artist",
+    "bio": "Sienna Lu is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "a warm, relaxing routine after travel",
+    "avatar": "/experience/avatars/CN_06.webp",
+    "presetIds": [
+      "CN_06-P1",
+      "CN_06-P2",
+      "CN_06-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "CN_07",
+    "region": "CN",
+    "regionLabel": "CHINA",
+    "city": "Chongqing",
+    "latitude": 29.4316,
+    "longitude": 106.9123,
+    "name": "Tessa Bai",
+    "profession": "Wellness Stylist",
+    "bio": "Tessa Bai is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "simple maintenance for a busy schedule",
+    "avatar": "/experience/avatars/CN_07.webp",
+    "presetIds": [
+      "CN_07-P1",
+      "CN_07-P2",
+      "CN_07-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "CN_08",
+    "region": "CN",
+    "regionLabel": "CHINA",
+    "city": "Nanjing",
+    "latitude": 32.0603,
+    "longitude": 118.7969,
+    "name": "Aimee Han",
+    "profession": "Skin Care Creator",
+    "bio": "Aimee Han is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "a warm, relaxing routine after travel",
+    "avatar": "/experience/avatars/CN_08.webp",
+    "presetIds": [
+      "CN_08-P1",
+      "CN_08-P2",
+      "CN_08-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "CN_09",
+    "region": "CN",
+    "regionLabel": "CHINA",
+    "city": "Suzhou",
+    "latitude": 31.2989,
+    "longitude": 120.5853,
+    "name": "Renee Song",
+    "profession": "Makeup Artist",
+    "bio": "Renee Song is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "hydration and a calm morning finish",
+    "avatar": "/experience/avatars/CN_09.webp",
+    "presetIds": [
+      "CN_09-P1",
+      "CN_09-P2",
+      "CN_09-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "CN_10",
+    "region": "CN",
+    "regionLabel": "CHINA",
+    "city": "Wuhan",
+    "latitude": 30.5928,
+    "longitude": 114.3055,
+    "name": "Vivi Jiang",
+    "profession": "Lifestyle Creator",
+    "bio": "Vivi Jiang is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "simple maintenance for a busy schedule",
+    "avatar": "/experience/avatars/CN_10.webp",
+    "presetIds": [
+      "CN_10-P1",
+      "CN_10-P2",
+      "CN_10-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "CN_11",
+    "region": "CN",
+    "regionLabel": "CHINA",
+    "city": "Xi'an",
+    "latitude": 34.3416,
+    "longitude": 108.9398,
+    "name": "Cora Shen",
+    "profession": "Fitness Creator",
+    "bio": "Cora Shen is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "simple maintenance for a busy schedule",
+    "avatar": "/experience/avatars/CN_11.webp",
+    "presetIds": [
+      "CN_11-P1",
+      "CN_11-P2",
+      "CN_11-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "CN_12",
+    "region": "CN",
+    "regionLabel": "CHINA",
+    "city": "Tianjin",
+    "latitude": 39.0842,
+    "longitude": 117.2009,
+    "name": "Luna Luo",
+    "profession": "Spa Consultant",
+    "bio": "Luna Luo is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "a warm, relaxing routine after travel",
+    "avatar": "/experience/avatars/CN_12.webp",
+    "presetIds": [
+      "CN_12-P1",
+      "CN_12-P2",
+      "CN_12-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "CN_13",
+    "region": "CN",
+    "regionLabel": "CHINA",
+    "city": "Qingdao",
+    "latitude": 36.0671,
+    "longitude": 120.3826,
+    "name": "Kira Yu",
+    "profession": "Wellness Stylist",
+    "bio": "Kira Yu is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "balanced texture and low-intensity care",
+    "avatar": "/experience/avatars/CN_13.webp",
+    "presetIds": [
+      "CN_13-P1",
+      "CN_13-P2",
+      "CN_13-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "CN_14",
+    "region": "CN",
+    "regionLabel": "CHINA",
+    "city": "Xiamen",
+    "latitude": 24.4798,
+    "longitude": 118.0894,
+    "name": "Stella He",
+    "profession": "Makeup Artist",
+    "bio": "Stella He is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "balanced texture and low-intensity care",
+    "avatar": "/experience/avatars/CN_14.webp",
+    "presetIds": [
+      "CN_14-P1",
+      "CN_14-P2",
+      "CN_14-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "CN_15",
+    "region": "CN",
+    "regionLabel": "CHINA",
+    "city": "Changsha",
+    "latitude": 28.2282,
+    "longitude": 112.9388,
+    "name": "Ava Qin",
+    "profession": "Spa Consultant",
+    "bio": "Ava Qin is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "radiance-focused care with short sessions",
+    "avatar": "/experience/avatars/CN_15.webp",
+    "presetIds": [
+      "CN_15-P1",
+      "CN_15-P2",
+      "CN_15-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "CN_16",
+    "region": "CN",
+    "regionLabel": "CHINA",
+    "city": "Kunming",
+    "latitude": 25.0389,
+    "longitude": 102.7183,
+    "name": "Fiona Xie",
+    "profession": "Fitness Creator",
+    "bio": "Fiona Xie is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "radiance-focused care with short sessions",
+    "avatar": "/experience/avatars/CN_16.webp",
+    "presetIds": [
+      "CN_16-P1",
+      "CN_16-P2",
+      "CN_16-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "CN_17",
+    "region": "CN",
+    "regionLabel": "CHINA",
+    "city": "Zhengzhou",
+    "latitude": 34.7466,
+    "longitude": 113.6254,
+    "name": "Lily Deng",
+    "profession": "Beauty Photographer",
+    "bio": "Lily Deng is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "hydration and a calm morning finish",
+    "avatar": "/experience/avatars/CN_17.webp",
+    "presetIds": [
+      "CN_17-P1",
+      "CN_17-P2",
+      "CN_17-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "CN_18",
+    "region": "CN",
+    "regionLabel": "CHINA",
+    "city": "Shenyang",
+    "latitude": 41.8057,
+    "longitude": 123.4315,
+    "name": "Noah Wei",
+    "profession": "Skin Care Creator",
+    "bio": "Noah Wei is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "a lifted look with a gentle evening rhythm",
+    "avatar": "/experience/avatars/CN_18.webp",
+    "presetIds": [
+      "CN_18-P1",
+      "CN_18-P2",
+      "CN_18-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "CN_19",
+    "region": "CN",
+    "regionLabel": "CHINA",
+    "city": "Dalian",
+    "latitude": 38.914,
+    "longitude": 121.6147,
+    "name": "Demo Creator 19",
+    "profession": "Demo Placeholder",
+    "bio": "Reserved demo profile. No real person or partnership is represented.",
+    "skinCarePreference": "hydration and a calm morning finish",
+    "avatar": "/experience/avatars/CN_19.webp",
+    "presetIds": [
+      "CN_19-P1",
+      "CN_19-P2",
+      "CN_19-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": true
+  },
+  {
+    "id": "CN_20",
+    "region": "CN",
+    "regionLabel": "CHINA",
+    "city": "Harbin",
+    "latitude": 45.8038,
+    "longitude": 126.5349,
+    "name": "Demo Creator 20",
+    "profession": "Demo Placeholder",
+    "bio": "Reserved demo profile. No real person or partnership is represented.",
+    "skinCarePreference": "balanced texture and low-intensity care",
+    "avatar": "/experience/avatars/CN_20.webp",
+    "presetIds": [
+      "CN_20-P1",
+      "CN_20-P2",
+      "CN_20-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": true
+  },
+  {
+    "id": "JP_01",
+    "region": "JP",
+    "regionLabel": "JAPAN",
+    "city": "Tokyo",
+    "latitude": 35.6762,
+    "longitude": 139.6503,
+    "name": "Aya Sato",
+    "profession": "Spa Consultant",
+    "bio": "Aya Sato is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "a warm, relaxing routine after travel",
+    "avatar": "/experience/avatars/JP_01.webp",
+    "presetIds": [
+      "JP_01-P1",
+      "JP_01-P2",
+      "JP_01-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "JP_02",
+    "region": "JP",
+    "regionLabel": "JAPAN",
+    "city": "Yokohama",
+    "latitude": 35.4437,
+    "longitude": 139.638,
+    "name": "Mio Suzuki",
+    "profession": "Makeup Artist",
+    "bio": "Mio Suzuki is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "a lifted look with a gentle evening rhythm",
+    "avatar": "/experience/avatars/JP_02.webp",
+    "presetIds": [
+      "JP_02-P1",
+      "JP_02-P2",
+      "JP_02-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "JP_03",
+    "region": "JP",
+    "regionLabel": "JAPAN",
+    "city": "Osaka",
+    "latitude": 34.6937,
+    "longitude": 135.5023,
+    "name": "Rin Takahashi",
+    "profession": "Beauty Editor",
+    "bio": "Rin Takahashi is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "a lifted look with a gentle evening rhythm",
+    "avatar": "/experience/avatars/JP_03.webp",
+    "presetIds": [
+      "JP_03-P1",
+      "JP_03-P2",
+      "JP_03-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "JP_04",
+    "region": "JP",
+    "regionLabel": "JAPAN",
+    "city": "Kyoto",
+    "latitude": 35.0116,
+    "longitude": 135.7681,
+    "name": "Yui Tanaka",
+    "profession": "Spa Consultant",
+    "bio": "Yui Tanaka is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "radiance-focused care with short sessions",
+    "avatar": "/experience/avatars/JP_04.webp",
+    "presetIds": [
+      "JP_04-P1",
+      "JP_04-P2",
+      "JP_04-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "JP_05",
+    "region": "JP",
+    "regionLabel": "JAPAN",
+    "city": "Kobe",
+    "latitude": 34.6901,
+    "longitude": 135.1955,
+    "name": "Hana Watanabe",
+    "profession": "Fitness Creator",
+    "bio": "Hana Watanabe is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "hydration and a calm morning finish",
+    "avatar": "/experience/avatars/JP_05.webp",
+    "presetIds": [
+      "JP_05-P1",
+      "JP_05-P2",
+      "JP_05-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "JP_06",
+    "region": "JP",
+    "regionLabel": "JAPAN",
+    "city": "Nagoya",
+    "latitude": 35.1815,
+    "longitude": 136.9066,
+    "name": "Mei Ito",
+    "profession": "Lifestyle Creator",
+    "bio": "Mei Ito is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "a lifted look with a gentle evening rhythm",
+    "avatar": "/experience/avatars/JP_06.webp",
+    "presetIds": [
+      "JP_06-P1",
+      "JP_06-P2",
+      "JP_06-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "JP_07",
+    "region": "JP",
+    "regionLabel": "JAPAN",
+    "city": "Sapporo",
+    "latitude": 43.0618,
+    "longitude": 141.3545,
+    "name": "Nao Yamamoto",
+    "profession": "Lifestyle Creator",
+    "bio": "Nao Yamamoto is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "a warm, relaxing routine after travel",
+    "avatar": "/experience/avatars/JP_07.webp",
+    "presetIds": [
+      "JP_07-P1",
+      "JP_07-P2",
+      "JP_07-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "JP_08",
+    "region": "JP",
+    "regionLabel": "JAPAN",
+    "city": "Fukuoka",
+    "latitude": 33.5904,
+    "longitude": 130.4017,
+    "name": "Saki Nakamura",
+    "profession": "Beauty Photographer",
+    "bio": "Saki Nakamura is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "simple maintenance for a busy schedule",
+    "avatar": "/experience/avatars/JP_08.webp",
+    "presetIds": [
+      "JP_08-P1",
+      "JP_08-P2",
+      "JP_08-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "JP_09",
+    "region": "JP",
+    "regionLabel": "JAPAN",
+    "city": "Sendai",
+    "latitude": 38.2682,
+    "longitude": 140.8694,
+    "name": "Aoi Kobayashi",
+    "profession": "Wellness Stylist",
+    "bio": "Aoi Kobayashi is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "hydration and a calm morning finish",
+    "avatar": "/experience/avatars/JP_09.webp",
+    "presetIds": [
+      "JP_09-P1",
+      "JP_09-P2",
+      "JP_09-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "JP_10",
+    "region": "JP",
+    "regionLabel": "JAPAN",
+    "city": "Hiroshima",
+    "latitude": 34.3853,
+    "longitude": 132.4553,
+    "name": "Ema Kato",
+    "profession": "Beauty Editor",
+    "bio": "Ema Kato is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "simple maintenance for a busy schedule",
+    "avatar": "/experience/avatars/JP_10.webp",
+    "presetIds": [
+      "JP_10-P1",
+      "JP_10-P2",
+      "JP_10-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "JP_11",
+    "region": "JP",
+    "regionLabel": "JAPAN",
+    "city": "Naha",
+    "latitude": 26.2124,
+    "longitude": 127.6809,
+    "name": "Riko Yoshida",
+    "profession": "Fitness Creator",
+    "bio": "Riko Yoshida is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "hydration and a calm morning finish",
+    "avatar": "/experience/avatars/JP_11.webp",
+    "presetIds": [
+      "JP_11-P1",
+      "JP_11-P2",
+      "JP_11-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "JP_12",
+    "region": "JP",
+    "regionLabel": "JAPAN",
+    "city": "Kanazawa",
+    "latitude": 36.5613,
+    "longitude": 136.6562,
+    "name": "Mina Yamada",
+    "profession": "Lifestyle Creator",
+    "bio": "Mina Yamada is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "simple maintenance for a busy schedule",
+    "avatar": "/experience/avatars/JP_12.webp",
+    "presetIds": [
+      "JP_12-P1",
+      "JP_12-P2",
+      "JP_12-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "JP_13",
+    "region": "JP",
+    "regionLabel": "JAPAN",
+    "city": "Niigata",
+    "latitude": 37.9161,
+    "longitude": 139.0364,
+    "name": "Yuna Sasaki",
+    "profession": "Lifestyle Creator",
+    "bio": "Yuna Sasaki is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "radiance-focused care with short sessions",
+    "avatar": "/experience/avatars/JP_13.webp",
+    "presetIds": [
+      "JP_13-P1",
+      "JP_13-P2",
+      "JP_13-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "JP_14",
+    "region": "JP",
+    "regionLabel": "JAPAN",
+    "city": "Nagasaki",
+    "latitude": 32.7503,
+    "longitude": 129.8779,
+    "name": "Rei Yamaguchi",
+    "profession": "Lifestyle Creator",
+    "bio": "Rei Yamaguchi is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "a warm, relaxing routine after travel",
+    "avatar": "/experience/avatars/JP_14.webp",
+    "presetIds": [
+      "JP_14-P1",
+      "JP_14-P2",
+      "JP_14-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "JP_15",
+    "region": "JP",
+    "regionLabel": "JAPAN",
+    "city": "Kumamoto",
+    "latitude": 32.8031,
+    "longitude": 130.7079,
+    "name": "Sara Matsumoto",
+    "profession": "Makeup Artist",
+    "bio": "Sara Matsumoto is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "hydration and a calm morning finish",
+    "avatar": "/experience/avatars/JP_15.webp",
+    "presetIds": [
+      "JP_15-P1",
+      "JP_15-P2",
+      "JP_15-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "JP_16",
+    "region": "JP",
+    "regionLabel": "JAPAN",
+    "city": "Kagoshima",
+    "latitude": 31.5966,
+    "longitude": 130.5571,
+    "name": "Mika Inoue",
+    "profession": "Lifestyle Creator",
+    "bio": "Mika Inoue is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "simple maintenance for a busy schedule",
+    "avatar": "/experience/avatars/JP_16.webp",
+    "presetIds": [
+      "JP_16-P1",
+      "JP_16-P2",
+      "JP_16-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "JP_17",
+    "region": "JP",
+    "regionLabel": "JAPAN",
+    "city": "Matsuyama",
+    "latitude": 33.8392,
+    "longitude": 132.7657,
+    "name": "Noa Kimura",
+    "profession": "Beauty Photographer",
+    "bio": "Noa Kimura is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "hydration and a calm morning finish",
+    "avatar": "/experience/avatars/JP_17.webp",
+    "presetIds": [
+      "JP_17-P1",
+      "JP_17-P2",
+      "JP_17-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "JP_18",
+    "region": "JP",
+    "regionLabel": "JAPAN",
+    "city": "Takamatsu",
+    "latitude": 34.3428,
+    "longitude": 134.0466,
+    "name": "Hina Hayashi",
+    "profession": "Beauty Editor",
+    "bio": "Hina Hayashi is a fictional demo creator profile used to preview LUMINA experience layouts.",
+    "skinCarePreference": "simple maintenance for a busy schedule",
+    "avatar": "/experience/avatars/JP_18.webp",
+    "presetIds": [
+      "JP_18-P1",
+      "JP_18-P2",
+      "JP_18-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": false
+  },
+  {
+    "id": "JP_19",
+    "region": "JP",
+    "regionLabel": "JAPAN",
+    "city": "Nagano",
+    "latitude": 36.6485,
+    "longitude": 138.195,
+    "name": "Demo Creator 19",
+    "profession": "Demo Placeholder",
+    "bio": "Reserved demo profile. No real person or partnership is represented.",
+    "skinCarePreference": "a lifted look with a gentle evening rhythm",
+    "avatar": "/experience/avatars/JP_19.webp",
+    "presetIds": [
+      "JP_19-P1",
+      "JP_19-P2",
+      "JP_19-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": true
+  },
+  {
+    "id": "JP_20",
+    "region": "JP",
+    "regionLabel": "JAPAN",
+    "city": "Shizuoka",
+    "latitude": 34.9756,
+    "longitude": 138.3828,
+    "name": "Demo Creator 20",
+    "profession": "Demo Placeholder",
+    "bio": "Reserved demo profile. No real person or partnership is represented.",
+    "skinCarePreference": "a lifted look with a gentle evening rhythm",
+    "avatar": "/experience/avatars/JP_20.webp",
+    "presetIds": [
+      "JP_20-P1",
+      "JP_20-P2",
+      "JP_20-P3"
+    ],
+    "isDemo": true,
+    "isPlaceholder": true
+  }
+]

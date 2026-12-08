@@ -7,6 +7,7 @@ import {
   type SyntheticEvent,
 } from "react";
 import gsap from "gsap";
+import ExperienceV2 from "./components/ExperienceV2";
 
 /* ======================================================
    LUMINA SVG LETTER PATHS
@@ -891,81 +892,7 @@ export default function Home() {
             EXPERIENCE
           </div>
 
-          <div
-            className="experienceGlobe"
-            aria-hidden="true"
-          >
-            <div className="experienceGlobeTexture" />
-            <div className="experienceGlobeMeridian experienceGlobeMeridianOne" />
-            <div className="experienceGlobeMeridian experienceGlobeMeridianTwo" />
-            <div className="experienceGlobeLatitude experienceGlobeLatitudeOne" />
-            <div className="experienceGlobeLatitude experienceGlobeLatitudeTwo" />
-          </div>
-
-          <div className="experienceMain">
-            <div className="experienceIntro">
-              <h2 className="contentSectionHeroTitle experienceHeroTitle">
-                <span className="experienceHeroBeauty">BEAUTY</span>
-                <br />
-                <span className="experienceHeroExperience">EXPERIENCE</span>
-              </h2>
-
-              <p className="experienceLead">
-                A simple visual framework for three
-                short app-demo videos. Each frame can
-                later be replaced with your real phone
-                screen recordings.
-              </p>
-            </div>
-
-            <div className="experienceVisualGrid">
-              <div className="experienceVideoCard">
-                <div className="experienceCardMeta">
-                  <span>01</span>
-                  <span>APP EXPERIENCE</span>
-                </div>
-
-                <div className="experiencePhoneFrame">
-                  <video
-                    className="experienceVideo"
-                    src="/experience-01.mp4"
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    preload="metadata"
-                  />
-                </div>
-
-                <div className="experienceCardCaption">
-                  Device / Treatment
-                </div>
-              </div>
-
-              <div className="experienceVideoCard experienceVideoCardOffset">
-                <div className="experienceCardMeta">
-                  <span>02</span>
-                  <span>APP EXPERIENCE</span>
-                </div>
-
-                <div className="experiencePhoneFrame">
-                  <video
-                    className="experienceVideo"
-                    src="/experience-02.mp4"
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    preload="metadata"
-                  />
-                </div>
-
-                <div className="experienceCardCaption">
-                  Personal / Results
-                </div>
-              </div>
-            </div>
-          </div>
+          <ExperienceV2 />
         </section>
 
         {/* ==================================================

@@ -1,0 +1,29 @@
+[
+  {
+    "code": "TW",
+    "label": "TAIWAN",
+    "count": 20,
+    "camera": {
+      "latitude": 23.8,
+      "longitude": 121
+    }
+  },
+  {
+    "code": "CN",
+    "label": "CHINA",
+    "count": 20,
+    "camera": {
+      "latitude": 31.2,
+      "longitude": 112
+    }
+  },
+  {
+    "code": "JP",
+    "label": "JAPAN",
+    "count": 20,
+    "camera": {
+      "latitude": 36.2,
+      "longitude": 138.3
+    }
+  }
+]

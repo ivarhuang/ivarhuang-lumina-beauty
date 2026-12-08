@@ -1931,3 +1931,33 @@ a {
     transform: none !important;
   }
 }
+
+/* ======================================================
+   EXPERIENCE — MOBILE PAGE TITLE
+   Same font / weight / tracking; size scales with the
+   viewport so "EXPERIENCE" stays on one line inside the
+   12px side padding (text width ≈ 5.8 × font-size).
+====================================================== */
+@media (max-width: 700px) {
+  section.experienceSection .contentSectionPageTitle {
+    max-width: 100%;
+    white-space: nowrap;
+    font-size: clamp(28px, calc((100vw - 24px) / 6.05), 88px);
+  }
+}
+
+/* EXPERIENCE — very narrow phones (≤359px, e.g. 320px):
+   the header nav no longer fits beside the logo, so it drops to
+   its own full-width row instead of overlapping "BEAUTY". */
+@media (max-width: 359px) {
+  section.experienceSection .contentSectionHeader {
+    flex-wrap: wrap !important;
+    row-gap: 10px !important;
+  }
+
+  section.experienceSection .contentSectionHeader .sectionNav {
+    flex: 1 0 100% !important;
+    margin-left: 0 !important;
+    justify-content: flex-start !important;
+  }
+}
