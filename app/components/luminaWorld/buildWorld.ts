@@ -52,6 +52,15 @@ export type WorldHandle = {
   focus: (x: number, z: number, zoom?: number) => void;
   /** Current zoom (1 = starting view). */
   getZoom: () => number;
+  /**
+   * On-screen size (CSS px, at the current zoom) of a group of world points,
+   * and the smallest on-screen distance between two of them. Ignores clipping.
+   */
+  measure: (points: THREE.Vector3[]) => { width: number; height: number; minSpacing: number };
+  /** Zoom range allowed by the controls. */
+  zoomLimits: () => { min: number; max: number };
+  /** World point on the ground under a canvas position (CSS px), or null. */
+  groundPointAt: (x: number, y: number) => THREE.Vector3 | null;
 };
 
 /* ---------------- Palette (from the reference art) ---------------- */
@@ -243,13 +252,18 @@ export function buildWorld(host: HTMLElement, options: WorldOptions): WorldHandl
 
   /* Renderer */
   const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, mobile ? 1.5 : 2));
+  // Phones fill far fewer pixels at 1.25x; the soft pastel scene hides the difference.
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, mobile ? 1.25 : 1.75));
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.toneMappingExposure = 1.02;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
+  // Nothing that casts a shadow ever moves and the sun is fixed in world space,
+  // so the shadow map is drawn once instead of on every frame.
+  renderer.shadowMap.autoUpdate = false;
+  renderer.shadowMap.needsUpdate = true;
   renderer.domElement.setAttribute("aria-hidden", "true");
   host.prepend(renderer.domElement);
 
@@ -1262,6 +1276,39 @@ export function buildWorld(host: HTMLElement, options: WorldOptions): WorldHandl
 
   const css = { width: 1, height: 1 };
   const projected = new THREE.Vector3();
+  const raycaster = new THREE.Raycaster();
+  const groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+  const groundPointAt = (x: number, y: number) => {
+    const ndc = new THREE.Vector2((x / css.width) * 2 - 1, -(y / css.height) * 2 + 1);
+    raycaster.setFromCamera(ndc, camera);
+    const hit = new THREE.Vector3();
+    return raycaster.ray.intersectPlane(groundPlane, hit) ? hit : null;
+  };
+
+  const viewPoint = new THREE.Vector3();
+  const measure = (points: THREE.Vector3[]) => {
+    camera.updateMatrixWorld();
+    const pxPerUnit = (css.height / (camera.top - camera.bottom)) * camera.zoom;
+    const screen = points.map((point) => {
+      viewPoint.copy(point).applyMatrix4(camera.matrixWorldInverse);
+      return [viewPoint.x * pxPerUnit, viewPoint.y * pxPerUnit] as const;
+    });
+    let minX = Infinity; let maxX = -Infinity; let minY = Infinity; let maxY = -Infinity;
+    for (const [x, y] of screen) {
+      minX = Math.min(minX, x); maxX = Math.max(maxX, x);
+      minY = Math.min(minY, y); maxY = Math.max(maxY, y);
+    }
+    let minSpacing = Infinity;
+    const limit = Math.min(screen.length, 400);
+    for (let i = 0; i < limit; i += 1) {
+      for (let j = 0; j < i; j += 1) {
+        const d = Math.hypot(screen[i][0] - screen[j][0], screen[i][1] - screen[j][1]);
+        if (d < minSpacing) minSpacing = d;
+      }
+    }
+    return { width: points.length ? maxX - minX : 0, height: points.length ? maxY - minY : 0, minSpacing };
+  };
+
   const project = (point: THREE.Vector3) => {
     projected.copy(point).project(camera);
     if (projected.z < -1 || projected.z > 1) return null;
@@ -1345,6 +1392,9 @@ export function buildWorld(host: HTMLElement, options: WorldOptions): WorldHandl
     heightAt,
     focus,
     getZoom: () => camera.zoom,
+    zoomLimits: () => ({ min: controls.minZoom, max: controls.maxZoom }),
+    measure,
+    groundPointAt,
   };
 }
 

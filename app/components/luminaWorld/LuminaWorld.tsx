@@ -23,8 +23,20 @@ const SIZE_WANDER = [20, 16];
 const SIZE_REGION = [40, 32];
 const SIZE_SELECTED = [64, 48];
 
+/** Horizontal room factor for pins that show a name label. */
+const LABEL_STRETCH = 1.9;
+/** Above this many wandering pins, each one is moved every other frame. */
+const INTERLEAVE_ABOVE = 300;
+/** Adaptive zoom: wanted on-screen gap (px) between two highlighted KOLs. */
+const TARGET_SPACING = 56;
+
 /** How far (world units) a wandering KOL strolls from their fixed spot. */
 const WANDER_RADIUS = 1.7;
+
+/** While the camera is idle the world is drawn at about 30 fps. */
+const IDLE_FRAME_MS = 30;
+/** The world pauses while the page scrolls, and resumes this long after the last scroll event. */
+const SCROLL_PAUSE_MS = 140;
 
 type Walker = {
   phaseX: number;
@@ -33,6 +45,10 @@ type Walker = {
   speedZ: number;
   /** 0 = wandering, 1 = standing still at the home spot. */
   still: number;
+  /** Last values written to the DOM, to skip writes that change nothing. */
+  lastX: number;
+  lastY: number;
+  lastZ: string;
 };
 
 function hashUnit(text: string, salt: number) {
@@ -54,10 +70,28 @@ function makeWalker(id: string): Walker {
     speedX: 0.16 + hashUnit(id, 3) * 0.18,
     speedZ: 0.13 + hashUnit(id, 4) * 0.18,
     still: 0,
+    lastX: NaN,
+    lastY: NaN,
+    lastZ: "",
   };
 }
 
-type ScreenPin = { el: HTMLButtonElement; x: number; y: number; size: number; selected: boolean };
+type ScreenPin = { el: HTMLButtonElement; walker: Walker; x: number; y: number; size: number; selected: boolean };
+
+function writePin(pin: ScreenPin, zIndex: string) {
+  const { walker, el } = pin;
+  // (Written as !(<=) so the first write, when last* is NaN, always happens.)
+  if (!(Math.abs(pin.x - walker.lastX) <= 0.2 && Math.abs(pin.y - walker.lastY) <= 0.2)) {
+    walker.lastX = pin.x;
+    walker.lastY = pin.y;
+    el.style.transform = `translate3d(${pin.x.toFixed(1)}px, ${pin.y.toFixed(1)}px, 0) translate(-50%, -100%)`;
+  }
+  if (walker.lastZ !== zIndex) {
+    walker.lastZ = zIndex;
+    el.style.zIndex = zIndex;
+  }
+  if (el.dataset.shown !== "true") el.dataset.shown = "true";
+}
 
 /**
  * Screen-space avoidance for the highlighted (named) pins: pushes overlapping
@@ -65,7 +99,7 @@ type ScreenPin = { el: HTMLButtonElement; x: number; y: number; size: number; se
  */
 function separatePins(pins: ScreenPin[], width: number, height: number) {
   if (pins.length < 2) return;
-  const cell = 64;
+  const cell = 64 * LABEL_STRETCH;
   const grid = new Map<number, number[]>();
   const keyOf = (cx: number, cy: number) => (cx + 100) * 1000 + (cy + 100);
   for (let iteration = 0; iteration < 16; iteration += 1) {
@@ -87,7 +121,9 @@ function separatePins(pins: ScreenPin[], width: number, height: number) {
             if (j <= i) continue;
             const b = pins[j];
             const minimum = ((a.size + b.size) / 2) * 0.9;
-            let dx = b.x - a.x;
+            // Names sit under the avatars and are wide, so pins need more room side by
+            // side than above each other: measure distance in a horizontally squashed space.
+            let dx = (b.x - a.x) / LABEL_STRETCH;
             let dy = b.y - a.y;
             let distance = Math.hypot(dx, dy);
             if (distance >= minimum) continue;
@@ -100,9 +136,9 @@ function separatePins(pins: ScreenPin[], width: number, height: number) {
             const push = (minimum - distance) / 2;
             const aShare = a.selected ? 0 : b.selected ? 2 : 1;
             const bShare = 2 - aShare;
-            a.x -= (dx / distance) * push * aShare;
+            a.x -= (dx / distance) * push * aShare * LABEL_STRETCH;
             a.y -= (dy / distance) * push * aShare;
-            b.x += (dx / distance) * push * bShare;
+            b.x += (dx / distance) * push * bShare * LABEL_STRETCH;
             b.y += (dy / distance) * push * bShare;
             moved = true;
           }
@@ -187,6 +223,41 @@ export default function LuminaWorld({ kols, activeRegion, selectedId, onSelect }
     setPlacedVersion((value) => value + 1);
   }, [kolIdsKey, ready]);
 
+  /*
+   * Adaptive zoom for a country: frame all of its KOLs, zooming in only as far
+   * as needed to give the closest two about TARGET_SPACING px, and never so far
+   * that some of them leave the view. Small groups (even three KOLs) are framed
+   * tightly. Same world, same scene: only the camera moves.
+   */
+  useEffect(() => {
+    const world = worldRef.current;
+    if (!world || !placedVersion) return;
+    if (selectedIdRef.current) return; // the selection effect below frames the selected KOL
+    if (activeRegion === ALL_REGIONS) {
+      world.resetView();
+      return;
+    }
+    const points = kolsRef.current
+      .filter((kol) => kol.region === activeRegion)
+      .map((kol) => positionsRef.current.get(kol.id))
+      .filter((point): point is THREE.Vector3 => Boolean(point));
+    if (!points.length) return;
+    const host = hostRef.current;
+    const width = host?.clientWidth ?? 800;
+    const height = host?.clientHeight ?? 600;
+    const zoom = world.getZoom();
+    const { width: spanX, height: spanY, minSpacing } = world.measure(points);
+    // Zoom at which every KOL (plus avatar and name) fits on screen.
+    const fitZoom = zoom * Math.min((width * 0.78) / Math.max(spanX, 1), (height * 0.62) / Math.max(spanY, 1));
+    // Zoom at which the closest two are TARGET_SPACING px apart.
+    const spacingZoom = Number.isFinite(minSpacing) && minSpacing > 0 ? zoom * (TARGET_SPACING / minSpacing) : fitZoom;
+    const { min, max } = world.zoomLimits();
+    const wanted = points.length <= 5 ? Math.min(fitZoom, max * 0.6) : Math.min(fitZoom, Math.max(spacingZoom, 1));
+    const cx = points.reduce((sum, point) => sum + point.x, 0) / points.length;
+    const cz = points.reduce((sum, point) => sum + point.z, 0) / points.length;
+    world.focus(cx, cz, Math.min(max, Math.max(min, 1, wanted)));
+  }, [activeRegion, placedVersion]);
+
   // Selecting a KOL glides the camera to them.
   useEffect(() => {
     const world = worldRef.current;
@@ -210,6 +281,13 @@ export default function LuminaWorld({ kols, activeRegion, selectedId, onSelect }
     const mobileQuery = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT}px)`);
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const point = { x: 0, y: 0, z: 0 } as THREE.Vector3;
+    let frameCount = 0;
+    // While the camera moves every pin must follow it on every frame.
+    let cameraMoving = false;
+    let lastZoom = 0;
+    let lastProbe = { x: 0, y: 0 };
+    const probe = { x: 0, y: 0, z: 0 } as THREE.Vector3;
+    let scrollingUntil = 0;
 
     const placePins = (dt: number) => {
       if (!world) return;
@@ -219,8 +297,11 @@ export default function LuminaWorld({ kols, activeRegion, selectedId, onSelect }
       const stillBlend = 1 - Math.exp(-dt / 0.25);
       const highlighted: ScreenPin[] = [];
       const wandering: ScreenPin[] = [];
+      frameCount += 1;
+      const interleave = kolsRef.current.length > INTERLEAVE_ABOVE;
 
-      for (const kol of kolsRef.current) {
+      for (let index = 0; index < kolsRef.current.length; index += 1) {
+        const kol = kolsRef.current[index];
         const el = pinRefs.current.get(kol.id);
         const home = positionsRef.current.get(kol.id);
         const walker = walkersRef.current.get(kol.id);
@@ -228,6 +309,9 @@ export default function LuminaWorld({ kols, activeRegion, selectedId, onSelect }
         const isSelected = kol.id === selected;
         const isRegion = region !== ALL_REGIONS && kol.region === region;
         const mode = isSelected ? "selected" : isRegion ? "region" : "wander";
+        // Many walkers: each settled wanderer moves on every other frame (they stroll slowly).
+        if (interleave && mode === "wander" && el.dataset.mode === mode && walker.still < 0.01
+          && (index & 1) !== (frameCount & 1) && !cameraMoving) continue;
         if (el.dataset.mode !== mode) el.dataset.mode = mode;
 
         // Highlighted KOLs walk back to their spot and stand still; others stroll around it.
@@ -247,32 +331,37 @@ export default function LuminaWorld({ kols, activeRegion, selectedId, onSelect }
           continue;
         }
         const pinSize = (isSelected ? SIZE_SELECTED : isRegion ? SIZE_REGION : SIZE_WANDER)[sizeIndex];
-        const pin = { el, x: screen.x, y: screen.y, size: pinSize + 10, selected: isSelected };
+        const pin = { el, walker, x: screen.x, y: screen.y, size: pinSize + 10, selected: isSelected };
         if (mode === "wander") wandering.push(pin);
         else highlighted.push(pin);
       }
 
       separatePins(highlighted, size.width, size.height);
-      for (const pin of wandering) {
-        pin.el.style.transform = `translate3d(${pin.x.toFixed(1)}px, ${pin.y.toFixed(1)}px, 0) translate(-50%, -100%)`;
-        pin.el.style.zIndex = String(10 + Math.round(pin.y / 8));
-        if (pin.el.dataset.shown !== "true") pin.el.dataset.shown = "true";
-      }
-      for (const pin of highlighted) {
-        pin.el.style.transform = `translate3d(${pin.x.toFixed(1)}px, ${pin.y.toFixed(1)}px, 0) translate(-50%, -100%)`;
-        pin.el.style.zIndex = pin.selected ? "400" : String(200 + Math.round(pin.y / 8));
-        if (pin.el.dataset.shown !== "true") pin.el.dataset.shown = "true";
-      }
+      for (const pin of wandering) writePin(pin, String(10 + Math.round(pin.y / 8)));
+      for (const pin of highlighted) writePin(pin, pin.selected ? "400" : String(200 + Math.round(pin.y / 8)));
     };
 
     const loop = () => {
       frame = 0;
       if (!world || !visible || disposed) return;
       const now = performance.now();
+      // Scrolling the page never changes what the canvas shows (pins are positioned
+      // inside it), so the world sits still while the page scrolls and the browser
+      // keeps the whole frame budget for a smooth scroll.
+      // When the camera is idle, drawing ~30 times a second is plenty for the slow
+      // strolling avatars and the water.
+      if (now < scrollingUntil || (!cameraMoving && now - last < IDLE_FRAME_MS)) {
+        frame = requestAnimationFrame(loop);
+        return;
+      }
       const dt = Math.min(0.1, (now - last) / 1000);
       last = now;
       time += dt;
       world.frame(dt);
+      const probed = world.project(probe) ?? { x: -1, y: -1 };
+      cameraMoving = world.getZoom() !== lastZoom || probed.x !== lastProbe.x || probed.y !== lastProbe.y;
+      lastZoom = world.getZoom();
+      lastProbe = probed;
       placePins(dt);
       frame = requestAnimationFrame(loop);
     };
@@ -280,6 +369,29 @@ export default function LuminaWorld({ kols, activeRegion, selectedId, onSelect }
       if (frame || !world || !visible) return;
       last = performance.now();
       frame = requestAnimationFrame(loop);
+    };
+
+    // Tapping/clicking an area of the map (not dragging) glides in on that spot.
+    const down = { x: 0, y: 0, at: 0, pointers: 0 };
+    const tapDown = (event: PointerEvent) => {
+      down.pointers += 1;
+      down.x = event.clientX;
+      down.y = event.clientY;
+      down.at = performance.now();
+    };
+    const tapUp = (event: PointerEvent) => {
+      const multiTouch = down.pointers > 1;
+      down.pointers = Math.max(0, down.pointers - 1);
+      if (!world || multiTouch) return;
+      if (Math.hypot(event.clientX - down.x, event.clientY - down.y) > 6) return;
+      if (performance.now() - down.at > 450) return;
+      const rect = host.getBoundingClientRect();
+      const ground = world.groundPointAt(event.clientX - rect.left, event.clientY - rect.top);
+      if (ground) world.focus(ground.x, ground.z, Math.min(world.zoomLimits().max, world.getZoom() * 1.7));
+    };
+
+    const tapCancel = () => {
+      down.pointers = Math.max(0, down.pointers - 1);
     };
 
     const build = async () => {
@@ -298,32 +410,48 @@ export default function LuminaWorld({ kols, activeRegion, selectedId, onSelect }
       resize();
       resizeObserver = new ResizeObserver(resize);
       resizeObserver.observe(host);
+      world.canvas.addEventListener("pointerdown", tapDown);
+      world.canvas.addEventListener("pointerup", tapUp);
+      world.canvas.addEventListener("pointercancel", tapCancel);
       setReady(true);
       startLoop();
     };
 
+    // Build a little before the section arrives (never inside the homepage intro)...
     const observer = new IntersectionObserver(
       (entries) => {
-        visible = entries.some((entry) => entry.isIntersecting);
-        if (visible && !world && !idle) {
-          // Build when the browser is idle, never inside the homepage intro.
-          const run = () => { void build(); };
-          idle = typeof window.requestIdleCallback === "function"
-            ? window.requestIdleCallback(run, { timeout: 600 })
-            : (setTimeout(run, 120) as unknown as number);
-        }
-        if (visible) startLoop();
+        if (!entries.some((entry) => entry.isIntersecting) || world || idle) return;
+        const run = () => { void build(); };
+        idle = typeof window.requestIdleCallback === "function"
+          ? window.requestIdleCallback(run, { timeout: 600 })
+          : (setTimeout(run, 120) as unknown as number);
       },
       { rootMargin: "300px 0px" },
     );
     observer.observe(host);
+    // ...but only draw while some of it is actually on screen.
+    const runObserver = new IntersectionObserver((entries) => {
+      visible = entries.some((entry) => entry.isIntersecting);
+      if (visible) startLoop();
+    });
+    runObserver.observe(host);
+
+    const onScroll = () => {
+      scrollingUntil = performance.now() + SCROLL_PAUSE_MS;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true, capture: true });
 
     return () => {
       disposed = true;
       observer.disconnect();
+      runObserver.disconnect();
+      window.removeEventListener("scroll", onScroll, { capture: true });
       resizeObserver?.disconnect();
       if (frame) cancelAnimationFrame(frame);
       if (idle && typeof window.cancelIdleCallback === "function") window.cancelIdleCallback(idle);
+      world?.canvas.removeEventListener("pointerdown", tapDown);
+      world?.canvas.removeEventListener("pointerup", tapUp);
+      world?.canvas.removeEventListener("pointercancel", tapCancel);
       world?.dispose();
       worldRef.current = null;
     };
