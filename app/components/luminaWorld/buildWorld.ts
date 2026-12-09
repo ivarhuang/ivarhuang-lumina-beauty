@@ -30,6 +30,7 @@ import {
   type V2,
   type WorldIndex,
 } from "./worldLayout";
+import { placeKolsInWorld, type Footprint } from "./kolWorldPlacement";
 
 export type WorldOptions = { mobile: boolean };
 
@@ -41,6 +42,16 @@ export type WorldHandle = {
   zoomBy: (factor: number) => void;
   resetView: () => void;
   dispose: () => void;
+  /** Fixed, seeded world positions for KOLs (no scene rebuild). */
+  setKols: (ids: string[]) => Map<string, THREE.Vector3>;
+  /** Screen position (CSS px inside the canvas) of a world point; null when off screen. */
+  project: (point: THREE.Vector3) => { x: number; y: number } | null;
+  /** Ground height (plus pin lift) at (x, z). */
+  heightAt: (x: number, z: number) => number;
+  /** Smoothly move the view to centre on (x, z), optionally zooming. */
+  focus: (x: number, z: number, zoom?: number) => void;
+  /** Current zoom (1 = starting view). */
+  getZoom: () => number;
 };
 
 /* ---------------- Palette (from the reference art) ---------------- */
@@ -367,7 +378,6 @@ export function buildWorld(host: HTMLElement, options: WorldOptions): WorldHandl
   };
 
   /* ---------- Occupancy (buildings, trees, landmarks) ---------- */
-  type Footprint = { x: number; z: number; r: number };
   const occupied: Footprint[] = [];
   const occGrid = new Map<number, Footprint[]>();
   const OCC_CELL = 8;
@@ -394,6 +404,7 @@ export function buildWorld(host: HTMLElement, options: WorldOptions): WorldHandl
     }
     return true;
   };
+  const buildingFootprints: Footprint[] = [];
   const inPlaza = (x: number, z: number, pad = 0) =>
     ((x - PLAZA.x) / (PLAZA.rx + pad)) ** 2 + ((z - PLAZA.z) / (PLAZA.rz + pad)) ** 2 < 1;
 
@@ -963,6 +974,7 @@ export function buildWorld(host: HTMLElement, options: WorldOptions): WorldHandl
     }
     blobShadow(x, z, footprint * 1.35, 1);
     occupy(x, z, footprint);
+    buildingFootprints.push({ x, z, r: footprint });
   };
 
   // Landmarks first, at fixed spots matching the reference composition.
@@ -1198,6 +1210,8 @@ export function buildWorld(host: HTMLElement, options: WorldOptions): WorldHandl
   const MIN_HALF_HEIGHT = 26;
   const setSize = (width: number, height: number) => {
     renderer.setSize(width, height, false);
+    css.width = width;
+    css.height = height;
     const aspect = width / Math.max(1, height);
     // Narrow (phone) frames show a tighter crop of the same view.
     let halfW = VIEW_HALF_WIDTH * clamp(0.62 + (aspect - 1) * 1.2, 0.62, 1);
@@ -1221,8 +1235,42 @@ export function buildWorld(host: HTMLElement, options: WorldOptions): WorldHandl
   };
   const resetView = () => {
     resetting = true;
+    focusGoal = null;
     zoomGoal = 1;
   };
+  let focusGoal: THREE.Vector3 | null = null;
+  const focusDelta = new THREE.Vector3();
+  const focus = (x: number, z: number, zoom?: number) => {
+    resetting = false;
+    focusGoal = new THREE.Vector3(clamp(x, -70, 70), 0, clamp(z, -48, 48));
+    if (zoom !== undefined) zoomGoal = clamp(zoom, controls.minZoom, controls.maxZoom);
+  };
+
+  /* ---------- KOL spots ---------- */
+  // KOLs are drawn as HTML avatar pins by LuminaWorld.tsx; the world only owns their fixed spots.
+  const PIN_LIFT = 0.3;
+  const setKols = (ids: string[]) => {
+    const spots = placeKolsInWorld(ids, index, buildingFootprints);
+    const positions = new Map<string, THREE.Vector3>();
+    for (const id of ids) {
+      const spot = spots.get(id);
+      if (spot) positions.set(id, new THREE.Vector3(spot.x, spot.y + PIN_LIFT, spot.z));
+    }
+    return positions;
+  };
+  const heightAt = (x: number, z: number) => groundHeight(index, x, z) + PIN_LIFT;
+
+  const css = { width: 1, height: 1 };
+  const projected = new THREE.Vector3();
+  const project = (point: THREE.Vector3) => {
+    projected.copy(point).project(camera);
+    if (projected.z < -1 || projected.z > 1) return null;
+    const x = (projected.x * 0.5 + 0.5) * css.width;
+    const y = (-projected.y * 0.5 + 0.5) * css.height;
+    if (x < -40 || x > css.width + 40 || y < -40 || y > css.height + 40) return null;
+    return { x, y };
+  };
+
   const homeOffset = new THREE.Vector3();
 
   let time = 0;
@@ -1244,6 +1292,12 @@ export function buildWorld(host: HTMLElement, options: WorldOptions): WorldHandl
         zoomGoal = null;
       }
     }
+    if (focusGoal) {
+      focusDelta.subVectors(focusGoal, controls.target).multiplyScalar(blend);
+      controls.target.add(focusDelta);
+      camera.position.add(focusDelta);
+      if (controls.target.distanceTo(focusGoal) < 0.02) focusGoal = null;
+    }
     if (resetting) {
       controls.target.lerp(HOME_TARGET, blend);
       homeOffset.set(
@@ -1262,6 +1316,7 @@ export function buildWorld(host: HTMLElement, options: WorldOptions): WorldHandl
 
   const stopReset = () => {
     resetting = false;
+    focusGoal = null;
     zoomGoal = null;
   };
   controls.addEventListener("start", stopReset);
@@ -1278,7 +1333,19 @@ export function buildWorld(host: HTMLElement, options: WorldOptions): WorldHandl
     renderer.domElement.remove();
   };
 
-  return { canvas: renderer.domElement, setSize, frame, zoomBy, resetView, dispose };
+  return {
+    canvas: renderer.domElement,
+    setSize,
+    frame,
+    zoomBy,
+    resetView,
+    dispose,
+    setKols,
+    project,
+    heightAt,
+    focus,
+    getZoom: () => camera.zoom,
+  };
 }
 
 // Re-exported for later phases (KOL placement uses the same terrain data).

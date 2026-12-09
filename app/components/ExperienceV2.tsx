@@ -5,7 +5,7 @@ import Image from "next/image";
 import kolData from "@/public/experience/data/kol.json";
 import presetData from "@/public/experience/data/presets.json";
 import { countryLabel } from "./kolPlacement";
-import LuminaWorld from "./luminaWorld/LuminaWorld";
+import LuminaWorld, { ALL_REGIONS } from "./luminaWorld/LuminaWorld";
 import { buildPresetLibrary, type Preset } from "./presetGenerator";
 import styles from "./ExperienceV2.module.css";
 
@@ -78,10 +78,11 @@ export default function ExperienceV2() {
       region.count += 1;
       byCode.set(kol.region, region);
     }
-    return [...byCode.values()];
+    // "ALL" first: every KOL wanders the world as a small avatar.
+    return [{ code: ALL_REGIONS, label: "ALL", count: kols.length }, ...byCode.values()];
   }, [kols]);
-  const [activeRegion, setActiveRegion] = useState<CountryCode>(() => BASE_KOLS[0]?.region ?? "TW");
-  // null = country browse state (dots); an id = person selection state (avatar).
+  const [activeRegion, setActiveRegion] = useState<CountryCode>(ALL_REGIONS);
+  // null = nobody selected; an id = that KOL is selected (large avatar, camera focus).
   const [selectedId, setSelectedId] = useState<string | null>(null);
   // KOL shown in the right panels. Follows the selection; on country switch it
   // shows the new country's first creator without selecting anyone.
@@ -97,7 +98,7 @@ export default function ExperienceV2() {
     // Deferred so the first render always matches the server-rendered page.
     queueMicrotask(() => {
       setKols(testKols);
-      setActiveRegion(testKols[0].region);
+      setActiveRegion(ALL_REGIONS);
       setPanelId(testKols[0].id);
     });
   }, []);
@@ -105,7 +106,7 @@ export default function ExperienceV2() {
   const region = regions.find((item) => item.code === activeRegion) ?? regions[0];
   const selectedKol = kols.find((kol) => kol.id === panelId) ?? kols[0];
   const regionKols = useMemo(
-    () => kols.filter((kol) => kol.region === activeRegion),
+    () => (activeRegion === ALL_REGIONS ? kols : kols.filter((kol) => kol.region === activeRegion)),
     [kols, activeRegion],
   );
   // Seeded by KOL id: the same KOL always gets the same three routines.
@@ -126,9 +127,15 @@ export default function ExperienceV2() {
     setPresetIndex(0);
   }, []);
 
+  const selectKolById = useCallback((id: string) => {
+    const kol = kols.find((item) => item.id === id);
+    if (kol) selectKol(kol);
+  }, [kols, selectKol]);
+
   const selectRegion = (code: CountryCode) => {
-    const first = kols.find((kol) => kol.region === code && !kol.isPlaceholder)
-      ?? kols.find((kol) => kol.region === code);
+    const inRegion = (kol: Kol) => code === ALL_REGIONS || kol.region === code;
+    const first = kols.find((kol) => inRegion(kol) && !kol.isPlaceholder)
+      ?? kols.find(inRegion);
     setActiveRegion(code);
     setSelectedId(null);
     if (first) setPanelId(first.id);
@@ -138,8 +145,12 @@ export default function ExperienceV2() {
   return (
     <div className={styles.root}>
       <div className={styles.globeStage}>
-        {/* Phase 1: the world itself. KOL dots/avatars are added in phase 2. */}
-        <LuminaWorld />
+        <LuminaWorld
+          kols={kols}
+          activeRegion={activeRegion}
+          selectedId={selectedId}
+          onSelect={selectKolById}
+        />
         <h2 className={`${styles.heroTitle} contentSectionHeroTitle experienceHeroTitle`}>
           <span className="experienceHeroBeauty">BEAUTY</span>
           <br />

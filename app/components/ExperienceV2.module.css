@@ -155,6 +155,132 @@
   background: currentColor;
 }
 
+/* KOL avatar pins on the world */
+.worldPins {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.worldPin {
+  --pin: 20px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  opacity: 0;
+  visibility: hidden;
+  will-change: transform;
+  transition: opacity 0.35s ease, visibility 0s linear 0.35s;
+}
+
+.worldPin[data-shown="true"] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.35s ease, visibility 0s linear 0s;
+}
+
+.worldPin[data-mode="region"] {
+  --pin: 40px;
+}
+
+/* With a country picked, everyone else keeps wandering but steps back visually. */
+.worldPins[data-focus="true"] .worldPin[data-mode="wander"][data-shown="true"] {
+  opacity: 0.55;
+}
+
+.worldPin[data-mode="selected"] {
+  --pin: 64px;
+}
+
+.worldPinAvatar {
+  position: relative;
+  order: 1;
+  width: var(--pin);
+  height: var(--pin);
+  margin-bottom: calc(var(--pin) * 0.2);
+  border-radius: 50%;
+  border: max(2px, calc(var(--pin) * 0.075)) solid #fff;
+  background: #fde7ef;
+  box-shadow: 0 4px 12px rgba(150, 60, 110, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.4);
+  transition: width 0.35s ease, height 0.35s ease, margin 0.35s ease, border-width 0.35s ease, box-shadow 0.35s ease;
+}
+
+.worldPinAvatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Pin tail pointing at the KOL's spot on the map. */
+.worldPinAvatar::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--pin) * -0.3);
+  width: calc(var(--pin) * 0.26);
+  height: calc(var(--pin) * 0.26);
+  background: #fff;
+  border-radius: 0 0 4px 0;
+  transform: translateX(-50%) rotate(45deg);
+  z-index: -1;
+}
+
+/* Small wandering pins: a lighter shadow keeps 1000 of them cheap to paint. */
+.worldPin[data-mode="wander"] .worldPinAvatar {
+  box-shadow: 0 2px 4px rgba(150, 60, 110, 0.25);
+}
+
+.worldPin[data-mode="selected"] .worldPinAvatar {
+  box-shadow: 0 0 0 4px rgba(255, 214, 140, 0.55), 0 0 26px rgba(255, 205, 120, 0.8), 0 8px 18px rgba(150, 60, 110, 0.3);
+}
+
+.worldPinName {
+  position: absolute;
+  top: calc(100% + 3px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #b2416f;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(150, 60, 110, 0.2);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.worldPin[data-mode="region"] .worldPinName,
+.worldPin[data-mode="selected"] .worldPinName,
+.worldPin:hover .worldPinName,
+.worldPin:focus-visible .worldPinName {
+  opacity: 1;
+}
+
+.worldPin[data-mode="selected"] .worldPinName {
+  font-size: 12px;
+}
+
+.worldPin:focus-visible .worldPinAvatar {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
 .heroTitle {
   position: absolute !important;
   z-index: 1 !important;
@@ -897,6 +1023,22 @@
     width: 32px;
     height: 32px;
     font-size: 17px;
+  }
+
+  .worldPin {
+    --pin: 16px;
+  }
+
+  .worldPin[data-mode="region"] {
+    --pin: 32px;
+  }
+
+  .worldPin[data-mode="selected"] {
+    --pin: 48px;
+  }
+
+  .worldPinName {
+    font-size: 9px;
   }
 
   .globeHint {
