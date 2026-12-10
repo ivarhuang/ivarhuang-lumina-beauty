@@ -2452,6 +2452,16 @@ a {
   pointer-events: none;
 }
 
+/* Match each editorial page surface so the shared Header does not read as
+   a separate colour band. Logo, navigation geometry and behaviour stay shared. */
+#products > .siteHeader {
+  background: #f5f0e9;
+}
+
+#technology > .siteHeader {
+  background: linear-gradient(115deg, #887367, #b69b8e);
+}
+
 .terrainNav {
   --nav-ink: #4a3f38;
   --nav-ease: cubic-bezier(0.22, 0.7, 0.2, 1);

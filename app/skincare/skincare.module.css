@@ -10,6 +10,10 @@
   background: #eee5df;
 }
 
+.page > :global(.siteHeader) {
+  background: #f5ede7;
+}
+
 .content {
   color: #4d413a;
   font-family: Arial, sans-serif;
