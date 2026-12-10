@@ -7,7 +7,8 @@ import {
 import ExperienceV2 from "./components/ExperienceV2";
 import BrandLogo from "./components/BrandLogo";
 import TerrainPageHeader from "./components/TerrainPageHeader";
-import AIPersonalizedCare from "./components/AIPersonalizedCare";
+import BeautyDevicePage from "./components/AIPersonalizedCare";
+import { ProductMobileMenu, ProductNavMenu } from "./components/ProductNav";
 
 const shopGallery = [
   {
@@ -121,7 +122,7 @@ export default function Home() {
             </a>
             <nav className="heroNav" aria-label="Primary navigation">
               <a href="#home">HOME</a>
-              <a href="#products">PRODUCT</a>
+              <ProductNavMenu />
               <a href="#technology">EXPERIENCE</a>
               <a href="#about">ABOUT</a>
               <a href="#shop">SHOP</a>
@@ -148,7 +149,7 @@ export default function Home() {
 
           <nav className={`terrainMobileMenu ${menuOpen ? "isOpen" : ""}`} aria-label="Mobile navigation">
             <a href="#home" onClick={() => setMenuOpen(false)}>HOME</a>
-            <a href="#products" onClick={() => setMenuOpen(false)}>PRODUCT</a>
+            <ProductMobileMenu onNavigate={() => setMenuOpen(false)} />
             <a href="#technology" onClick={() => setMenuOpen(false)}>EXPERIENCE</a>
             <a href="#about" onClick={() => setMenuOpen(false)}>ABOUT</a>
             <a href="#shop" onClick={() => setMenuOpen(false)}>SHOP</a>
@@ -168,252 +169,10 @@ export default function Home() {
         </section>
 
         {/* ==================================================
-            PRODUCT PAGE
+            PRODUCT — BEAUTY DEVICE
         ================================================== */}
 
-        <section
-          id="products"
-          className="productPage"
-        >
-          {/* TOP */}
-
-          <TerrainPageHeader active="products" variant="white" />
-
-          {/* BIG TITLE */}
-
-          <h2 className="productPageTitle">
-            PRODUCT
-          </h2>
-
-          {/* MAIN */}
-
-          <div className="productLayout">
-            {/* LEFT */}
-
-            <div className="productMediaColumn">
-              <div className="productMedia productVisual">
-                <div
-                  className="productVisualGlow"
-                  aria-hidden="true"
-                />
-
-                <img
-                  className="productDeviceImage"
-                  src="/product-tech.png"
-                  alt="TERRAIN Beauty Device"
-                />
-
-                <div
-                  className="productVisualWords"
-                  aria-hidden="true"
-                >
-                  <span>BEAUTY</span>
-                  <span>ENGINEERED</span>
-                </div>
-              </div>
-            </div>
-
-            {/* RIGHT */}
-
-            <div className="productContent">
-              <div className="techMotion">
-                <div className="techMotionHead">
-                  <span>TECHNOLOGY MATRIX</span>
-                  <span>01 — 08</span>
-                </div>
-
-                <div className="techMotionRail">
-                  <div className="techMotionLabels">
-                    <span>RF</span>
-                    <span>EP</span>
-                    <span>EMS</span>
-                    <span>NIR</span>
-                    <span>nA</span>
-                    <span>LIGHT</span>
-                    <span>AI</span>
-                    <span>CUSTOM</span>
-                  </div>
-
-                  <div className="techMotionScanner" />
-                </div>
-
-                <div className="techMotionFoot techMotionFootSingle">
-                  <span>ONE SYSTEM</span>
-                </div>
-              </div>
-
-              <div className="featureGrid">
-                {/* 01 */}
-
-                <div className="featureItem">
-                  <div className="featureNumber">
-                    01
-                  </div>
-
-                  <div className="featureBody">
-                    <h3>
-                      DEEP RF THERAPY
-                    </h3>
-
-                    <p>
-                      Precision Thermal Stimulation
-                    </p>
-                  </div>
-                </div>
-
-                {/* 02 */}
-
-                <div className="featureItem">
-                  <div className="featureNumber">
-                    02
-                  </div>
-
-                  <div className="featureBody">
-                    <h3>
-                      EMS TECHNOLOGY
-                    </h3>
-
-                    <p>
-                      Muscle Stimulation
-                    </p>
-                  </div>
-                </div>
-
-                {/* 03 */}
-
-                <div className="featureItem">
-                  <div className="featureNumber">
-                    03
-                  </div>
-
-                  <div className="featureBody">
-                    <h3>
-                      SMART CHIP
-                    </h3>
-
-                    <p>
-                      AI Skin Analysis
-                    </p>
-
-                    <p>
-                      Personalized Control
-                    </p>
-                  </div>
-                </div>
-
-                {/* 04 */}
-
-                <div className="featureItem">
-                  <div className="featureNumber">
-                    04
-                  </div>
-
-                  <div className="featureBody">
-                    <h3>
-                      EP INFUSION
-                    </h3>
-
-                    <p>
-                      Enhanced Product
-                      Absorption
-                    </p>
-                  </div>
-                </div>
-
-                {/* 05 */}
-
-                <div className="featureItem">
-                  <div className="featureNumber">
-                    05
-                  </div>
-
-                  <div className="featureBody">
-                    <h3>
-                      CUSTOM
-                    </h3>
-
-                    <p>
-                      Personalized Treatment
-                    </p>
-
-                    <p>
-                      Tailored to Your Skin
-                    </p>
-                  </div>
-                </div>
-
-                {/* 06 */}
-
-                <div className="featureItem">
-                  <div className="featureNumber">
-                    06
-                  </div>
-
-                  <div className="featureBody">
-                    <h3>
-                      NIR TECHNOLOGY
-                    </h3>
-
-                    <p>
-                      Near-Infrared Light
-                    </p>
-
-                    <p>
-                      Skin Revitalization
-                    </p>
-                  </div>
-                </div>
-
-                {/* 07 */}
-
-                <div className="featureItem">
-                  <div className="featureNumber">
-                    07
-                  </div>
-
-                  <div className="featureBody">
-                    <h3>
-                      SMART CURRENT CONTROL
-                    </h3>
-
-                    <p>
-                      Personalized Stimulation
-                    </p>
-
-                    <p>
-                      nA-Level Precision
-                    </p>
-                  </div>
-                </div>
-
-                {/* 08 */}
-
-                <div className="featureItem">
-                  <div className="featureNumber">
-                    08
-                  </div>
-
-                  <div className="featureBody">
-                    <h3>
-                      LIGHT THERAPY
-                    </h3>
-
-                    <p>
-                      Radiance Boost
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-
-        {/* ==================================================
-            PRODUCT — AI PERSONALIZED CARE
-        ================================================== */}
-
-        <AIPersonalizedCare />
+        <BeautyDevicePage />
 
         {/* ==================================================
             TECHNOLOGY
@@ -423,18 +182,8 @@ export default function Home() {
           id="technology"
           className="section sectionDark contentSection experienceSection"
         >
-          <div className="contentSectionHeader">
-            <BrandLogo variant="white" className="contentSectionBrand sectionBrandLogo" />
-
-            <nav className="sectionNav">
-              <a href="#home">HOME</a>
-              <a href="#products">PRODUCT</a>
-              <a href="#technology">EXPERIENCE</a>
-              <a href="#about">ABOUT</a>
-              <a href="#shop">SHOP</a>
-              <a href="/studio/index.html">STUDIO</a>
-            </nav>
-          </div>
+          <TerrainPageHeader active="technology" variant="white" />
+          <div className="terrainHeaderSpacer" aria-hidden="true" />
 
           <div className="contentSectionPageTitle">
             EXPERIENCE
@@ -451,18 +200,8 @@ export default function Home() {
           id="about"
           className="section contentSection contentSectionAbout aboutFilmSection"
         >
-          <div className="contentSectionHeader aboutFilmHeader">
-            <BrandLogo className="contentSectionBrand sectionBrandLogo" />
-
-            <nav className="sectionNav">
-              <a href="#home">HOME</a>
-              <a href="#products">PRODUCT</a>
-              <a href="#technology">EXPERIENCE</a>
-              <a href="#about">ABOUT</a>
-              <a href="#shop">SHOP</a>
-              <a href="/studio/index.html">STUDIO</a>
-            </nav>
-          </div>
+          <TerrainPageHeader active="about" variant="white" />
+          <div className="terrainHeaderSpacer" aria-hidden="true" />
 
           <div className="contentSectionPageTitle aboutFilmPageTitle">
             ABOUT
@@ -520,18 +259,8 @@ export default function Home() {
         ================================================== */}
 
         <section id="shop" className="section shopSection">
-          <div className="contentSectionHeader shopHeader">
-            <BrandLogo className="contentSectionBrand sectionBrandLogo" />
-
-            <nav className="sectionNav">
-              <a href="#home">HOME</a>
-              <a href="#products">PRODUCT</a>
-              <a href="#technology">EXPERIENCE</a>
-              <a href="#about">ABOUT</a>
-              <a href="#shop">SHOP</a>
-              <a href="/studio/index.html">STUDIO</a>
-            </nav>
-          </div>
+          <TerrainPageHeader active="shop" variant="black" />
+          <div className="terrainHeaderSpacer" aria-hidden="true" />
 
           <div className="shopPageTitle">SHOP</div>
 

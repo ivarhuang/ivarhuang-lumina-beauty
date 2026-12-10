@@ -1,21 +1,15 @@
 /* ======================================================
-   PRODUCT — AI PERSONALIZED CARE
-   Warm nude / champagne, three-part asymmetric layout.
+   PRODUCT — BEAUTY DEVICE
+   Desktop positions follow the PRODUCT design reference
+   (1671 × 941): copy at x 5.7%, phone centred at x 53.9%
+   (11.5%–86.3% of the height), rock pedestal bottom-right.
 ====================================================== */
 
 @font-face {
   font-family: "TERRAIN Cormorant";
-  src: url("/fonts/cormorant-garamond-latin-300-normal.woff2") format("woff2");
-  font-weight: 300;
+  src: url("/fonts/cormorant-garamond-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
   font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "TERRAIN Cormorant";
-  src: url("/fonts/cormorant-garamond-latin-300-italic.woff2") format("woff2");
-  font-weight: 300;
-  font-style: italic;
   font-display: swap;
 }
 
@@ -27,31 +21,54 @@
   font-display: swap;
 }
 
-.section {
-  --serif: "TERRAIN Cormorant", "Cormorant Garamond", "Bodoni 72", Didot, Georgia, serif;
-  --sans: Arial, Helvetica, sans-serif;
-  --ink: #fff7f3;
-  --ink-soft: rgba(255, 244, 239, 0.84);
-  --ink-faint: rgba(255, 244, 239, 0.5);
-  --edge: clamp(30px, 7.5vw, 144px);
+@font-face {
+  font-family: "TERRAIN Jost";
+  src: url("/fonts/jost-latin-300-normal.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
 
-  --phone-w: clamp(244px, min(20.5vw, 36svh), 348px);
-  --device-h: clamp(340px, min(33vw, 54svh), 560px);
+@font-face {
+  font-family: "TERRAIN Jost";
+  src: url("/fonts/jost-latin-300-italic.woff2") format("woff2");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "TERRAIN Jost";
+  src: url("/fonts/jost-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.section {
+  --serif: "TERRAIN Cormorant", "Cormorant Garamond", Didot, Georgia, serif;
+  --sans: "TERRAIN Jost", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+  --ink: #fff9f6;
+  --ink-soft: rgba(255, 248, 244, 0.92);
+  --ink-mute: rgba(255, 246, 242, 0.72);
+  --device-h: min(58svh, 36vw);
 
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  min-height: max(760px, 100svh);
+  height: 100svh;
+  min-height: 700px;
   color: var(--ink);
   font-family: var(--sans);
   background:
-    radial-gradient(120% 90% at 8% 0%, #8f746f 0%, rgba(143, 116, 111, 0) 55%),
-    radial-gradient(70% 60% at 100% 100%, #c89c93 0%, rgba(200, 156, 147, 0) 70%),
-    linear-gradient(160deg, #9c7c76 0%, #b8958e 38%, #d2b0a7 72%, #c9a199 100%);
+    radial-gradient(ellipse 30% 50% at 54% 44%, #f8e4de 0%, rgba(243, 214, 206, 0.92) 30%, rgba(222, 186, 178, 0.45) 62%, rgba(206, 168, 160, 0) 100%),
+    radial-gradient(ellipse 60% 34% at 40% 100%, rgba(232, 197, 189, 0.95) 0%, rgba(226, 190, 182, 0.4) 55%, rgba(226, 190, 182, 0) 100%),
+    radial-gradient(ellipse 42% 58% at 100% 58%, rgba(214, 177, 170, 0.85) 0%, rgba(214, 177, 170, 0) 75%),
+    linear-gradient(180deg, #947671 0%, #9f7f7a 38%, #b8948d 70%, #c9a39c 100%);
 }
 
 /* ------------------------------------------------------
-   BACKGROUND LIGHT
+   BACKGROUND
 ------------------------------------------------------ */
 
 .backdrop {
@@ -61,26 +78,20 @@
   pointer-events: none;
 }
 
-.glow {
+.floor {
   position: absolute;
-  left: 54%;
-  top: 46%;
-  width: min(78vw, 1100px);
-  aspect-ratio: 1.15;
-  transform: translate(-50%, -50%);
-  background: radial-gradient(
-    closest-side,
-    rgba(255, 236, 228, 0.92) 0%,
-    rgba(246, 214, 203, 0.55) 38%,
-    rgba(236, 196, 184, 0) 100%
-  );
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 22%;
+  background: linear-gradient(0deg, rgba(232, 198, 190, 0.55), rgba(232, 198, 190, 0));
 }
 
 .silk {
   position: absolute;
-  inset: -6% -8%;
+  inset: 0;
   will-change: transform;
-  animation: silkDrift 26s ease-in-out infinite alternate;
+  animation: silkDrift 22s ease-in-out infinite alternate;
 }
 
 .silk svg {
@@ -95,97 +106,78 @@
   stroke-linecap: round;
 }
 
-.silkOne {
-  opacity: 0.8;
-}
-
-.silkTwo {
-  opacity: 0.85;
+.silkRight {
   animation-name: silkDriftAlt;
-  animation-duration: 32s;
-}
-
-.silkThree {
-  opacity: 0.6;
-  animation-duration: 38s;
-  animation-delay: -12s;
+  animation-duration: 27s;
 }
 
 @keyframes silkDrift {
-  from {
-    transform: translate3d(-1.6%, 1.2%, 0) scale(1.02, 0.97);
+  0% {
+    transform: translate3d(-1.2%, 0.8%, 0) scale(1.01, 0.98);
+    opacity: 0.86;
   }
-  to {
-    transform: translate3d(1.8%, -1.4%, 0) scale(0.99, 1.04);
+  100% {
+    transform: translate3d(1.4%, -1%, 0) scale(0.995, 1.03);
+    opacity: 1;
   }
 }
 
 @keyframes silkDriftAlt {
-  from {
-    transform: translate3d(1.4%, 1.8%, 0) rotate(-0.8deg);
+  0% {
+    transform: translate3d(1%, 1.4%, 0) rotate(-0.6deg);
+    opacity: 1;
   }
-  to {
-    transform: translate3d(-1.8%, -1.2%, 0) rotate(0.9deg);
+  100% {
+    transform: translate3d(-1.4%, -1%, 0) rotate(0.7deg);
+    opacity: 0.84;
   }
 }
 
 /* ------------------------------------------------------
-   LAYOUT — desktop: copy+steps | phone | device
+   DESKTOP STAGE (absolute, reference proportions)
 ------------------------------------------------------ */
 
 .layout {
-  position: relative;
+  position: absolute;
+  inset: 0;
   z-index: 1;
-  min-height: inherit;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 0.92fr);
-  grid-template-rows: 1fr auto auto 1fr;
-  grid-template-areas:
-    ".     phone device"
-    "copy  phone device"
-    "steps phone device"
-    ".     phone device";
-  column-gap: clamp(32px, 4.6vw, 96px);
-  padding: clamp(64px, 9svh, 110px) 0 clamp(48px, 7svh, 88px) var(--edge);
 }
 
-/* ------------------------------------------------------
-   COPY
------------------------------------------------------- */
-
 .copy {
-  grid-area: copy;
-  align-self: end;
-  max-width: 560px;
+  position: absolute;
+  left: 5.7vw;
+  top: 17.4%;
+  width: 38vw;
 }
 
 .eyebrow {
   margin: 0;
   display: flex;
   align-items: center;
-  gap: 26px;
-  font-size: clamp(11px, 0.9vw, 14px);
-  font-weight: 400;
-  letter-spacing: 0.42em;
+  gap: 1.9vw;
+  font-family: var(--sans);
+  font-weight: 300;
+  font-size: clamp(12px, 1.3vw, 24px);
+  letter-spacing: 0.34em;
+  line-height: 1;
   color: var(--ink-soft);
 }
 
 .eyebrow i {
   display: block;
-  width: clamp(56px, 6vw, 100px);
+  width: 6vw;
   height: 1px;
-  background: var(--ink-faint);
+  background: rgba(255, 246, 242, 0.75);
 }
 
 .title {
-  margin: clamp(18px, 2.4svh, 28px) 0 0;
+  margin: 3.6vh 0 0;
   font-family: var(--serif);
-  font-weight: 300;
-  font-size: clamp(58px, 5.6vw, 108px);
-  line-height: 0.92;
+  font-weight: 500;
+  font-size: clamp(56px, 6.5vw, 124px);
+  line-height: 0.88;
   letter-spacing: -0.005em;
   color: var(--ink);
-  text-shadow: 0 2px 30px rgba(120, 78, 70, 0.18);
 }
 
 .title span {
@@ -193,14 +185,13 @@
 }
 
 .lede {
-  margin: clamp(18px, 2.6svh, 30px) 0 0;
-  max-width: 26em;
-  font-family: var(--serif);
+  margin: 4.4vh 0 0;
+  font-family: var(--sans);
   font-style: italic;
-  font-weight: 400;
-  font-size: clamp(19px, 1.45vw, 26px);
-  line-height: 1.42;
-  letter-spacing: 0.01em;
+  font-weight: 300;
+  font-size: clamp(16px, 1.42vw, 27px);
+  line-height: 1.6;
+  letter-spacing: 0.02em;
   color: var(--ink-soft);
 }
 
@@ -209,11 +200,10 @@
 ------------------------------------------------------ */
 
 .steps {
-  grid-area: steps;
-  text-shadow: 0 1px 14px rgba(110, 70, 62, 0.35);
-  align-self: start;
-  width: min(100%, 520px);
-  margin-top: clamp(40px, 7svh, 76px);
+  position: absolute;
+  left: 4.3vw;
+  top: 60.4%;
+  width: 33.5vw;
 }
 
 .stepList {
@@ -225,15 +215,15 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
-/* the thin rail the dots sit on */
+/* rail the dots sit on (x 97 → 615 in the reference) */
 .stepList::before {
   content: "";
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 6px;
+  left: 4.3%;
+  right: -2%;
+  bottom: 5px;
   height: 1px;
-  background: linear-gradient(90deg, rgba(255, 244, 239, 0.55), rgba(255, 244, 239, 0.28) 85%, rgba(255, 244, 239, 0));
+  background: linear-gradient(90deg, rgba(255, 246, 242, 0.85), rgba(255, 246, 242, 0.7) 85%, rgba(255, 246, 242, 0));
 }
 
 .stepItem {
@@ -242,21 +232,18 @@
 }
 
 .stepButton {
-  --step-ink: rgba(255, 244, 239, 0.66);
   position: relative;
   width: 100%;
-  min-height: 44px;
-  padding: 0 0 30px;
+  padding: 0 0 clamp(30px, 4.6vh, 48px);
   border: 0;
   background: none;
-  color: var(--step-ink);
+  color: var(--ink-mute);
   font: inherit;
-  text-align: left;
   cursor: pointer;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
+  align-items: center;
+  gap: 0.9vh;
   transition: color 0.5s ease;
   -webkit-tap-highlight-color: transparent;
 }
@@ -270,72 +257,71 @@
 .pauseButton:focus-visible {
   outline: 1px solid var(--ink);
   outline-offset: 6px;
-  border-radius: 2px;
 }
 
 .stepNumber {
   font-family: var(--serif);
   font-style: italic;
-  font-weight: 300;
-  font-size: clamp(28px, 2.2vw, 38px);
+  font-weight: 400;
+  font-size: clamp(26px, 2.2vw, 42px);
   line-height: 1;
 }
 
-.stepDash {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
-
 .stepLabel {
-  font-size: clamp(12px, 0.95vw, 15px);
-  letter-spacing: 0.02em;
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: clamp(12px, 1.16vw, 21px);
+  line-height: 1.1;
   white-space: nowrap;
 }
 
 .stepDot {
   position: absolute;
-  left: 0;
-  bottom: 1px;
+  left: 50%;
+  bottom: 0;
   width: 11px;
   height: 11px;
+  margin-left: -5.5px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 244, 239, 0.75);
-  background: rgba(186, 146, 138, 0.6);
+  border: 1px solid rgba(255, 246, 242, 0.9);
+  background: rgba(176, 138, 131, 0.9);
   transition: background-color 0.5s ease, box-shadow 0.5s ease, transform 0.5s ease;
 }
 
 .stepItem[data-state="done"] .stepDot {
-  background: rgba(255, 244, 239, 0.7);
+  background: rgba(255, 246, 242, 0.75);
 }
 
 .stepItem[data-state="active"] .stepDot {
   background: #fffaf6;
   border-color: #fffaf6;
-  transform: scale(1.15);
+  transform: scale(1.25);
   box-shadow:
-    0 0 0 4px rgba(255, 238, 228, 0.22),
-    0 0 16px 4px rgba(255, 226, 206, 0.85);
+    0 0 0 3px rgba(255, 236, 226, 0.25),
+    0 0 14px 5px rgba(255, 214, 190, 0.9);
 }
 
-/* progress of the active stage, from its dot toward the next one */
+/* progress of the active stage, from its dot to the next */
 .stepTrack {
   position: absolute;
-  left: 14px;
-  right: 6px;
-  bottom: 6px;
+  left: calc(50% + 8px);
+  width: calc(100% - 16px);
+  bottom: 5px;
   height: 1px;
   overflow: hidden;
   pointer-events: none;
+}
+
+.stepItem:last-child .stepTrack {
+  width: calc(50% - 8px);
 }
 
 .stepProgress {
   display: block;
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, #fffaf6, rgba(255, 232, 220, 0.9));
+  background: #fffaf6;
+  box-shadow: 0 0 6px rgba(255, 236, 226, 0.9);
   transform-origin: left center;
   transform: scaleX(0);
   animation: stepProgress 5s linear forwards;
@@ -351,13 +337,14 @@
 }
 
 .pauseButton {
-  margin-top: 26px;
-  min-height: 36px;
+  margin: clamp(18px, 3vh, 30px) 0 0 calc(4.3% - 2px);
+  min-height: 32px;
   padding: 0;
   border: 0;
   background: none;
-  color: var(--ink-soft);
-  font: inherit;
+  color: var(--ink-mute);
+  font-family: var(--sans);
+  font-weight: 400;
   font-size: 11px;
   letter-spacing: 0.3em;
   text-transform: uppercase;
@@ -374,41 +361,39 @@
 
 .pauseIcon {
   position: relative;
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 244, 239, 0.6);
+  border: 1px solid rgba(255, 246, 242, 0.6);
   flex: 0 0 auto;
 }
 
-/* two bars = pause */
 .pauseIcon::before,
 .pauseIcon::after {
   content: "";
   position: absolute;
-  top: 9px;
+  top: 8.5px;
   width: 1.5px;
-  height: 9px;
+  height: 8px;
   background: currentColor;
 }
 
 .pauseIcon::before {
-  left: 11px;
+  left: 10px;
 }
 
 .pauseIcon::after {
-  left: 15px;
+  left: 14px;
 }
 
-/* triangle = play */
 .pauseIcon[data-paused="true"]::before {
-  left: 11px;
-  top: 8.5px;
+  left: 10px;
+  top: 7.5px;
   width: 0;
   height: 0;
   background: none;
   border-style: solid;
-  border-width: 5.5px 0 5.5px 8px;
+  border-width: 5px 0 5px 7.5px;
   border-color: transparent transparent transparent currentColor;
 }
 
@@ -430,28 +415,38 @@
 ------------------------------------------------------ */
 
 .phoneStage {
-  grid-area: phone;
-  align-self: center;
-  justify-self: center;
-  position: relative;
-  width: var(--phone-w);
+  position: absolute;
+  left: 53.9%;
+  bottom: 13.7%;
+  height: min(74.8%, 44vw);
+  aspect-ratio: 0.511;
+  transform: translateX(-50%);
+  container-type: size;
+}
+
+.phoneHalo {
+  position: absolute;
+  inset: -9% -22% 4%;
+  border-radius: 40%;
+  background: radial-gradient(closest-side, rgba(255, 250, 247, 1) 0%, rgba(255, 242, 236, 0.88) 50%, rgba(250, 222, 212, 0) 100%);
+  filter: blur(16px);
 }
 
 .phone {
-  --bezel: calc(var(--phone-w) * 0.038);
-  --radius: calc(var(--phone-w) * 0.17);
   position: relative;
   z-index: 1;
   width: 100%;
-  padding: var(--bezel);
-  border-radius: var(--radius);
-  background: #120d0c;
+  height: 100%;
+  padding: 3.6cqw;
+  border-radius: 16.5cqw;
+  background: #100b0a;
   box-shadow:
-    0 0 0 1.5px #e9c0ae,
-    0 0 0 3px #b98777,
-    0 0 0 3.6px #f6dccf,
-    0 40px 70px -30px rgba(92, 52, 44, 0.55),
-    0 18px 40px -18px rgba(92, 52, 44, 0.45);
+    0 0 0 1.5px #f3cdbd,
+    0 0 0 3px #b8826f,
+    0 0 0 3.8px #f8dfd3,
+    0 0 28px 10px rgba(255, 250, 247, 0.85),
+    0 0 90px 30px rgba(255, 240, 234, 0.55),
+    0 30px 60px -28px rgba(92, 52, 44, 0.5);
 }
 
 .phoneKey {
@@ -463,34 +458,35 @@
 
 .phoneKeyAction {
   left: -6px;
-  top: 17%;
+  top: 16%;
   height: 4.5%;
 }
 
 .phoneKeyUp {
   left: -6px;
-  top: 25%;
+  top: 24%;
   height: 8%;
 }
 
 .phoneKeyDown {
   left: -6px;
-  top: 35%;
+  top: 34%;
   height: 8%;
 }
 
 .phoneKeyPower {
   right: -6px;
-  top: 28%;
+  top: 27%;
   height: 12%;
   background: linear-gradient(90deg, #f0cbbb, #a87666);
 }
 
 .screen {
   position: relative;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
-  aspect-ratio: 0.485;
-  border-radius: calc(var(--radius) - var(--bezel));
+  border-radius: 13cqw;
   background: #e5ccc6;
   transform: translateZ(0);
 }
@@ -515,7 +511,6 @@
   object-fit: contain;
   object-position: center bottom;
   user-select: none;
-  /* soften only the top edge so the artwork melts into the status area */
   -webkit-mask-image: linear-gradient(180deg, transparent var(--art-top, 0%), #000 calc(var(--art-top, 0%) + 3.5%));
   mask-image: linear-gradient(180deg, transparent var(--art-top, 0%), #000 calc(var(--art-top, 0%) + 3.5%));
 }
@@ -523,10 +518,10 @@
 .island {
   position: absolute;
   z-index: 2;
-  top: calc(var(--phone-w) * 0.026);
+  top: 3cqw;
   left: 50%;
   width: 30%;
-  height: calc(var(--phone-w) * 0.068);
+  height: 7.6cqw;
   transform: translateX(-50%);
   border-radius: 999px;
   background: #0d0a09;
@@ -537,67 +532,57 @@
   inset: 0;
   z-index: 3;
   pointer-events: none;
-  background: linear-gradient(
-    125deg,
-    rgba(255, 255, 255, 0.12) 0%,
-    rgba(255, 255, 255, 0) 26%,
-    rgba(255, 255, 255, 0) 70%,
-    rgba(255, 255, 255, 0.05) 100%
-  );
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 26%, rgba(255, 255, 255, 0) 72%, rgba(255, 255, 255, 0.05) 100%);
 }
 
-.phoneShadow {
+.phoneReflection {
   position: absolute;
-  left: 8%;
-  right: 8%;
-  bottom: -18px;
-  height: 30px;
+  left: 4%;
+  right: 4%;
+  top: calc(100% + 2px);
+  height: 7%;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(110, 66, 58, 0.38), rgba(110, 66, 58, 0));
-  filter: blur(4px);
+  background:
+    radial-gradient(ellipse 50% 40% at 50% 10%, rgba(92, 52, 44, 0.32), rgba(92, 52, 44, 0) 100%),
+    linear-gradient(180deg, rgba(255, 240, 234, 0.5), rgba(255, 240, 234, 0));
+  filter: blur(3px);
 }
 
 /* ------------------------------------------------------
-   DEVICE ON ROCK
+   DEVICE ON THE NATURAL ROCK (bottom-right)
 ------------------------------------------------------ */
 
 .deviceStage {
-  grid-area: device;
-  align-self: end;
-  justify-self: stretch;
-  position: relative;
-  min-width: 0;
-  display: flex;
-  justify-content: center;
-  margin-bottom: calc(clamp(48px, 7svh, 88px) * -1 - 2px);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
 }
 
 .pedestal {
-  position: relative;
-  width: min(108%, 580px);
-  margin-right: -10%;
-  flex: 0 0 auto;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 43.75vw;
+  aspect-ratio: 731 / 241;
 }
 
 .rock {
-  position: relative;
-  z-index: 0;
   display: block;
   width: 100%;
-  height: auto;
-  filter: drop-shadow(0 -6px 30px rgba(255, 230, 220, 0.18));
+  height: 100%;
+  user-select: none;
 }
 
 .device {
-  position: relative;
+  position: absolute;
   z-index: 1;
-  /* rock top surface centre: x ≈ 50.5%, y ≈ 26% of the rock (viewBox 560×320);
-     the photo's base centre sits at 55.7% of its width */
-  left: 50.5%;
-  width: calc(var(--device-h) * 941 / 1672);
+  /* centre of the rock's top surface */
+  left: 57.5%;
+  bottom: 66.8%;
   height: var(--device-h);
-  margin-bottom: -14.6%;
-  transform: translateX(-55.7%);
+  aspect-ratio: 941 / 1672;
+  /* the photo's base centre sits at 55.7% of its width */
+  transform: translate(-55.7%, 0.6%);
 }
 
 .device img {
@@ -608,105 +593,160 @@
   height: 100%;
   object-fit: contain;
   user-select: none;
-  filter: drop-shadow(-10px 18px 24px rgba(108, 62, 52, 0.22));
+  filter: drop-shadow(-8px 14px 18px rgba(108, 62, 52, 0.22));
 }
 
 .contactShadow {
   position: absolute;
   z-index: 0;
   left: 55.7%;
-  bottom: -1.2%;
-  width: 46%;
-  height: 4.6%;
+  bottom: -1.4%;
+  width: 50%;
+  height: 5%;
   transform: translateX(-50%);
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(92, 48, 40, 0.55), rgba(92, 48, 40, 0.18) 60%, rgba(92, 48, 40, 0));
+  background: radial-gradient(closest-side, rgba(110, 62, 52, 0.55), rgba(110, 62, 52, 0.18) 60%, rgba(110, 62, 52, 0));
 }
 
 /* ------------------------------------------------------
-   TABLET (701–1100): copy on top, phone + device below
+   SHORT DESKTOP WINDOWS: keep the left column clear
+------------------------------------------------------ */
+
+@media (min-width: 1101px) and (max-height: 760px) {
+  .copy {
+    top: 15%;
+  }
+
+  .title {
+    font-size: clamp(56px, 5.6vw, 110px);
+  }
+
+  .steps {
+    top: 62%;
+  }
+}
+
+/* ------------------------------------------------------
+   TABLET (701–1100) and MOBILE: flowing layout
 ------------------------------------------------------ */
 
 @media (max-width: 1100px) {
   .section {
-    --edge: 40px;
-    --phone-w: clamp(240px, 34vw, 320px);
-    --device-h: clamp(340px, 50vw, 500px);
-    min-height: 0;
+    --device-h: clamp(320px, 46vw, 460px);
+    --rock-w: 64vw;
+    height: auto;
+    min-height: 100svh;
   }
 
   .layout {
+    position: relative;
+    inset: auto;
+    display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-rows: auto auto auto;
     grid-template-areas:
       "copy  copy"
       "steps steps"
       "phone device";
     column-gap: 24px;
-    padding: 96px var(--edge) 0;
+    padding: 120px 40px 0;
+  }
+
+  .copy,
+  .steps,
+  .phoneStage {
+    position: relative;
+    left: auto;
+    top: auto;
+    bottom: auto;
+    transform: none;
   }
 
   .copy {
+    grid-area: copy;
+    width: auto;
     max-width: 640px;
   }
 
-  .phoneStage {
-    margin-top: 56px;
+  .eyebrow {
+    gap: 22px;
+    font-size: 14px;
+  }
+
+  .eyebrow i {
+    width: 72px;
+  }
+
+  .title {
+    margin-top: 22px;
+    font-size: clamp(64px, 10vw, 104px);
+  }
+
+  .lede {
+    margin-top: 22px;
+    font-size: 20px;
   }
 
   .steps {
-    justify-self: start;
+    grid-area: steps;
     width: min(100%, 560px);
-    margin: 40px 0 0;
+    margin: 40px 0 0 -18px;
+  }
+
+  .stepNumber {
+    font-size: 32px;
+  }
+
+  .stepLabel {
+    font-size: 15px;
   }
 
   .phoneStage {
-    margin-bottom: 72px;
+    grid-area: phone;
+    z-index: 2;
+    justify-self: center;
+    width: clamp(240px, 34vw, 330px);
+    height: auto;
+    margin: 56px 0 110px;
   }
 
   .deviceStage {
-    margin-bottom: 0;
-    align-self: end;
+    grid-area: device;
+    position: relative;
+    inset: auto;
+    margin: 0 -40px 0 0;
+    min-height: calc(var(--device-h) + var(--rock-w) * 0.2203 + 20px);
   }
 
   .pedestal {
-    width: min(112%, 520px);
-    margin-right: -18%;
+    width: var(--rock-w);
   }
 }
 
-/* ------------------------------------------------------
-   MOBILE (≤700): vertical story
------------------------------------------------------- */
-
 @media (max-width: 700px) {
   .section {
-    --edge: 22px;
-    --phone-w: min(64vw, 280px);
-    --device-h: min(92vw, 380px);
+    --device-h: min(84vw, 360px);
+    --rock-w: 122vw;
     background:
-      radial-gradient(120% 60% at 0% 0%, #8f746f 0%, rgba(143, 116, 111, 0) 60%),
-      linear-gradient(180deg, #a3837d 0%, #c4a199 40%, #d6b4ab 70%, #c79f97 100%);
+      radial-gradient(ellipse 80% 34% at 50% 44%, #f8e4de 0%, rgba(243, 214, 206, 0.85) 35%, rgba(222, 186, 178, 0) 100%),
+      radial-gradient(ellipse 120% 20% at 50% 100%, rgba(232, 197, 189, 0.95) 0%, rgba(232, 197, 189, 0) 100%),
+      linear-gradient(180deg, #947671 0%, #a5847e 30%, #c09b94 70%, #caa49d 100%);
   }
 
-  .glow {
-    left: 50%;
-    top: 47%;
-    width: 150vw;
+  /* silk sits behind the phone's lower half / the steps */
+  .silkLeft {
+    inset: 34% -40% 30% -60%;
   }
 
-  /* lighter motion load on phones: no blurred bands, one fewer layer */
-  .silkBand,
-  .silkThree {
-    display: none;
+  .silkRight {
+    inset: 30% -70% 34% -50%;
   }
 
   .silk {
-    animation-duration: 40s;
+    animation-duration: 34s;
   }
 
-  .silkTwo {
-    animation-duration: 48s;
+  .silkRight {
+    animation-duration: 40s;
   }
 
   .layout {
@@ -716,33 +756,43 @@
       "phone"
       "steps"
       "device";
-    padding: 84px var(--edge) 0;
+    padding: 96px 22px 0;
   }
 
   .eyebrow {
     gap: 16px;
     font-size: 11px;
-    letter-spacing: 0.34em;
+    letter-spacing: 0.32em;
+  }
+
+  .eyebrow i {
+    width: 52px;
   }
 
   .title {
     margin-top: 16px;
-    font-size: clamp(46px, 14vw, 64px);
+    font-size: clamp(48px, 15vw, 66px);
   }
 
   .lede {
     margin-top: 16px;
-    font-size: 19px;
+    font-size: 17px;
+  }
+
+  .ledeBreak {
+    display: none;
   }
 
   .phoneStage {
-    margin-top: 44px;
+    width: min(66vw, 290px);
+    margin: 44px 0 0;
   }
 
   .steps {
+    justify-self: center;
     width: 100%;
-    max-width: 380px;
-    margin: 40px 0 0;
+    max-width: 400px;
+    margin: 44px 0 0;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -752,64 +802,40 @@
     width: 100%;
   }
 
-  .stepButton {
-    align-items: center;
-    text-align: center;
-    padding-bottom: 28px;
-  }
-
-  .stepNumber {
-    font-size: 26px;
-  }
-
-  .stepLabel {
-    font-size: 11.5px;
-    letter-spacing: 0;
-  }
-
-  .stepDot {
-    left: 50%;
-    margin-left: -5.5px;
-  }
-
-  .stepTrack {
-    left: calc(50% + 8px);
-    right: calc(-50% + 8px);
-  }
-
-  .stepItem:last-child .stepTrack {
-    right: 0;
-  }
-
   .stepList::before {
     left: 12.5%;
     right: 12.5%;
-    background: rgba(255, 244, 239, 0.4);
+  }
+
+  .stepNumber {
+    font-size: 27px;
+  }
+
+  .stepLabel {
+    font-size: 12.5px;
   }
 
   .pauseButton {
-    margin-top: 18px;
+    margin: 18px 0 0;
   }
 
   .deviceStage {
-    margin: 44px calc(var(--edge) * -1) 0;
-    justify-content: center;
+    margin: 40px -22px 0;
   }
 
   .pedestal {
-    width: min(112vw, 520px);
-    margin-right: 0;
+    right: 0;
   }
 }
 
 @media (max-width: 360px) {
   .stepLabel {
-    font-size: 10.5px;
+    font-size: 11px;
   }
 }
 
 /* ------------------------------------------------------
-   REDUCED MOTION: still light, instant-feeling fades
+   REDUCED MOTION
 ------------------------------------------------------ */
 
 @media (prefers-reduced-motion: reduce) {

@@ -2386,25 +2386,22 @@ a {
 }
 
 /* ======================================================
-   TERRAIN PAGE HEADER (inner pages — currently PRODUCT)
-   Mirrors the HOME header: same logo size/position, nav
-   type, spacing, active underline, cart and mobile menu.
+   TERRAIN PAGE HEADER — every page uses the HOME header:
+   same absolute position, logo size, nav type, spacing,
+   active underline, cart icon and mobile menu.
 ====================================================== */
 
-.terrainPageHeader {
-  position: relative;
-  z-index: 30;
-  /* cancel the section padding so the header lines up with HOME */
-  margin: -20px -22px 0;
-}
-
 .terrainHeader.terrainPageHeaderBar {
-  position: relative;
+  z-index: 60;
 }
 
-.terrainPageHeader--white .terrainHeader,
-.terrainPageHeader--white .terrainActions a,
-.terrainPageHeader--white .terrainMenuButton {
+.terrainHeaderSpacer {
+  height: 76px;
+}
+
+.terrainInk--white,
+.terrainInk--white .terrainActions a,
+.terrainInk--white .terrainMenuButton {
   color: #ffffff;
 }
 
@@ -2419,18 +2416,19 @@ a {
   white-space: nowrap;
 }
 
-.terrainPageNav a {
+.terrainPageNav > a {
   position: relative;
   padding: 10px 0;
   color: inherit;
   transition: opacity 0.25s ease;
 }
 
-.terrainPageNav a:hover {
-  opacity: 0.7;
+.terrainPageNav > a:hover,
+.productNavTrigger:hover {
+  opacity: 0.55;
 }
 
-.terrainPageNav a[aria-current="page"]::after {
+.terrainPageNav > a[aria-current="page"]::after {
   content: "";
   position: absolute;
   left: 0;
@@ -2440,10 +2438,154 @@ a {
   background: currentColor;
 }
 
-.terrainPageHeader--white .terrainMobileMenu a {
+/* ------------------------------------------------------
+   PRODUCT dropdown (HOME + every page header)
+------------------------------------------------------ */
+
+.productNavItem {
+  position: relative;
+  display: inline-flex;
+}
+
+.productNavTrigger {
+  position: relative;
+  padding: 10px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  cursor: pointer;
+  transition: opacity 0.25s ease;
+}
+
+.productNavItem[data-current="true"] .productNavTrigger::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: currentColor;
+}
+
+.productNavPanel {
+  position: absolute;
+  z-index: 70;
+  top: calc(100% + 12px);
+  left: 50%;
+  min-width: 190px;
+  padding: 10px 0;
+  display: flex;
+  flex-direction: column;
+  color: #0a0a0a;
+  background: rgba(252, 244, 240, 0.9);
+  border: 1px solid rgba(10, 10, 10, 0.08);
+  box-shadow: 0 18px 40px -22px rgba(60, 30, 24, 0.45);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -6px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+}
+
+.productNavItem.isOpen .productNavPanel {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+.productNavPanel a {
+  display: block;
+  padding: 11px 24px;
+  color: inherit;
+  white-space: nowrap;
+  transition: opacity 0.2s ease;
+}
+
+.productNavPanel a:hover {
+  opacity: 0.55;
+}
+
+.productNavPanel a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 6px;
+}
+
+.terrainInk--white .productNavPanel {
+  color: #ffffff;
+  background: rgba(30, 20, 18, 0.55);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+/* ------------------------------------------------------
+   Mobile menu: PRODUCT group
+------------------------------------------------------ */
+
+.productMobileTrigger {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 4px 9px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  border: 0;
+  border-bottom: 1px solid rgba(10, 10, 10, 0.28);
+  background: none;
+  color: #0a0a0a;
+  font: inherit;
+  font-size: clamp(20px, 6.2vw, 27px);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-shadow: 0 1px 14px rgba(255, 239, 230, 0.95);
+  cursor: pointer;
+}
+
+.productMobileTrigger i {
+  width: 8px;
+  height: 8px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-3px) rotate(45deg);
+  transition: transform 0.25s ease;
+}
+
+.productMobileGroup.isOpen .productMobileTrigger i {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+.productMobileList {
+  display: flex;
+  flex-direction: column;
+}
+
+.productMobileList[hidden] {
+  display: none;
+}
+
+.terrainMobileMenu .productMobileList a {
+  min-height: 42px;
+  font-size: clamp(15px, 4.4vw, 19px);
+  letter-spacing: 0.12em;
+  border-bottom-color: rgba(10, 10, 10, 0.16);
+}
+
+.terrainMobileMenu a[aria-current="page"],
+.productMobileTrigger[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 8px;
+}
+
+.terrainMobileMenu.terrainInk--white a,
+.terrainMobileMenu.terrainInk--white .productMobileTrigger {
   color: #ffffff;
   border-bottom-color: rgba(255, 255, 255, 0.45);
-  text-shadow: 0 1px 14px rgba(120, 60, 90, 0.35);
+  text-shadow: 0 1px 14px rgba(80, 40, 50, 0.4);
 }
 
 @media (max-width: 1100px) {
@@ -2454,21 +2596,54 @@ a {
 }
 
 @media (max-width: 700px) {
-  .terrainPageHeader {
-    margin: -14px -12px 0;
+  .terrainHeaderSpacer {
+    height: 60px;
   }
 
-  .terrainPageHeader .terrainPageNav {
+  .terrainHeader .terrainPageNav {
     display: none;
   }
 
-  .terrainPageHeader .terrainMobileMenu {
-    top: calc(max(78px, env(safe-area-inset-top) + 66px) - 4px);
+  .terrainMobileMenu.terrainInk--black,
+  .terrainMobileMenu.terrainInk--white {
+    z-index: 59;
   }
+}
 
-  .terrainMobileMenu a[aria-current="page"] {
-    text-decoration: underline;
-    text-underline-offset: 8px;
-    text-decoration-thickness: 1.5px;
+@media (prefers-reduced-motion: reduce) {
+  .productNavPanel,
+  .productMobileTrigger i {
+    transition: none;
   }
+}
+
+/* PRODUCT dropdown inside the HOME hero nav: keep panel links
+   clear of the hero link padding / first-child underline. */
+.terrainHero .heroNav .productNavPanel a {
+  display: block;
+  padding: 11px 24px;
+}
+
+.terrainHero .heroNav .productNavPanel a::after {
+  content: none;
+}
+
+/* ======================================================
+   PRODUCT — SKINCARE (placeholder, intentionally blank)
+====================================================== */
+
+.skincarePage {
+  position: relative;
+  min-height: 100svh;
+  background: linear-gradient(180deg, #f1ddd5 0%, #ecd0c4 100%);
+  color: #0a0a0a;
+}
+
+.skincarePageTitle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

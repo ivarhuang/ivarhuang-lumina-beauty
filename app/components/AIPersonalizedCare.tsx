@@ -1,16 +1,22 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import TerrainPageHeader from "./TerrainPageHeader";
 import styles from "./AIPersonalizedCare.module.css";
 
 /* ======================================================
-   PRODUCT — AI PERSONALIZED CARE
-   One fixed phone, four app screens cross-fading inside it.
-   Timing is driven by the active step's progress bar: when its
-   5 s CSS animation ends, the next screen is shown. Pausing
-   freezes that animation, and choosing a step restarts it.
-   App screens and the device photo are the original files,
-   shown at their own aspect ratio (object-fit: contain).
+   PRODUCT — BEAUTY DEVICE
+   Built from the PRODUCT design reference (rock version):
+   copy + four stages on the left, one fixed phone in the
+   centre, the original device photo on the natural rock
+   pedestal at the bottom right, warm nude / champagne
+   light with flowing silk strands.
+
+   Timing is driven by the active stage's progress bar:
+   when its 5 s animation ends the next screen fades in
+   (700 ms). Pausing freezes it; choosing a stage restarts.
+   App screens and the device photo are the original
+   files, shown at their own aspect ratio.
 ====================================================== */
 
 const STEPS = [
@@ -21,11 +27,11 @@ const STEPS = [
     width: 474,
     height: 842,
     tone: "rgb(211 184 178)",
-    // last ~8px of this file is the mock-up bezel edge: nudge it under the screen edge
+    // the last ~8px of this file is the mock-up bezel: tuck it under the screen edge
     shift: "1%",
-    // where the artwork begins inside the 0.485 screen (bottom-aligned)
-    top: "14.9%",
-    alt: "Skin Scan screen: face scan with Texture, Uneven Tone, Under-Eye, Pores, Fine Lines and Pigmentation marked.",
+    // where the artwork begins inside the screen (bottom-aligned)
+    top: "13.9%",
+    alt: "Skin Scan screen: face scan marking Texture, Uneven Tone, Under-Eye, Pores, Fine Lines and Pigmentation.",
   },
   {
     number: "02",
@@ -35,8 +41,8 @@ const STEPS = [
     height: 808,
     tone: "rgb(233 209 205)",
     shift: "0%",
-    top: "4.9%",
-    alt: "Your Skin Result screen: overall skin score with Pores, Dark Spots, Texture, Fine Lines and Under-Eye indicators.",
+    top: "3.9%",
+    alt: "Your Skin Result screen: overall skin score with Pores, Dark Spots, Texture, Fine Lines and Under-Eye.",
   },
   {
     number: "03",
@@ -46,7 +52,7 @@ const STEPS = [
     height: 808,
     tone: "rgb(232 207 203)",
     shift: "0%",
-    top: "4.6%",
+    top: "3.6%",
     alt: "Choose Your Goal screen: Pore Refinement, Firming & Lifting, Wrinkle Smoothing, Brightening & Even Tone.",
   },
   {
@@ -57,28 +63,83 @@ const STEPS = [
     height: 808,
     tone: "rgb(224 198 193)",
     shift: "0%",
-    top: "4.4%",
-    alt: "Your Program screen: personalized treatment of RF + EMS and EP, with Sync to Device.",
+    top: "3.4%",
+    alt: "Your Program screen: personalized RF + EMS and EP treatment with Sync to Device.",
   },
 ] as const;
 
-export default function AIPersonalizedCare() {
+/* Silk strands traced from the reference (viewBox = reference size). */
+const SILK_LEFT = [
+  { d: "M-40 872 C 110 800, 260 746, 400 748 S 600 772, 700 752 S 768 728, 800 726", w: 1.6, o: 0.95 },
+  { d: "M-40 906 C 150 836, 300 792, 470 790 S 650 800, 790 768", w: 1.2, o: 0.75 },
+  { d: "M-40 822 C 100 772, 220 750, 340 748", w: 1, o: 0.5 },
+  { d: "M40 950 C 220 872, 380 846, 560 840 S 720 828, 820 818", w: 1, o: 0.55 },
+] as const;
+
+const SILK_RIGHT = [
+  { d: "M1050 740 C 1180 662, 1290 560, 1400 470 S 1580 322, 1720 282", w: 1.8, o: 1 },
+  { d: "M1060 716 C 1200 642, 1330 572, 1450 530 S 1600 504, 1720 498", w: 1.3, o: 0.8 },
+  { d: "M1070 762 C 1240 682, 1380 602, 1520 560 S 1640 534, 1720 532", w: 1.1, o: 0.7 },
+  { d: "M1080 792 C 1260 722, 1420 662, 1560 630 S 1660 614, 1720 610", w: 0.9, o: 0.45 },
+] as const;
+
+function SilkLayer({
+  id,
+  strands,
+  band,
+}: {
+  id: string;
+  strands: readonly { d: string; w: number; o: number }[];
+  band: string;
+}) {
+  return (
+    <svg viewBox="0 0 1671 941" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id={`${id}Fade`} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#fff" stopOpacity="0.15" />
+          <stop offset="0.3" stopColor="#fff" stopOpacity="1" />
+          <stop offset="0.8" stopColor="#fff" stopOpacity="1" />
+          <stop offset="1" stopColor="#fff" stopOpacity="0.35" />
+        </linearGradient>
+        <filter id={`${id}Glow`} x="-20%" y="-40%" width="140%" height="180%">
+          <feGaussianBlur stdDeviation="6" />
+        </filter>
+        <filter id={`${id}Haze`} x="-20%" y="-80%" width="140%" height="260%">
+          <feGaussianBlur stdDeviation="26" />
+        </filter>
+      </defs>
+      {/* wide luminous haze under the strands */}
+      <path d={band} stroke="#fff6f2" strokeOpacity="0.8" strokeWidth="110" filter={`url(#${id}Haze)`} />
+      {/* soft glow */}
+      <g filter={`url(#${id}Glow)`} stroke={`url(#${id}Fade)`}>
+        {strands.map((s) => (
+          <path key={`g${s.d}`} d={s.d} strokeWidth={s.w * 7} strokeOpacity={Math.min(1, s.o * 0.95)} />
+        ))}
+      </g>
+      {/* crisp strands */}
+      <g stroke={`url(#${id}Fade)`}>
+        {strands.map((s) => (
+          <path key={s.d} d={s.d} strokeWidth={s.w * 1.7} strokeOpacity={Math.min(1, s.o * 1.15)} />
+        ))}
+      </g>
+    </svg>
+  );
+}
+
+export default function BeautyDevicePage() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [active, setActive] = useState(0);
   const [cycle, setCycle] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [inView, setInView] = useState(false);
+  const [inView, setInView] = useState(true);
   const [pageVisible, setPageVisible] = useState(true);
 
   useEffect(() => {
     const node = sectionRef.current;
-    if (!node || typeof IntersectionObserver === "undefined") {
-      setInView(true);
-      return;
-    }
+    if (!node || typeof IntersectionObserver === "undefined") return;
     const observer = new IntersectionObserver(
       ([entry]) => setInView(entry.isIntersecting),
-      { threshold: 0.2 },
+      { threshold: 0.15 },
     );
     observer.observe(node);
     return () => observer.disconnect();
@@ -95,8 +156,7 @@ export default function AIPersonalizedCare() {
 
   const goTo = (index: number) => {
     setActive(index);
-    // A new key restarts the progress bar, so the 5 s count starts over.
-    setCycle((value) => value + 1);
+    setCycle((value) => value + 1); // restarts the 5 s count
   };
 
   const advance = () => {
@@ -107,136 +167,63 @@ export default function AIPersonalizedCare() {
   return (
     <section
       ref={sectionRef}
-      id="ai-care"
+      id="products"
       className={styles.section}
-      aria-labelledby="ai-care-title"
-      data-running={running ? "true" : "false"}
+      aria-labelledby="beauty-device-title"
     >
-      {/* Background: champagne glow + slow silk light. Decorative only. */}
+      <TerrainPageHeader active="products" productPage="device" variant="black" />
+
+      {/* ---------- background: light, glow, silk ---------- */}
       <div className={styles.backdrop} aria-hidden="true">
-        <div className={styles.glow} />
-        <div className={`${styles.silk} ${styles.silkOne}`}>
-          <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
-            <defs>
-              <linearGradient id="aiSilkA" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stopColor="#fff6f1" stopOpacity="0" />
-                <stop offset="0.35" stopColor="#fff6f1" stopOpacity="0.85" />
-                <stop offset="0.7" stopColor="#ffe9df" stopOpacity="0.55" />
-                <stop offset="1" stopColor="#fff6f1" stopOpacity="0" />
-              </linearGradient>
-              <filter id="aiSilkBlur" x="-10%" y="-50%" width="120%" height="200%">
-                <feGaussianBlur stdDeviation="14" />
-              </filter>
-            </defs>
-            <path
-              className={styles.silkBand}
-              d="M-80 760 C 260 640, 520 700, 780 790 S 1260 860, 1680 700"
-              stroke="url(#aiSilkA)"
-              strokeWidth="70"
-              filter="url(#aiSilkBlur)"
-            />
-            <path
-              d="M-80 742 C 260 628, 520 690, 790 778 S 1260 846, 1680 690"
-              stroke="url(#aiSilkA)"
-              strokeWidth="1.6"
-            />
-            <path
-              d="M-80 790 C 300 700, 560 760, 820 820 S 1300 880, 1680 760"
-              stroke="url(#aiSilkA)"
-              strokeWidth="1"
-              opacity="0.6"
-            />
-          </svg>
+        <div className={styles.floor} />
+        <div className={`${styles.silk} ${styles.silkLeft}`}>
+          <SilkLayer
+            id="bdSilkL"
+            strands={SILK_LEFT}
+            band="M-60 880 C 140 800, 320 770, 480 780 S 680 790, 800 770"
+          />
         </div>
-        <div className={`${styles.silk} ${styles.silkTwo}`}>
-          <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
-            <defs>
-              <linearGradient id="aiSilkB" x1="0" y1="1" x2="1" y2="0">
-                <stop offset="0" stopColor="#fff4ee" stopOpacity="0" />
-                <stop offset="0.45" stopColor="#fff4ee" stopOpacity="0.7" />
-                <stop offset="1" stopColor="#ffffff" stopOpacity="0.95" />
-              </linearGradient>
-            </defs>
-            <path
-              className={styles.silkBand}
-              d="M980 720 C 1180 640, 1290 470, 1440 380 S 1620 300, 1700 290"
-              stroke="url(#aiSilkB)"
-              strokeWidth="90"
-              filter="url(#aiSilkBlur)"
-              opacity="0.55"
-            />
-            <path
-              d="M960 700 C 1170 630, 1280 450, 1430 360 S 1610 280, 1700 270"
-              stroke="url(#aiSilkB)"
-              strokeWidth="2"
-            />
-            <path
-              d="M1000 760 C 1200 690, 1320 520, 1470 440 S 1640 370, 1700 360"
-              stroke="url(#aiSilkB)"
-              strokeWidth="1.2"
-              opacity="0.7"
-            />
-            <path
-              d="M1040 800 C 1230 740, 1350 590, 1500 510 S 1650 450, 1700 440"
-              stroke="url(#aiSilkB)"
-              strokeWidth="0.9"
-              opacity="0.45"
-            />
-          </svg>
-        </div>
-        <div className={`${styles.silk} ${styles.silkThree}`}>
-          <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
-            <path
-              d="M-60 860 C 240 800, 420 830, 640 880"
-              stroke="url(#aiSilkA)"
-              strokeWidth="1.2"
-              opacity="0.55"
-            />
-            <path
-              d="M1100 560 C 1260 520, 1400 420, 1700 360"
-              stroke="url(#aiSilkB)"
-              strokeWidth="1"
-              opacity="0.4"
-            />
-          </svg>
+        <div className={`${styles.silk} ${styles.silkRight}`}>
+          <SilkLayer
+            id="bdSilkR"
+            strands={SILK_RIGHT}
+            band="M1060 760 C 1220 670, 1360 560, 1480 480 S 1620 380, 1720 340"
+          />
         </div>
       </div>
 
       <div className={styles.layout}>
-        {/* LEFT — copy */}
+        {/* ---------- left: copy ---------- */}
         <div className={styles.copy}>
           <p className={styles.eyebrow}>
             <span>AI SKIN ANALYSIS</span>
             <i aria-hidden="true" />
           </p>
-          <h2 id="ai-care-title" className={styles.title}>
+          <h1 id="beauty-device-title" className={styles.title}>
             <span>Personalized</span> <span>Care</span>
-          </h2>
+          </h1>
           <p className={styles.lede}>
-            From skin analysis to a tailored treatment, intelligent care just
-            for you.
+            From skin analysis to a tailored treatment,
+            <br className={styles.ledeBreak} /> intelligent care just for you.
           </p>
         </div>
 
-        {/* LEFT (desktop) / BELOW PHONE (mobile) — four-stage navigation */}
+        {/* ---------- four stages ---------- */}
         <div className={styles.steps}>
           <ol className={styles.stepList} aria-label="AI care stages">
             {STEPS.map((step, index) => {
-              const state =
-                index === active ? "active" : index < active ? "done" : "next";
+              const state = index === active ? "active" : index < active ? "done" : "next";
               return (
                 <li key={step.number} className={styles.stepItem} data-state={state}>
                   <button
                     type="button"
                     className={styles.stepButton}
                     aria-current={index === active ? "step" : undefined}
-                    aria-controls="ai-care-screen"
+                    aria-controls="beauty-device-screen"
                     onClick={() => goTo(index)}
                   >
                     <span className={styles.stepNumber}>{step.number}</span>
-                    <span className={styles.stepDash} aria-hidden="true">
-                      —
-                    </span>
+                    <span className={styles.srOnly}> — </span>
                     <span className={styles.stepLabel}>{step.label}</span>
                     <span className={styles.stepDot} aria-hidden="true" />
                   </button>
@@ -267,15 +254,16 @@ export default function AIPersonalizedCare() {
           </button>
         </div>
 
-        {/* CENTER — single fixed phone */}
+        {/* ---------- centre: one fixed phone ---------- */}
         <div className={styles.phoneStage}>
+          <div className={styles.phoneHalo} aria-hidden="true" />
           <div className={styles.phone}>
             <span className={`${styles.phoneKey} ${styles.phoneKeyAction}`} aria-hidden="true" />
             <span className={`${styles.phoneKey} ${styles.phoneKeyUp}`} aria-hidden="true" />
             <span className={`${styles.phoneKey} ${styles.phoneKeyDown}`} aria-hidden="true" />
             <span className={`${styles.phoneKey} ${styles.phoneKeyPower}`} aria-hidden="true" />
             <div
-              id="ai-care-screen"
+              id="beauty-device-screen"
               className={styles.screen}
               role="group"
               aria-roledescription="carousel"
@@ -288,19 +276,14 @@ export default function AIPersonalizedCare() {
                   className={styles.slide}
                   data-active={index === active ? "true" : "false"}
                   aria-hidden={index === active ? undefined : true}
-                  style={
-                    {
-                      backgroundColor: step.tone,
-                      "--art-top": step.top,
-                    } as CSSProperties
-                  }
+                  style={{ backgroundColor: step.tone, "--art-top": step.top } as CSSProperties}
                 >
                   <img
                     src={step.src}
                     width={step.width}
                     height={step.height}
                     alt={step.alt}
-                    loading={index === 0 ? "eager" : "lazy"}
+                    loading="eager"
                     decoding="async"
                     draggable={false}
                     style={{ transform: `translateY(${step.shift})` }}
@@ -311,12 +294,22 @@ export default function AIPersonalizedCare() {
               <span className={styles.glass} aria-hidden="true" />
             </div>
           </div>
-          <div className={styles.phoneShadow} aria-hidden="true" />
+          <div className={styles.phoneReflection} aria-hidden="true" />
         </div>
 
-        {/* RIGHT — original device photo on a rock pedestal */}
+        {/* ---------- right: device on the natural rock ---------- */}
         <div className={styles.deviceStage}>
           <div className={styles.pedestal}>
+            <img
+              className={styles.rock}
+              src="/product/ai-care/rock-pedestal.webp"
+              width={731}
+              height={241}
+              alt=""
+              aria-hidden="true"
+              decoding="async"
+              draggable={false}
+            />
             <div className={styles.device}>
               <span className={styles.contactShadow} aria-hidden="true" />
               <img
@@ -324,75 +317,10 @@ export default function AIPersonalizedCare() {
                 width={941}
                 height={1672}
                 alt="TERRAIN beauty device"
-                loading="lazy"
                 decoding="async"
                 draggable={false}
               />
             </div>
-
-            <svg
-              className={styles.rock}
-              viewBox="0 0 560 320"
-              aria-hidden="true"
-              focusable="false"
-            >
-              <defs>
-                <linearGradient id="aiRockTop" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stopColor="#f3d3c7" />
-                  <stop offset="0.55" stopColor="#e8bfb1" />
-                  <stop offset="1" stopColor="#dcae9f" />
-                </linearGradient>
-                <linearGradient id="aiRockLeft" x1="0" y1="0" x2="0.4" y2="1">
-                  <stop offset="0" stopColor="#e2b4a5" />
-                  <stop offset="1" stopColor="#c99486" />
-                </linearGradient>
-                <linearGradient id="aiRockFront" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stopColor="#dcab9c" />
-                  <stop offset="1" stopColor="#bf897c" />
-                </linearGradient>
-                <linearGradient id="aiRockRight" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stopColor="#d6a294" />
-                  <stop offset="1" stopColor="#ad776c" />
-                </linearGradient>
-                <filter id="aiRockGrain" x="0" y="0" width="100%" height="100%">
-                  <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="7" result="noise" />
-                  <feColorMatrix
-                    in="noise"
-                    type="matrix"
-                    values="0 0 0 0 0.42  0 0 0 0 0.26  0 0 0 0 0.22  0 0 0 -1.6 1.05"
-                    result="speck"
-                  />
-                  <feComposite in="speck" in2="SourceGraphic" operator="in" result="grain" />
-                  <feMerge>
-                    <feMergeNode in="SourceGraphic" />
-                    <feMergeNode in="grain" />
-                  </feMerge>
-                </filter>
-              </defs>
-              <g filter="url(#aiRockGrain)">
-                {/* left facet */}
-                <path d="M34 86 L120 120 L104 320 L0 320 L6 172 Z" fill="url(#aiRockLeft)" />
-                {/* front facets */}
-                <path d="M120 120 L300 132 L318 320 L104 320 Z" fill="url(#aiRockFront)" />
-                <path d="M300 132 L446 116 L470 320 L318 320 Z" fill="url(#aiRockRight)" />
-                {/* right facet */}
-                <path d="M446 116 L530 82 L560 168 L560 320 L470 320 Z" fill="#b07a6f" />
-                {/* top face */}
-                <path
-                  d="M34 86 C 70 56, 150 38, 270 34 C 390 30, 488 46, 530 82 L446 116 L300 132 L120 120 Z"
-                  fill="url(#aiRockTop)"
-                />
-              </g>
-              {/* soft edge highlights */}
-              <path
-                d="M40 86 C 80 58, 160 40, 270 36 C 388 32, 486 48, 526 82"
-                fill="none"
-                stroke="#fff3ec"
-                strokeOpacity="0.55"
-                strokeWidth="1.4"
-              />
-              <path d="M120 121 L300 133 L446 117" fill="none" stroke="#fde6dc" strokeOpacity="0.4" strokeWidth="1" />
-            </svg>
           </div>
         </div>
       </div>
