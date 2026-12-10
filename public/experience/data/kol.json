@@ -366,10 +366,10 @@
     "city": "Kinmen",
     "latitude": 24.4321,
     "longitude": 118.3171,
-    "name": "Demo Creator 19",
-    "profession": "Demo Placeholder",
-    "bio": "Reserved demo profile. No real person or partnership is represented.",
-    "skinCarePreference": "simple maintenance for a busy schedule",
+    "name": "Hazel Lee",
+    "profession": "Skin Care Blogger",
+    "bio": "Hazel Lee is a fictional demo creator profile used to preview TERRAIN experience layouts.",
+    "skinCarePreference": "hydration-first care for dry island air",
     "avatar": "/experience/avatars/TW_19.webp",
     "presetIds": [
       "TW_19-P1",
@@ -377,7 +377,7 @@
       "TW_19-P3"
     ],
     "isDemo": true,
-    "isPlaceholder": true
+    "isPlaceholder": false
   },
   {
     "id": "TW_20",
@@ -386,10 +386,10 @@
     "city": "Lienchiang",
     "latitude": 26.1605,
     "longitude": 119.9517,
-    "name": "Demo Creator 20",
-    "profession": "Demo Placeholder",
-    "bio": "Reserved demo profile. No real person or partnership is represented.",
-    "skinCarePreference": "simple maintenance for a busy schedule",
+    "name": "Ivy Lai",
+    "profession": "Wellness Creator",
+    "bio": "Ivy Lai is a fictional demo creator profile used to preview TERRAIN experience layouts.",
+    "skinCarePreference": "a calm evening ritual with gentle warmth",
     "avatar": "/experience/avatars/TW_20.webp",
     "presetIds": [
       "TW_20-P1",
@@ -397,7 +397,7 @@
       "TW_20-P3"
     ],
     "isDemo": true,
-    "isPlaceholder": true
+    "isPlaceholder": false
   },
   {
     "id": "CN_01",
