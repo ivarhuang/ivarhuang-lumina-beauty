@@ -1,5 +1,12 @@
 # A1 Firmware Change Log
 
+## 1.0.20 測試版
+
+- 新版開機、連線狀態與一般關機動畫。
+- MODE1 膠原水光、清晰字體、絲綢動畫與原療程倒數。
+- MODE2–4 光球與倒數往下移 25 px。
+- 此測試版供手動選擇，已通過編譯與封裝校驗，尚未實機驗證。
+
 ## 1.0.18 — 2026-11-20
 
 - Stops the five startup connection dots after BLE connects and displays all
