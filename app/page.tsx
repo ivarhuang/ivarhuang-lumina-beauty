@@ -1,94 +1,11 @@
 "use client";
 
-import {
-  useRef,
-  useState,
-} from "react";
 import ExperienceV2 from "./components/ExperienceV2";
 import BeautyDevicePage from "./components/BeautyDevicePage";
 import SiteHeader from "./components/SiteHeader";
-
-const shopGallery = [
-  {
-    type: "video",
-    src: "/shop-rewind.webm",
-    poster: "/shop-01.png",
-    label: "01",
-    alt: "TERRAIN Beauty Device rewind assembly animation",
-  },
-  {
-    type: "image",
-    src: "/shop-02.png",
-    label: "02",
-    alt: "TERRAIN Beauty Device view 02",
-  },
-  {
-    type: "image",
-    src: "/shop-03.png",
-    label: "03",
-    alt: "TERRAIN Beauty Device view 03",
-  },
-  {
-    type: "image",
-    src: "/shop-04.png",
-    label: "04",
-    alt: "TERRAIN Beauty Device view 04",
-  },
-  {
-    type: "image",
-    src: "/shop-05.png",
-    label: "05",
-    alt: "TERRAIN Beauty Device view 05",
-  },
-  {
-    type: "image",
-    src: "/shop-06.png",
-    label: "06",
-    alt: "TERRAIN Beauty Device view 06",
-  },
-  {
-    type: "image",
-    src: "/shop-07.png",
-    label: "07",
-    alt: "TERRAIN Beauty Device view 07",
-  },
-  {
-    type: "image",
-    src: "/shop-08.png",
-    label: "08",
-    alt: "TERRAIN Beauty Device view 08",
-  },
-  {
-    type: "image",
-    src: "/shop-09.png",
-    label: "09",
-    alt: "TERRAIN Beauty Device view 09",
-  },
-  {
-    type: "video",
-    src: "/shop-video-01.mp4",
-    poster: "/shop-video-01.png?v=5",
-    label: "V1",
-    alt: "TERRAIN Beauty Device video 01",
-  },
-] as const;
+import ShopEditorial from "./components/ShopEditorial";
 
 export default function Home() {
-  const [shopMediaIndex, setShopMediaIndex] = useState(0);
-  const shopThumbRefs = useRef<(HTMLButtonElement | null)[]>([]);
-
-  const selectShopMedia = (index: number) => {
-    setShopMediaIndex(index);
-
-    window.requestAnimationFrame(() => {
-      shopThumbRefs.current[index]?.scrollIntoView({
-        behavior: "smooth",
-        block: "nearest",
-        inline: "center",
-      });
-    });
-  };
-
   return (
     <>
       {/* ==================================================
@@ -220,128 +137,10 @@ export default function Home() {
         </section>
 
         {/* ==================================================
-            SHOP
+            SHOP — V4 Editorial (assets/shop/TERRAIN_SHOP_V4_Editorial.html)
         ================================================== */}
 
-        <section id="shop" className="section shopSection">
-          <SiteHeader active="shop" />
-
-          <div className="shopPageTitle">SHOP</div>
-
-          <div className="shopLayout">
-            <div className="shopVisual">
-              <div className="shopMediaStage">
-                {shopGallery[shopMediaIndex].type === "image" ? (
-                  <img
-                    key={shopGallery[shopMediaIndex].src}
-                    className="shopGalleryMainMedia"
-                    src={shopGallery[shopMediaIndex].src}
-                    alt={shopGallery[shopMediaIndex].alt}
-                  />
-                ) : (
-                  <video
-                    key={shopGallery[shopMediaIndex].src}
-                    className="shopGalleryMainMedia"
-                    src={shopGallery[shopMediaIndex].src}
-                    poster={
-                      "poster" in shopGallery[shopMediaIndex]
-                        ? shopGallery[shopMediaIndex].poster
-                        : undefined
-                    }
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    preload="metadata"
-                    aria-label={shopGallery[shopMediaIndex].alt}
-                  />
-                )}
-              </div>
-
-              <div className="shopThumbViewport" aria-label="Product media gallery">
-                <div className="shopThumbTrack">
-                  {shopGallery.map((item, index) => (
-                    <button
-                      key={`${item.src}-${index}`}
-                      ref={(node) => {
-                        shopThumbRefs.current[index] = node;
-                      }}
-                      className={`shopThumb ${
-                        shopMediaIndex === index ? "shopThumbActive" : ""
-                      }`}
-                      type="button"
-                      onClick={() => selectShopMedia(index)}
-                      aria-label={`Show ${item.label}`}
-                      aria-pressed={shopMediaIndex === index}
-                    >
-                      <span className="shopThumbMedia">
-                        {item.type === "image" ? (
-                          <img src={item.src} alt="" aria-hidden="true" />
-                        ) : (
-                          <img
-                            src={item.poster}
-                            alt=""
-                            aria-hidden="true"
-                            data-video-thumbnail="true"
-                          />
-                        )}
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <div className="shopPanel">
-              <div className="shopCopy">
-                <p className="shopEyebrow">THE TERRAIN SYSTEM</p>
-                <h2>TERRAIN BEAUTY DEVICE</h2>
-                <p className="shopDescription">
-                  Intelligent beauty technology designed for a more personal
-                  daily ritual — combining RF, EMS, EP, NIR, light therapy,
-                  smart current control and adaptive treatment in one system.
-                </p>
-              </div>
-
-              <div className="shopFeatureList">
-                <div className="shopFeatureRow">
-                  <strong>4 BUILT-IN TREATMENTS</strong>
-                  <span>Ready-to-use programs for everyday beauty care.</span>
-                </div>
-
-                <div className="shopFeatureRow">
-                  <strong>CUSTOM TREATMENTS VIA APP</strong>
-                  <span>Create routines tailored to your own preferences.</span>
-                </div>
-
-                <div className="shopFeatureRow">
-                  <strong>SAVE YOUR FAVORITES</strong>
-                  <span>Keep your preferred routines ready for quick access.</span>
-                </div>
-
-                <div className="shopFeatureRow">
-                  <strong>SHARE WITH THE COMMUNITY</strong>
-                  <span>Share routines and discover ideas from other TERRAIN users.</span>
-                </div>
-              </div>
-
-              <div className="shopPurchase">
-                <div className="shopPriceBlock">
-                  <span>LAUNCH EDITION</span>
-                  <strong>PRICE — TBA</strong>
-                </div>
-
-                <button className="shopButton" type="button">
-                  ADD TO BAG
-                </button>
-              </div>
-
-              <p className="shopCheckoutNote">
-                ONLINE CHECKOUT / COMING SOON
-              </p>
-            </div>
-          </div>
-        </section>
+        <ShopEditorial />
 
         <section className="recommendedSection" aria-labelledby="recommended-title">
           <div className="recommendedHeader">

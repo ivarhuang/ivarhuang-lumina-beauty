@@ -2463,10 +2463,29 @@ a {
 
 #technology > .siteHeader {
   background: linear-gradient(115deg, #887367, #b69b8e);
+  /* one gradient box spanning header + hero, so the two meet without a seam */
+  background-size: 100% calc(100% + var(--experience-hero-h, 0px));
+  background-position: top;
+  background-repeat: no-repeat;
+}
+
+#technology > .siteHeader + * > :first-child {
+  background-size: 100% calc(100% + var(--site-header-h, 0px));
+  background-position: bottom;
+  background-repeat: no-repeat;
 }
 
 #about > .siteHeader {
   background: #ead7cb;
+}
+
+#shop > .siteHeader {
+  background: #f8f4f0;
+}
+
+/* HOME: the portrait already runs under the header, so let it show through */
+#home > .siteHeader {
+  background: transparent;
 }
 
 .terrainNav {
@@ -2646,5 +2665,67 @@ a {
   .productNavTrigger::after,
   .productNavPanel {
     transition: none;
+  }
+}
+
+/* ======================================================
+   HEADER SHOPPING BAG — same on every page.
+   Icon + "Bag (n)" label from the SHOP V4 design;
+   opens the shared cart drawer (CartProvider).
+====================================================== */
+
+.terrainNavLinks {
+  margin-left: auto;
+}
+
+.terrainNavBag {
+  flex: 0 0 auto;
+  margin-left: clamp(18px, 2.4vw, 40px);
+  padding: 6px 0 6px 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  background: none;
+  color: var(--nav-ink, #4a3f38);
+  font-family: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: normal;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.terrainNavBag svg {
+  display: block;
+  width: 20px;
+  height: 22px;
+  flex: none;
+}
+
+.terrainNavBag:hover {
+  opacity: 0.7;
+}
+
+.terrainNavBag:focus-visible {
+  outline: 1px solid #a57f70;
+  outline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+  .terrainNavLinks {
+    margin-left: 0;
+  }
+
+  /* mobile: bag sits on the logo row, top-right */
+  .terrainNavBag {
+    position: absolute;
+    top: 16px;
+    right: 22px;
+    margin-left: 0;
+    font-size: 10.5px;
   }
 }

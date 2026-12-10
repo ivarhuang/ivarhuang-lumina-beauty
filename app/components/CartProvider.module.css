@@ -1,0 +1,149 @@
+.shade {
+  position: fixed;
+  inset: 0;
+  z-index: 1990;
+  border: 0;
+  background: rgba(48, 36, 30, 0.33);
+  cursor: default;
+}
+
+.drawer {
+  --serif: "Instrument Serif", Georgia, serif;
+  --sans: "Instrument Sans", Arial, sans-serif;
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2000;
+  width: min(100%, 460px);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  background: #f8f4f0;
+  color: #382e29;
+  box-shadow: -12px 0 50px rgba(48, 36, 30, 0.08);
+  font-family: var(--sans);
+  font-weight: 400;
+}
+
+.drawerHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #cdbfb5;
+}
+
+.drawerHead h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 40px;
+  font-weight: 400;
+}
+
+.close {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 400 28px/1 var(--sans);
+  cursor: pointer;
+}
+
+.items {
+  flex: 1;
+  overflow: auto;
+}
+
+.empty,
+.note {
+  margin: 16px 0 0;
+  color: #75645b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.cartItem {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 16px;
+  padding: 20px 0;
+  border-bottom: 1px solid #cdbfb5;
+}
+
+.cartItem img {
+  width: 76px;
+  height: 100px;
+  object-fit: contain;
+}
+
+.cartItem strong {
+  font-weight: 500;
+}
+
+.cartItem p {
+  margin: 5px 0;
+}
+
+.cartControls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cartControls button {
+  min-width: 34px;
+  min-height: 34px;
+  padding: 5px 10px;
+  border: 1px solid #cdbfb5;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.cartControls .remove {
+  min-width: 0;
+  border: 0;
+  text-decoration: underline;
+  font-size: 12px;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  margin: 20px 0;
+}
+
+.checkout {
+  width: 100%;
+  padding: 16px 20px;
+  border: 0;
+  background: #49362f;
+  color: #fff;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+}
+
+.checkout:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.close:focus-visible,
+.cartControls button:focus-visible,
+.checkout:focus-visible {
+  outline: 2px solid #896b60;
+  outline-offset: 3px;
+}
+
+@media (max-width: 520px) {
+  .drawer {
+    padding: 22px;
+  }
+}
