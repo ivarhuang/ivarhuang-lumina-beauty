@@ -254,8 +254,8 @@ export default function ExperienceV2() {
             </button>
             <p className={styles.schemaNote}>
               {selectedPreset?.source === "official"
-                ? "Official preset within LUMINA A1 limits."
-                : "Auto-generated Demo routine within LUMINA A1 limits (max 180 s per step, 270 s in total). Not safety-verified, not sent to any device, and not a recommendation by this creator."}
+                ? "Official preset within TERRAIN A1 limits."
+                : "Auto-generated Demo routine within TERRAIN A1 limits (max 180 s per step, 270 s in total). Not safety-verified, not sent to any device, and not a recommendation by this creator."}
             </p>
           </div>
         </article>

@@ -806,9 +806,25 @@ export function buildWorld(host: HTMLElement, options: WorldOptions): WorldHandl
       cursor += 0.8;
     };
     L(); U(); M(); I(); N(); A();
+    letters.visible = false;
     const textWidth = cursor * letterHeight;
     letters.position.set(-textWidth / 2 - 0.1, 4.35, front + 0.95);
     letters.rotation.x = -0.12;
+
+    const terrainLogoTexture = track(new THREE.TextureLoader().load("/terrain-logo.png"));
+    terrainLogoTexture.colorSpace = THREE.SRGBColorSpace;
+    const terrainLogo = new THREE.Mesh(
+      track(new THREE.PlaneGeometry(8.8, 0.64)),
+      track(new THREE.MeshBasicMaterial({
+        map: terrainLogoTexture,
+        transparent: true,
+        color: "#ffffff",
+        depthWrite: false,
+      })),
+    );
+    terrainLogo.position.set(0, 5.45, front + 0.98);
+    terrainLogo.rotation.x = -0.12;
+    archGroup.add(terrainLogo);
     archGroup.add(letters);
 
     // Warm light pooling on the plaza in front of the doors.

@@ -13,6 +13,7 @@ body {
   min-height: 100%;
 
   background: #000;
+  overflow-x: hidden;
 }
 
 body {
@@ -1961,5 +1962,425 @@ a {
     flex: 1 0 100% !important;
     margin-left: 0 !important;
     justify-content: flex-start !important;
+  }
+}
+
+/* ======================================================
+   TERRAIN BRAND SYSTEM + HOME HERO
+====================================================== */
+
+.brandLogoFrame {
+  display: block;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.brandLogo {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: left top;
+  user-select: none;
+}
+
+.brandLogoFrame--white .brandLogo {
+  filter: invert(1);
+}
+
+.sectionBrandLogo {
+  width: clamp(132px, 10vw, 178px);
+  flex: 0 0 auto;
+}
+
+.terrainHero.hero {
+  height: 100dvh;
+  min-height: 620px;
+  background: #ecd0c4;
+  color: #0a0a0a;
+  isolation: isolate;
+}
+
+.terrainHeroPortrait,
+.terrainHeroWash {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.terrainHeroPortrait {
+  z-index: 0;
+  object-fit: cover;
+  object-position: center center;
+}
+
+.terrainHeroWash {
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(245, 221, 211, 0.3) 0%, rgba(245, 221, 211, 0.05) 40%, transparent 64%),
+    linear-gradient(180deg, rgba(255, 244, 238, 0.08), transparent 25%, rgba(211, 154, 132, 0.08));
+}
+
+.terrainHeader {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  min-height: 96px;
+  padding: 30px clamp(30px, 7.5vw, 144px) 20px;
+  display: grid;
+  grid-template-columns: minmax(190px, 1fr) auto minmax(100px, 1fr);
+  align-items: center;
+  gap: 42px;
+  color: #0a0a0a;
+}
+
+.terrainHeaderLogo {
+  width: clamp(190px, 14vw, 260px);
+  flex: 0 0 auto;
+}
+
+.terrainHero .heroNav {
+  position: static;
+  z-index: auto;
+  gap: clamp(24px, 3.5vw, 62px);
+  color: #0a0a0a;
+  font-size: clamp(12px, 0.83vw, 16px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.terrainHero .heroNav a {
+  position: relative;
+  padding: 10px 0;
+  color: inherit;
+}
+
+.terrainHero .heroNav a:first-child::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: currentColor;
+}
+
+.terrainActions {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2vw, 34px);
+}
+
+.terrainActions a,
+.terrainMenuButton {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  padding: 0;
+  color: #0a0a0a;
+  background: transparent;
+}
+
+.terrainActions svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.terrainMenuButton,
+.terrainMobileMenu {
+  display: none;
+}
+
+.terrainHero .heroStatement {
+  left: clamp(54px, 8.3vw, 160px);
+  top: 31.5%;
+  z-index: 5;
+  width: min(42vw, 690px);
+  padding: 0;
+  transform: none;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.2vh, 20px);
+  color: #0a0a0a;
+  font-size: clamp(28px, 2.25vw, 44px);
+  font-weight: 400;
+  line-height: 1.28;
+  letter-spacing: 0.17em;
+  opacity: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.terrainHero .heroStatement i {
+  width: 64px;
+  height: 1px;
+  margin-top: clamp(22px, 4vh, 52px);
+  background: rgba(10, 10, 10, 0.58);
+}
+
+.terrainLight {
+  position: absolute;
+  z-index: 4;
+  left: -10%;
+  bottom: 7%;
+  width: 120%;
+  height: 25%;
+  border-top: 3px solid rgba(255, 255, 255, 0.76);
+  border-radius: 50% 45% 0 0;
+  filter: drop-shadow(0 0 9px rgba(255, 255, 255, 0.82));
+  pointer-events: none;
+  transform: rotate(3deg) skewX(-12deg);
+  animation: terrainSilk 8s ease-in-out infinite alternate;
+}
+
+.terrainLight--two {
+  left: 18%;
+  bottom: -9%;
+  width: 92%;
+  height: 35%;
+  border-top-width: 2px;
+  opacity: 0.7;
+  transform: rotate(-7deg) skewX(10deg);
+  animation-delay: -4s;
+  animation-duration: 10s;
+}
+
+@keyframes terrainSilk {
+  from { transform: translate3d(-2%, 3%, 0) rotate(2deg) skewX(-10deg) scaleY(0.92); }
+  to { transform: translate3d(3%, -2%, 0) rotate(-2deg) skewX(9deg) scaleY(1.08); }
+}
+
+.terrainScroll {
+  position: absolute;
+  z-index: 8;
+  left: 50%;
+  bottom: max(26px, env(safe-area-inset-bottom));
+  width: 44px;
+  height: 44px;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+}
+
+.terrainScroll span {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-right: 2px solid #0a0a0a;
+  border-bottom: 2px solid #0a0a0a;
+  transform: translateY(-5px) rotate(45deg);
+}
+
+.terrainScroll span + span {
+  transform: translateY(5px) rotate(45deg);
+}
+
+@media (max-width: 1100px) {
+  .terrainHeader {
+    padding-inline: 28px;
+    gap: 24px;
+  }
+
+  .terrainHero .heroNav {
+    gap: 20px;
+    font-size: 11px;
+  }
+
+  .terrainHeaderLogo {
+    width: 178px;
+  }
+
+  .terrainHero .heroStatement {
+    left: 6vw;
+    width: 45vw;
+    font-size: clamp(25px, 2.6vw, 34px);
+  }
+}
+
+@media (max-width: 700px) {
+  .terrainHero.hero {
+    height: 100dvh;
+    min-height: 600px;
+  }
+
+  .terrainHeroPortrait {
+    object-position: 65% center;
+  }
+
+  .terrainHeroWash {
+    background:
+      linear-gradient(180deg, rgba(247, 226, 216, 0.18), transparent 24%, rgba(185, 125, 103, 0.12)),
+      linear-gradient(90deg, rgba(245, 221, 211, 0.14), transparent 62%);
+  }
+
+  .terrainHeader {
+    min-height: 74px;
+    padding: max(18px, env(safe-area-inset-top)) 16px 12px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .terrainHeaderLogo {
+    width: clamp(132px, 38vw, 150px);
+  }
+
+  .terrainHero .terrainHeader .heroNav {
+    display: none !important;
+  }
+
+  .terrainActions {
+    gap: 6px;
+  }
+
+  .terrainActions a,
+  .terrainMenuButton {
+    width: 42px;
+    height: 44px;
+  }
+
+  .terrainActions svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .terrainSearch {
+    display: none !important;
+  }
+
+  .terrainMenuButton {
+    position: relative;
+    display: grid;
+    cursor: pointer;
+  }
+
+  .terrainMenuButton span {
+    position: absolute;
+    width: 24px;
+    height: 1.5px;
+    background: currentColor;
+    transition: transform 0.3s ease;
+    transform: translateY(-4px);
+  }
+
+  .terrainMenuButton span + span {
+    transform: translateY(4px);
+  }
+
+  .terrainMenuButton[aria-expanded="true"] span {
+    transform: rotate(45deg);
+  }
+
+  .terrainMenuButton[aria-expanded="true"] span + span {
+    transform: rotate(-45deg);
+  }
+
+  .terrainMobileMenu {
+    position: absolute;
+    z-index: 15;
+    top: calc(max(78px, env(safe-area-inset-top) + 66px));
+    right: 14px;
+    width: min(62vw, 240px);
+    padding: 8px 0 14px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 0;
+    background: transparent;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate3d(18px, -8px, 0);
+    transition: opacity 0.35s ease, visibility 0.35s ease, transform 0.35s ease;
+    pointer-events: none;
+  }
+
+  .terrainMobileMenu.isOpen {
+    opacity: 1;
+    visibility: visible;
+    transform: translate3d(0, 0, 0);
+    pointer-events: auto;
+  }
+
+  .terrainMobileMenu a {
+    min-height: 48px;
+    padding: 10px 4px 9px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    border-bottom: 1px solid rgba(10, 10, 10, 0.28);
+    color: #0a0a0a;
+    font-size: clamp(20px, 6.2vw, 27px);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-shadow: 0 1px 14px rgba(255, 239, 230, 0.95);
+  }
+
+  .terrainHero .heroStatement {
+    left: 20px;
+    top: auto;
+    bottom: max(92px, calc(env(safe-area-inset-bottom) + 76px));
+    width: calc(100% - 40px);
+    gap: 5px;
+    color: #0a0a0a;
+    font-size: clamp(17px, 5vw, 22px);
+    line-height: 1.36;
+    letter-spacing: 0.13em;
+    white-space: normal;
+  }
+
+  .terrainHero .heroStatement i {
+    width: 48px;
+    margin-top: 18px;
+  }
+
+  .terrainLight {
+    left: -28%;
+    bottom: 16%;
+    width: 150%;
+    height: 17%;
+    border-top-width: 2px;
+    opacity: 0.58;
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.72));
+    animation-duration: 11s;
+  }
+
+  .terrainLight--two {
+    left: 9%;
+    bottom: 5%;
+    width: 122%;
+    height: 22%;
+    opacity: 0.42;
+    animation-duration: 13s;
+  }
+
+  .terrainScroll {
+    bottom: max(18px, env(safe-area-inset-bottom));
+  }
+
+  .sectionBrandLogo {
+    width: 118px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .terrainLight {
+    animation: none;
+  }
+
+  .terrainMobileMenu,
+  .terrainMenuButton span {
+    transition: none;
   }
 }

@@ -462,7 +462,7 @@ export default function LuminaWorld({ kols, activeRegion, selectedId, onSelect }
       ref={hostRef}
       className={styles.worldHost}
       data-ready={ready ? "true" : "false"}
-      aria-label="LUMINA BEAUTY WORLD, an interactive 3D miniature town with Demo creators"
+      aria-label="TERRAIN BEAUTY WORLD, an interactive 3D miniature town with Demo creators"
     >
       <div className={styles.globeHint}>DRAG TO ROTATE · SELECT A LOCATION</div>
       <div className={styles.worldControls}>

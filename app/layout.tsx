@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "LUMINA BEAUTY",
+  title: "TERRAIN",
   description:
-    "Advanced beauty technology for personalized skincare experiences.",
+    "TERRAIN advanced beauty technology for personalized skincare experiences.",
 };
 
 export default function RootLayout({

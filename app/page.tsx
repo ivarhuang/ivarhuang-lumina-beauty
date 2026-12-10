@@ -1,145 +1,11 @@
 "use client";
 
 import {
-  useEffect,
   useRef,
   useState,
-  type SyntheticEvent,
 } from "react";
-import gsap from "gsap";
 import ExperienceV2 from "./components/ExperienceV2";
-
-/* ======================================================
-   LUMINA SVG LETTER PATHS
-====================================================== */
-
-const introLetters = [
-  {
-    name: "L",
-    viewBox: "0 -300 220 330",
-    path: `
-      M 122.203125 0
-      L 205.453125 -130
-      L 205.453125 0
-      Z
-      M 112.515625 0
-      L 12.546875 0
-      L 12.546875 -281.09375
-      L 112.515625 -281.09375
-      Z
-    `,
-  },
-
-  {
-    name: "U",
-    viewBox: "0 -300 245 330",
-    path: `
-      M 111 3.421875
-      C 74.632812 2.910156
-        49.132812 -4.878906
-        34.5 -19.953125
-      C 19.863281 -35.035156
-        12.546875 -61.582031
-        12.546875 -99.59375
-      L 12.546875 -281.09375
-      L 111 -281.09375
-      Z
-
-      M 132.28125 3.421875
-      L 132.28125 -281.09375
-      L 230.734375 -281.09375
-      L 230.734375 -99.59375
-      C 230.734375 -61.582031
-        223.414062 -35.035156
-        208.78125 -19.953125
-      C 194.144531 -4.878906
-        168.644531 2.910156
-        132.28125 3.421875
-      Z
-    `,
-  },
-
-  {
-    name: "M",
-    viewBox: "-15 -300 350 330",
-    path: `
-      M 228.0625 0
-      L 170.09375 -226.546875
-      L 184.546875 -281.09375
-      L 249.15625 -281.09375
-      L 320.4375 0
-      Z
-
-      M -7.40625 0
-      L 39.34375 -180.546875
-      L 85.71875 0
-      Z
-
-      M 109.859375 0
-      L 51.6875 -226.546875
-      L 66.140625 -281.09375
-      L 130.765625 -281.09375
-      L 202.40625 0
-      Z
-    `,
-  },
-
-  {
-    name: "I",
-    viewBox: "0 -300 125 330",
-    path: `
-      M 12.546875 0
-      L 12.546875 -281.09375
-      L 112.515625 -281.09375
-      L 112.515625 0
-      Z
-    `,
-  },
-
-  {
-    name: "N",
-    viewBox: "0 -300 245 330",
-    path: `
-      M 228.828125 -281.09375
-      L 228.828125 -74.6875
-      L 137.03125 -281.09375
-      Z
-
-      M 228.828125 0
-      L 128.859375 0
-      L 12.546875 -263.03125
-      L 12.546875 -281.09375
-      L 117.078125 -281.09375
-      L 228.828125 -21.46875
-      Z
-
-      M 12.546875 0
-      L 12.546875 -206.203125
-      L 104.71875 0
-      Z
-    `,
-  },
-
-  {
-    name: "A",
-    viewBox: "-15 -300 255 330",
-    path: `
-      M -7.40625 0
-      L 55.6875 -230.734375
-      L 76.59375 -120.6875
-      L 100.734375 -120.6875
-      L 69.75 -281.09375
-      L 170.09375 -281.09375
-      L 224.640625 0
-      L 124.484375 0
-      L 105.859375 -95.40625
-      L 81.71875 -95.40625
-      L 100.34375 0
-      Z
-    `,
-  },
-];
-
+import BrandLogo from "./components/BrandLogo";
 
 const shopGallery = [
   {
@@ -147,77 +13,67 @@ const shopGallery = [
     src: "/shop-rewind.webm",
     poster: "/shop-01.png",
     label: "01",
-    alt: "LUMINA Beauty Device rewind assembly animation",
+    alt: "TERRAIN Beauty Device rewind assembly animation",
   },
   {
     type: "image",
     src: "/shop-02.png",
     label: "02",
-    alt: "LUMINA Beauty Device view 02",
+    alt: "TERRAIN Beauty Device view 02",
   },
   {
     type: "image",
     src: "/shop-03.png",
     label: "03",
-    alt: "LUMINA Beauty Device view 03",
+    alt: "TERRAIN Beauty Device view 03",
   },
   {
     type: "image",
     src: "/shop-04.png",
     label: "04",
-    alt: "LUMINA Beauty Device view 04",
+    alt: "TERRAIN Beauty Device view 04",
   },
   {
     type: "image",
     src: "/shop-05.png",
     label: "05",
-    alt: "LUMINA Beauty Device view 05",
+    alt: "TERRAIN Beauty Device view 05",
   },
   {
     type: "image",
     src: "/shop-06.png",
     label: "06",
-    alt: "LUMINA Beauty Device view 06",
+    alt: "TERRAIN Beauty Device view 06",
   },
   {
     type: "image",
     src: "/shop-07.png",
     label: "07",
-    alt: "LUMINA Beauty Device view 07",
+    alt: "TERRAIN Beauty Device view 07",
   },
   {
     type: "image",
     src: "/shop-08.png",
     label: "08",
-    alt: "LUMINA Beauty Device view 08",
+    alt: "TERRAIN Beauty Device view 08",
   },
   {
     type: "image",
     src: "/shop-09.png",
     label: "09",
-    alt: "LUMINA Beauty Device view 09",
+    alt: "TERRAIN Beauty Device view 09",
   },
   {
     type: "video",
     src: "/shop-video-01.mp4",
     poster: "/shop-video-01.png?v=5",
     label: "V1",
-    alt: "LUMINA Beauty Device video 01",
+    alt: "TERRAIN Beauty Device video 01",
   },
 ] as const;
 
 export default function Home() {
-  const introScreenRef = useRef<HTMLDivElement | null>(null);
-  const introLettersRef = useRef<HTMLDivElement | null>(null);
-  const introFullLogoRef = useRef<HTMLImageElement | null>(null);
-
-  const logoMoveRef = useRef<HTMLDivElement | null>(null);
-  const statementRef = useRef<HTMLDivElement | null>(null);
-
-  const phaseRef = useRef(0);
-  const animatingRef = useRef(false);
-  const introDoneRef = useRef(false);
-
+  const [menuOpen, setMenuOpen] = useState(false);
   const [shopMediaIndex, setShopMediaIndex] = useState(0);
   const shopThumbRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -233,293 +89,8 @@ export default function Home() {
     });
   };
 
-  const handleHeroTimeUpdate = (
-    event: SyntheticEvent<HTMLVideoElement>,
-  ) => {
-    const video = event.currentTarget;
-
-    if (!window.matchMedia("(max-width: 700px)").matches) {
-      video.style.removeProperty("object-position");
-      video.style.removeProperty("transition");
-      return;
-    }
-
-    video.style.transition = "object-position 700ms ease-out";
-
-    const loopStart = 10;
-    const loopEnd = 32;
-    const faceFocus = 32;
-    const productFocus = 50;
-    const focusTransitionStart = 17.25;
-    const focusTransitionEnd = 18;
-
-    if (video.currentTime < loopStart || video.currentTime >= loopEnd) {
-      video.style.objectPosition = `${faceFocus}% center`;
-      video.currentTime = loopStart;
-      return;
-    }
-
-    const transitionProgress = Math.min(
-      1,
-      Math.max(
-        0,
-        (video.currentTime - focusTransitionStart) /
-          (focusTransitionEnd - focusTransitionStart),
-      ),
-    );
-    const focusX =
-      faceFocus + (productFocus - faceFocus) * transitionProgress;
-
-    video.style.objectPosition = `${focusX}% center`;
-  };
-
-  useEffect(() => {
-    const introScreen = introScreenRef.current;
-    const lettersContainer = introLettersRef.current;
-    const fullIntroLogo = introFullLogoRef.current;
-    const logoMove = logoMoveRef.current;
-    const statement = statementRef.current;
-
-    if (
-      !introScreen ||
-      !lettersContainer ||
-      !fullIntroLogo ||
-      !logoMove ||
-      !statement
-    ) {
-      return;
-    }
-
-    introDoneRef.current = false;
-    phaseRef.current = 0;
-    animatingRef.current = false;
-
-    document.body.style.overflow = "hidden";
-
-    gsap.set(logoMove, {
-      x: 0,
-    });
-
-    gsap.set(statement, {
-      x: () => -(window.innerWidth * 1.05),
-      opacity: 0,
-    });
-
-    const letters =
-      lettersContainer.querySelectorAll(".introSingleLetter");
-
-    gsap.set(letters, {
-      xPercent: -50,
-      yPercent: -50,
-      opacity: 0,
-      scale: 0.82,
-      y: 18,
-    });
-
-    gsap.set(fullIntroLogo, {
-      xPercent: -50,
-      yPercent: -50,
-      y: -window.innerHeight,
-      opacity: 0,
-    });
-
-    const introTl = gsap.timeline();
-
-    letters.forEach((letter) => {
-      introTl.to(letter, {
-        opacity: 1,
-        scale: 1,
-        y: 0,
-        duration: 0.18,
-        ease: "power3.out",
-      });
-
-      introTl.to(letter, {
-        opacity: 0,
-        scale: 1.08,
-        duration: 0.13,
-        delay: 0.04,
-        ease: "power2.in",
-      });
-    });
-
-    introTl.to(fullIntroLogo, {
-      y: 0,
-      opacity: 1,
-      duration: 0.72,
-      ease: "power4.out",
-    });
-
-    introTl.to({}, {
-      duration: 0.3,
-    });
-
-    introTl.to(introScreen, {
-      opacity: 0,
-      duration: 0.4,
-      ease: "power2.inOut",
-
-      onComplete: () => {
-        gsap.set(introScreen, {
-          display: "none",
-        });
-
-        introDoneRef.current = true;
-
-        document.body.style.overflow = "";
-      },
-    });
-
-    const handleWheel = (event: WheelEvent) => {
-      if (!introDoneRef.current) {
-        event.preventDefault();
-        return;
-      }
-
-      const direction = Math.sign(event.deltaY);
-
-      if (animatingRef.current) {
-        event.preventDefault();
-        return;
-      }
-
-      /* DOWN */
-
-      if (direction > 0) {
-        if (phaseRef.current === 0) {
-          event.preventDefault();
-
-          animatingRef.current = true;
-
-          const tl = gsap.timeline({
-            onComplete: () => {
-              phaseRef.current = 1;
-              animatingRef.current = false;
-            },
-          });
-
-          tl.to(logoMove, {
-            x: () => -(window.innerWidth * 1.05),
-            duration: 0.5,
-            ease: "power3.inOut",
-          });
-
-          tl.to(
-            statement,
-            {
-              x: 0,
-              opacity: 1,
-              duration: 0.65,
-              ease: "power3.out",
-            },
-            "-=0.12"
-          );
-
-          return;
-        }
-
-        return;
-      }
-
-      /* UP */
-
-      if (direction < 0) {
-        if (window.scrollY > 2) {
-          return;
-        }
-
-        if (phaseRef.current === 1) {
-          event.preventDefault();
-
-          animatingRef.current = true;
-
-          const tl = gsap.timeline({
-            onComplete: () => {
-              phaseRef.current = 0;
-              animatingRef.current = false;
-            },
-          });
-
-          tl.to(statement, {
-            x: () => -(window.innerWidth * 1.05),
-            opacity: 0,
-            duration: 0.5,
-            ease: "power3.inOut",
-          });
-
-          tl.to(
-            logoMove,
-            {
-              x: 0,
-              duration: 0.55,
-              ease: "power3.inOut",
-            },
-            "-=0.1"
-          );
-        }
-      }
-    };
-
-    window.addEventListener("wheel", handleWheel, {
-      passive: false,
-    });
-
-    return () => {
-      introTl.kill();
-
-      window.removeEventListener(
-        "wheel",
-        handleWheel
-      );
-
-      document.body.style.overflow = "";
-
-      gsap.killTweensOf(logoMove);
-      gsap.killTweensOf(statement);
-    };
-  }, []);
-
   return (
     <>
-      {/* ==================================================
-          INTRO
-      ================================================== */}
-
-      <div
-        ref={introScreenRef}
-        className="introScreen"
-      >
-        <div
-          ref={introLettersRef}
-          className="introLettersStage"
-        >
-          {introLetters.map((letter) => (
-            <div
-              className="introSingleLetter"
-              key={letter.name}
-            >
-              <svg
-                viewBox={letter.viewBox}
-                xmlns="http://www.w3.org/2000/svg"
-                aria-label={letter.name}
-              >
-                <path
-                  d={letter.path}
-                  fill="#ffffff"
-                />
-              </svg>
-            </div>
-          ))}
-        </div>
-
-        <img
-          ref={introFullLogoRef}
-          className="introFullLogo"
-          src="/L.svg"
-          alt="LUMINA BEAUTY"
-        />
-      </div>
-
       {/* ==================================================
           WEBSITE
       ================================================== */}
@@ -529,57 +100,69 @@ export default function Home() {
             HERO
         ================================================== */}
 
-        <section id="home" className="hero">
-          <video
-            className="heroVideo"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            disablePictureInPicture
-            aria-hidden="true"
-            onLoadedMetadata={handleHeroTimeUpdate}
-            onTimeUpdate={handleHeroTimeUpdate}
-          >
-            <source
-              src="/hero.mp4"
-              type="video/mp4"
-            />
-          </video>
+        <section id="home" className="hero terrainHero">
+          <img
+            className="terrainHeroPortrait"
+            src="/terrain-hero.png"
+            alt="Platinum-blonde TERRAIN beauty portrait"
+            width="1584"
+            height="960"
+            fetchPriority="high"
+          />
+          <div className="terrainHeroWash" aria-hidden="true" />
+          <div className="terrainLight terrainLight--one" aria-hidden="true" />
+          <div className="terrainLight terrainLight--two" aria-hidden="true" />
 
-          <div className="heroLogoAnchor">
-            <div
-              ref={logoMoveRef}
-              className="heroLogoMove"
-            >
-              <img
-                className="heroLogo"
-                src="/L.svg"
-                alt="LUMINA BEAUTY"
-              />
+          <header className="terrainHeader">
+            <a className="terrainHeaderLogo" href="#home" aria-label="TERRAIN home">
+              <BrandLogo priority />
+            </a>
+            <nav className="heroNav" aria-label="Primary navigation">
+              <a href="#home">HOME</a>
+              <a href="#products">PRODUCT</a>
+              <a href="#technology">EXPERIENCE</a>
+              <a href="#about">ABOUT</a>
+              <a href="#shop">SHOP</a>
+              <a href="/studio/index.html">STUDIO</a>
+            </nav>
+            <div className="terrainActions">
+              <a className="terrainSearch" href="#shop" aria-label="Search">
+                <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="14" r="8.5"/><path d="m20.5 20.5 7 7"/></svg>
+              </a>
+              <a href="#shop" aria-label="Shopping bag">
+                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 11h18l-1.5 17h-15z"/><path d="M11.5 12V8.5a4.5 4.5 0 0 1 9 0V12"/></svg>
+              </a>
+              <button
+                className="terrainMenuButton"
+                type="button"
+                aria-label={menuOpen ? "Close menu" : "Open menu"}
+                aria-expanded={menuOpen}
+                onClick={() => setMenuOpen((open) => !open)}
+              >
+                <span /><span />
+              </button>
             </div>
-          </div>
+          </header>
 
-          <div
-            ref={statementRef}
-            className="heroStatement"
-          >
-            <div>WE CREATE</div>
-            <div>BEAUTY PEOPLE</div>
-            <div>CAN SEE, FEEL</div>
-            <div>AND TRUST.</div>
-          </div>
-
-          <nav className="heroNav">
-            <a href="#home">HOME</a>
-            <a href="#products">PRODUCT</a>
-            <a href="#technology">EXPERIENCE</a>
-            <a href="#about">ABOUT</a>
-            <a href="#shop">SHOP</a>
+          <nav className={`terrainMobileMenu ${menuOpen ? "isOpen" : ""}`} aria-label="Mobile navigation">
+            <a href="#home" onClick={() => setMenuOpen(false)}>HOME</a>
+            <a href="#products" onClick={() => setMenuOpen(false)}>PRODUCT</a>
+            <a href="#technology" onClick={() => setMenuOpen(false)}>EXPERIENCE</a>
+            <a href="#about" onClick={() => setMenuOpen(false)}>ABOUT</a>
+            <a href="#shop" onClick={() => setMenuOpen(false)}>SHOP</a>
             <a href="/studio/index.html">STUDIO</a>
           </nav>
 
+          <div className="heroStatement">
+            <span>WE CREATE</span>
+            <span>BEAUTY PEOPLE CAN</span>
+            <span>SEE, FEEL AND TRUST.</span>
+            <i aria-hidden="true" />
+          </div>
+
+          <a className="terrainScroll" href="#products" aria-label="Scroll to products">
+            <span /><span />
+          </a>
         </section>
 
         {/* ==================================================
@@ -593,23 +176,7 @@ export default function Home() {
           {/* TOP */}
 
           <div className="productHeader">
-            <div className="productBrand brandLockup">
-              <span className="brandLuminaLogo" aria-label="LUMINA">
-                {introLetters.map((letter) => (
-                  <svg
-                    key={letter.name}
-                    viewBox={letter.viewBox}
-                    aria-hidden="true"
-                  >
-                    <path
-                      d={letter.path}
-                      fill="currentColor"
-                    />
-                  </svg>
-                ))}
-              </span>
-              <span className="brandBeautyText">BEAUTY</span>
-            </div>
+            <BrandLogo variant="white" className="productBrand sectionBrandLogo" />
 
             <nav className="sectionNav">
               <a href="#home">HOME</a>
@@ -642,7 +209,7 @@ export default function Home() {
                 <img
                   className="productDeviceImage"
                   src="/product-tech.png"
-                  alt="LUMINA Beauty Device"
+                  alt="TERRAIN Beauty Device"
                 />
 
                 <div
@@ -860,23 +427,7 @@ export default function Home() {
           className="section sectionDark contentSection experienceSection"
         >
           <div className="contentSectionHeader">
-            <div className="contentSectionBrand brandLockup">
-              <span className="brandLuminaLogo" aria-label="LUMINA">
-                {introLetters.map((letter) => (
-                  <svg
-                    key={letter.name}
-                    viewBox={letter.viewBox}
-                    aria-hidden="true"
-                  >
-                    <path
-                      d={letter.path}
-                      fill="currentColor"
-                    />
-                  </svg>
-                ))}
-              </span>
-              <span className="brandBeautyText">BEAUTY</span>
-            </div>
+            <BrandLogo variant="white" className="contentSectionBrand sectionBrandLogo" />
 
             <nav className="sectionNav">
               <a href="#home">HOME</a>
@@ -904,23 +455,7 @@ export default function Home() {
           className="section contentSection contentSectionAbout aboutFilmSection"
         >
           <div className="contentSectionHeader aboutFilmHeader">
-            <div className="contentSectionBrand brandLockup">
-              <span className="brandLuminaLogo" aria-label="LUMINA">
-                {introLetters.map((letter) => (
-                  <svg
-                    key={letter.name}
-                    viewBox={letter.viewBox}
-                    aria-hidden="true"
-                  >
-                    <path
-                      d={letter.path}
-                      fill="currentColor"
-                    />
-                  </svg>
-                ))}
-              </span>
-              <span className="brandBeautyText">BEAUTY</span>
-            </div>
+            <BrandLogo className="contentSectionBrand sectionBrandLogo" />
 
             <nav className="sectionNav">
               <a href="#home">HOME</a>
@@ -946,7 +481,7 @@ export default function Home() {
             </h3>
 
             <p className="aboutPurposeText">
-              At LUMINA BEAUTY, we create intelligent
+              At TERRAIN, we create intelligent
               beauty technology that helps you look, feel,
               and glow like your most radiant self.
             </p>
@@ -956,11 +491,9 @@ export default function Home() {
             <div className="experienceIntro aboutFilmCopy">
               <h2
                 className="contentSectionHeroTitle experienceHeroTitle aboutFilmHeroTitle"
-                aria-label="LUMINA BEAUTY"
+                aria-label="TERRAIN"
               >
-                LUMINA
-                <br />
-                BEAUTY
+                TERRAIN
               </h2>
             </div>
 
@@ -991,20 +524,7 @@ export default function Home() {
 
         <section id="shop" className="section shopSection">
           <div className="contentSectionHeader shopHeader">
-            <div className="contentSectionBrand brandLockup">
-              <span className="brandLuminaLogo" aria-label="LUMINA">
-                {introLetters.map((letter) => (
-                  <svg
-                    key={letter.name}
-                    viewBox={letter.viewBox}
-                    aria-hidden="true"
-                  >
-                    <path d={letter.path} fill="currentColor" />
-                  </svg>
-                ))}
-              </span>
-              <span className="brandBeautyText">BEAUTY</span>
-            </div>
+            <BrandLogo className="contentSectionBrand sectionBrandLogo" />
 
             <nav className="sectionNav">
               <a href="#home">HOME</a>
@@ -1084,8 +604,8 @@ export default function Home() {
 
             <div className="shopPanel">
               <div className="shopCopy">
-                <p className="shopEyebrow">THE LUMINA SYSTEM</p>
-                <h2>LUMINA BEAUTY DEVICE</h2>
+                <p className="shopEyebrow">THE TERRAIN SYSTEM</p>
+                <h2>TERRAIN BEAUTY DEVICE</h2>
                 <p className="shopDescription">
                   Intelligent beauty technology designed for a more personal
                   daily ritual — combining RF, EMS, EP, NIR, light therapy,
@@ -1111,7 +631,7 @@ export default function Home() {
 
                 <div className="shopFeatureRow">
                   <strong>SHARE WITH THE COMMUNITY</strong>
-                  <span>Share routines and discover ideas from other LUMINA users.</span>
+                  <span>Share routines and discover ideas from other TERRAIN users.</span>
                 </div>
               </div>
 
@@ -1149,7 +669,7 @@ export default function Home() {
             <article className="recommendedCard">
               <div className="recommendedVisual">
                 <div className="recommendedBottle recommendedTube">
-                  <span>LUMINA</span>
+                  <span>TERRAIN</span>
                 </div>
               </div>
               <div className="recommendedInfo">
@@ -1166,7 +686,7 @@ export default function Home() {
             <article className="recommendedCard">
               <div className="recommendedVisual">
                 <div className="recommendedBottle recommendedSerum">
-                  <span>LUMINA</span>
+                  <span>TERRAIN</span>
                 </div>
               </div>
               <div className="recommendedInfo">
@@ -1183,7 +703,7 @@ export default function Home() {
             <article className="recommendedCard">
               <div className="recommendedVisual">
                 <div className="recommendedBottle recommendedLotion">
-                  <span>LUMINA</span>
+                  <span>TERRAIN</span>
                 </div>
               </div>
               <div className="recommendedInfo">
@@ -1200,7 +720,7 @@ export default function Home() {
             <article className="recommendedCard">
               <div className="recommendedVisual">
                 <div className="recommendedBottle recommendedCream">
-                  <span>LUMINA</span>
+                  <span>TERRAIN</span>
                 </div>
               </div>
               <div className="recommendedInfo">
