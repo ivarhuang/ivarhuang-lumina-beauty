@@ -766,10 +766,10 @@
     "city": "Dalian",
     "latitude": 38.914,
     "longitude": 121.6147,
-    "name": "Demo Creator 19",
-    "profession": "Demo Placeholder",
-    "bio": "Reserved demo profile. No real person or partnership is represented.",
-    "skinCarePreference": "hydration and a calm morning finish",
+    "name": "Ruoxi Zhao",
+    "profession": "Lifestyle Creator",
+    "bio": "Ruoxi Zhao is a fictional demo creator profile used to preview TERRAIN experience layouts.",
+    "skinCarePreference": "calm, hydrating care for breezy seaside days",
     "avatar": "/experience/avatars/CN_19.webp",
     "presetIds": [
       "CN_19-P1",
@@ -777,7 +777,7 @@
       "CN_19-P3"
     ],
     "isDemo": true,
-    "isPlaceholder": true
+    "isPlaceholder": false
   },
   {
     "id": "CN_20",
@@ -786,10 +786,10 @@
     "city": "Harbin",
     "latitude": 45.8038,
     "longitude": 126.5349,
-    "name": "Demo Creator 20",
-    "profession": "Demo Placeholder",
-    "bio": "Reserved demo profile. No real person or partnership is represented.",
-    "skinCarePreference": "balanced texture and low-intensity care",
+    "name": "Xinyi Han",
+    "profession": "Skin Care Blogger",
+    "bio": "Xinyi Han is a fictional demo creator profile used to preview TERRAIN experience layouts.",
+    "skinCarePreference": "warm, nourishing rituals for long northern winters",
     "avatar": "/experience/avatars/CN_20.webp",
     "presetIds": [
       "CN_20-P1",
@@ -797,7 +797,7 @@
       "CN_20-P3"
     ],
     "isDemo": true,
-    "isPlaceholder": true
+    "isPlaceholder": false
   },
   {
     "id": "JP_01",
