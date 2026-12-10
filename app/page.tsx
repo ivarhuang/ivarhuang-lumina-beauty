@@ -5,9 +5,8 @@ import {
   useState,
 } from "react";
 import ExperienceV2 from "./components/ExperienceV2";
-import BrandLogo from "./components/BrandLogo";
-import TerrainNav from "./components/TerrainNav";
 import BeautyDevicePage from "./components/BeautyDevicePage";
+import SiteHeader from "./components/SiteHeader";
 
 const shopGallery = [
   {
@@ -102,6 +101,8 @@ export default function Home() {
         ================================================== */}
 
         <section id="home" className="hero terrainHero">
+          <SiteHeader active="home" />
+
           <img
             className="terrainHeroPortrait"
             src="/terrain-hero.png"
@@ -113,8 +114,6 @@ export default function Home() {
           <div className="terrainHeroWash" aria-hidden="true" />
           <div className="terrainLight terrainLight--one" aria-hidden="true" />
           <div className="terrainLight terrainLight--two" aria-hidden="true" />
-
-          <TerrainNav active="home" logoPriority />
 
           <div className="heroStatement">
             <span>WE CREATE</span>
@@ -142,13 +141,7 @@ export default function Home() {
           id="technology"
           className="section sectionDark contentSection experienceSection"
         >
-          <TerrainNav active="technology" logoVariant="white" />
-          <div className="terrainHeaderSpacer" aria-hidden="true" />
-
-          <div className="contentSectionPageTitle">
-            EXPERIENCE
-          </div>
-
+          <SiteHeader active="technology" />
           <ExperienceV2 />
         </section>
 
@@ -160,8 +153,7 @@ export default function Home() {
           id="about"
           className="section contentSection contentSectionAbout aboutFilmSection"
         >
-          <TerrainNav active="about" logoVariant="white" />
-          <div className="terrainHeaderSpacer" aria-hidden="true" />
+          <SiteHeader active="about" />
 
           <div className="contentSectionPageTitle aboutFilmPageTitle">
             ABOUT
@@ -219,8 +211,7 @@ export default function Home() {
         ================================================== */}
 
         <section id="shop" className="section shopSection">
-          <TerrainNav active="shop" logoVariant="black" />
-          <div className="terrainHeaderSpacer" aria-hidden="true" />
+          <SiteHeader active="shop" />
 
           <div className="shopPageTitle">SHOP</div>
 
@@ -544,7 +535,10 @@ export default function Home() {
 
         .experienceSection {
           position: relative;
+          height: 100svh;
+          min-height: 100svh;
           overflow: hidden;
+          padding: 0 !important;
           justify-content: flex-start;
           color: #ffffff;
           background:

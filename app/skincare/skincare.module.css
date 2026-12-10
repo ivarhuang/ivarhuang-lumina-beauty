@@ -202,8 +202,7 @@
 
 @media (min-width: 701px) and (max-width: 1100px) {
   .hero {
-    min-height: calc(34.47vw + 96px);
-    padding-top: 96px;
+    min-height: 34.47vw;
   }
 }
 
@@ -217,7 +216,7 @@
 
   .copy {
     width: auto;
-    margin: 94px 8% 20px;
+    margin: 30px 8% 20px;
   }
 
   .copy h1 {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import TerrainNav from "./TerrainNav";
+import SiteHeader from "./SiteHeader";
 import styles from "./BeautyDevicePage.module.css";
 
 /* ======================================================
@@ -168,7 +168,7 @@ export default function BeautyDevicePage() {
       className={`${styles.page} ${playing ? "" : styles.paused}`}
       aria-labelledby="beauty-device-title"
     >
-      <TerrainNav active="products" productPage="device" placement="inline" />
+      <SiteHeader active="products" productPage="device" />
 
       <div className={styles.hero}>
         <div className={styles.copy}>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import TerrainNav from "../components/TerrainNav";
+import SiteHeader from "../components/SiteHeader";
 import SkincareContent from "./SkincareContent";
 import styles from "./skincare.module.css";
 
@@ -12,12 +12,7 @@ export const metadata: Metadata = {
 export default function SkincarePage() {
   return (
     <main className={styles.page}>
-      <TerrainNav
-        active="products"
-        productPage="skincare"
-        logoVariant="black"
-        placement="overlay"
-      />
+      <SiteHeader active="products" productPage="skincare" />
       <SkincareContent />
     </main>
   );

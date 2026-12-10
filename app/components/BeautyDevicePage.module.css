@@ -820,11 +820,6 @@
 /* ---------- short desktop ---------- */
 
 @media (min-width: 901px) and (max-height: 700px) {
-  .page :global(.terrainNav) {
-    padding-top: 18px;
-    padding-bottom: 14px;
-  }
-
   .title {
     margin: 2.4vh 0 2vh;
   }

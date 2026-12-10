@@ -1,18 +1,6 @@
-type BrandLogoProps = {
-  variant?: "black" | "white";
-  className?: string;
-  priority?: boolean;
-};
-
-export default function BrandLogo({
-  variant = "black",
-  className = "",
-  priority = false,
-}: BrandLogoProps) {
+export default function BrandLogo() {
   return (
-    <span
-      className={`brandLogoFrame brandLogoFrame--${variant} ${className}`.trim()}
-    >
+    <span className="brandLogoFrame">
       <img
         className="brandLogo"
         src="/terrain-logo.png"
@@ -20,7 +8,7 @@ export default function BrandLogo({
         height="92"
         alt="TERRAIN"
         decoding="async"
-        fetchPriority={priority ? "high" : "auto"}
+        fetchPriority="high"
       />
     </span>
   );
