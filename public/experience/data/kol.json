@@ -1166,10 +1166,10 @@
     "city": "Nagano",
     "latitude": 36.6485,
     "longitude": 138.195,
-    "name": "Demo Creator 19",
-    "profession": "Demo Placeholder",
-    "bio": "Reserved demo profile. No real person or partnership is represented.",
-    "skinCarePreference": "a lifted look with a gentle evening rhythm",
+    "name": "Kaho Ishikawa",
+    "profession": "Lifestyle Creator",
+    "bio": "Kaho Ishikawa is a fictional demo creator profile used to preview TERRAIN experience layouts.",
+    "skinCarePreference": "gentle warmth for cold mountain mornings",
     "avatar": "/experience/avatars/JP_19.webp",
     "presetIds": [
       "JP_19-P1",
@@ -1177,7 +1177,7 @@
       "JP_19-P3"
     ],
     "isDemo": true,
-    "isPlaceholder": true
+    "isPlaceholder": false
   },
   {
     "id": "JP_20",
@@ -1186,10 +1186,10 @@
     "city": "Shizuoka",
     "latitude": 34.9756,
     "longitude": 138.3828,
-    "name": "Demo Creator 20",
-    "profession": "Demo Placeholder",
-    "bio": "Reserved demo profile. No real person or partnership is represented.",
-    "skinCarePreference": "a lifted look with a gentle evening rhythm",
+    "name": "Nanami Morita",
+    "profession": "Skin Care Blogger",
+    "bio": "Nanami Morita is a fictional demo creator profile used to preview TERRAIN experience layouts.",
+    "skinCarePreference": "a light, fresh routine for humid coastal days",
     "avatar": "/experience/avatars/JP_20.webp",
     "presetIds": [
       "JP_20-P1",
@@ -1197,6 +1197,6 @@
       "JP_20-P3"
     ],
     "isDemo": true,
-    "isPlaceholder": true
+    "isPlaceholder": false
   }
 ]
