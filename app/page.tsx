@@ -575,6 +575,14 @@ export default function Home() {
             );
         }
 
+        @media (max-width: 760px) {
+          .experienceSection {
+            height: auto;
+            min-height: 100svh;
+            overflow: visible;
+          }
+        }
+
 
         .experienceGlobe {
           position: absolute;
