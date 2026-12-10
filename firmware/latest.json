@@ -1,15 +1,15 @@
 {
   "product": "A1",
   "version": "1.0.19",
-  "url": "https://github.com/ivarhuang/ivarhuang-lumina-beauty/releases/download/fw-v1.0.19/A1_FW_1.0.19-mode2.dfu.bin",
-  "sha256": "5f422f08e46f44c21f45bf811c9049298d097cf75d6f96c178d9d610653efbd1",
-  "size": 562400,
+  "url": "https://github.com/ivarhuang/ivarhuang-lumina-beauty/releases/download/fw-v1.0.19/A1_FW_1.0.19-mode34.dfu.bin",
+  "sha256": "8f6b88d6c14b4bafac91665303fc2515bf07fca0da58e1a2a02c648a36f006af",
+  "size": 582912,
   "releases": [
     {
       "version": "1.0.19",
-      "url": "https://github.com/ivarhuang/ivarhuang-lumina-beauty/releases/download/fw-v1.0.19/A1_FW_1.0.19-mode2.dfu.bin",
-      "sha256": "5f422f08e46f44c21f45bf811c9049298d097cf75d6f96c178d9d610653efbd1",
-      "size": 562400
+      "url": "https://github.com/ivarhuang/ivarhuang-lumina-beauty/releases/download/fw-v1.0.19/A1_FW_1.0.19-mode34.dfu.bin",
+      "sha256": "8f6b88d6c14b4bafac91665303fc2515bf07fca0da58e1a2a02c648a36f006af",
+      "size": 582912
     },
     {
       "version": "1.0.18",
