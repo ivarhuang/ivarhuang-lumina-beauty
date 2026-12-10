@@ -6,9 +6,8 @@ import {
 } from "react";
 import ExperienceV2 from "./components/ExperienceV2";
 import BrandLogo from "./components/BrandLogo";
-import TerrainPageHeader from "./components/TerrainPageHeader";
-import BeautyDevicePage from "./components/AIPersonalizedCare";
-import { ProductMobileMenu, ProductNavMenu } from "./components/ProductNav";
+import TerrainNav from "./components/TerrainNav";
+import BeautyDevicePage from "./components/BeautyDevicePage";
 
 const shopGallery = [
   {
@@ -76,7 +75,6 @@ const shopGallery = [
 ] as const;
 
 export default function Home() {
-  const [menuOpen, setMenuOpen] = useState(false);
   const [shopMediaIndex, setShopMediaIndex] = useState(0);
   const shopThumbRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -116,45 +114,7 @@ export default function Home() {
           <div className="terrainLight terrainLight--one" aria-hidden="true" />
           <div className="terrainLight terrainLight--two" aria-hidden="true" />
 
-          <header className="terrainHeader">
-            <a className="terrainHeaderLogo" href="#home" aria-label="TERRAIN home">
-              <BrandLogo priority />
-            </a>
-            <nav className="heroNav" aria-label="Primary navigation">
-              <a href="#home">HOME</a>
-              <ProductNavMenu />
-              <a href="#technology">EXPERIENCE</a>
-              <a href="#about">ABOUT</a>
-              <a href="#shop">SHOP</a>
-              <a href="/studio/index.html">STUDIO</a>
-            </nav>
-            <div className="terrainActions">
-              <a className="terrainSearch" href="#shop" aria-label="Search">
-                <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="14" r="8.5"/><path d="m20.5 20.5 7 7"/></svg>
-              </a>
-              <a href="#shop" aria-label="Shopping bag">
-                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 11h18l-1.5 17h-15z"/><path d="M11.5 12V8.5a4.5 4.5 0 0 1 9 0V12"/></svg>
-              </a>
-              <button
-                className="terrainMenuButton"
-                type="button"
-                aria-label={menuOpen ? "Close menu" : "Open menu"}
-                aria-expanded={menuOpen}
-                onClick={() => setMenuOpen((open) => !open)}
-              >
-                <span /><span />
-              </button>
-            </div>
-          </header>
-
-          <nav className={`terrainMobileMenu ${menuOpen ? "isOpen" : ""}`} aria-label="Mobile navigation">
-            <a href="#home" onClick={() => setMenuOpen(false)}>HOME</a>
-            <ProductMobileMenu onNavigate={() => setMenuOpen(false)} />
-            <a href="#technology" onClick={() => setMenuOpen(false)}>EXPERIENCE</a>
-            <a href="#about" onClick={() => setMenuOpen(false)}>ABOUT</a>
-            <a href="#shop" onClick={() => setMenuOpen(false)}>SHOP</a>
-            <a href="/studio/index.html">STUDIO</a>
-          </nav>
+          <TerrainNav active="home" logoPriority />
 
           <div className="heroStatement">
             <span>WE CREATE</span>
@@ -182,7 +142,7 @@ export default function Home() {
           id="technology"
           className="section sectionDark contentSection experienceSection"
         >
-          <TerrainPageHeader active="technology" variant="white" />
+          <TerrainNav active="technology" logoVariant="white" />
           <div className="terrainHeaderSpacer" aria-hidden="true" />
 
           <div className="contentSectionPageTitle">
@@ -200,7 +160,7 @@ export default function Home() {
           id="about"
           className="section contentSection contentSectionAbout aboutFilmSection"
         >
-          <TerrainPageHeader active="about" variant="white" />
+          <TerrainNav active="about" logoVariant="white" />
           <div className="terrainHeaderSpacer" aria-hidden="true" />
 
           <div className="contentSectionPageTitle aboutFilmPageTitle">
@@ -259,7 +219,7 @@ export default function Home() {
         ================================================== */}
 
         <section id="shop" className="section shopSection">
-          <TerrainPageHeader active="shop" variant="black" />
+          <TerrainNav active="shop" logoVariant="black" />
           <div className="terrainHeaderSpacer" aria-hidden="true" />
 
           <div className="shopPageTitle">SHOP</div>

@@ -2386,249 +2386,6 @@ a {
 }
 
 /* ======================================================
-   TERRAIN PAGE HEADER — every page uses the HOME header:
-   same absolute position, logo size, nav type, spacing,
-   active underline, cart icon and mobile menu.
-====================================================== */
-
-.terrainHeader.terrainPageHeaderBar {
-  z-index: 60;
-}
-
-.terrainHeaderSpacer {
-  height: 76px;
-}
-
-.terrainInk--white,
-.terrainInk--white .terrainActions a,
-.terrainInk--white .terrainMenuButton {
-  color: #ffffff;
-}
-
-.terrainPageNav {
-  display: flex;
-  align-items: center;
-  gap: clamp(24px, 3.5vw, 62px);
-  color: inherit;
-  font-size: clamp(12px, 0.83vw, 16px);
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  white-space: nowrap;
-}
-
-.terrainPageNav > a {
-  position: relative;
-  padding: 10px 0;
-  color: inherit;
-  transition: opacity 0.25s ease;
-}
-
-.terrainPageNav > a:hover,
-.productNavTrigger:hover {
-  opacity: 0.55;
-}
-
-.terrainPageNav > a[aria-current="page"]::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  background: currentColor;
-}
-
-/* ------------------------------------------------------
-   PRODUCT dropdown (HOME + every page header)
------------------------------------------------------- */
-
-.productNavItem {
-  position: relative;
-  display: inline-flex;
-}
-
-.productNavTrigger {
-  position: relative;
-  padding: 10px 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  letter-spacing: inherit;
-  line-height: inherit;
-  cursor: pointer;
-  transition: opacity 0.25s ease;
-}
-
-.productNavItem[data-current="true"] .productNavTrigger::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  background: currentColor;
-}
-
-.productNavPanel {
-  position: absolute;
-  z-index: 70;
-  top: calc(100% + 12px);
-  left: 50%;
-  min-width: 190px;
-  padding: 10px 0;
-  display: flex;
-  flex-direction: column;
-  color: #0a0a0a;
-  background: rgba(252, 244, 240, 0.9);
-  border: 1px solid rgba(10, 10, 10, 0.08);
-  box-shadow: 0 18px 40px -22px rgba(60, 30, 24, 0.45);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  opacity: 0;
-  visibility: hidden;
-  transform: translate(-50%, -6px);
-  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
-}
-
-.productNavItem.isOpen .productNavPanel {
-  opacity: 1;
-  visibility: visible;
-  transform: translate(-50%, 0);
-}
-
-.productNavPanel a {
-  display: block;
-  padding: 11px 24px;
-  color: inherit;
-  white-space: nowrap;
-  transition: opacity 0.2s ease;
-}
-
-.productNavPanel a:hover {
-  opacity: 0.55;
-}
-
-.productNavPanel a[aria-current="page"] {
-  text-decoration: underline;
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 6px;
-}
-
-.terrainInk--white .productNavPanel {
-  color: #ffffff;
-  background: rgba(30, 20, 18, 0.55);
-  border-color: rgba(255, 255, 255, 0.18);
-}
-
-/* ------------------------------------------------------
-   Mobile menu: PRODUCT group
------------------------------------------------------- */
-
-.productMobileTrigger {
-  width: 100%;
-  min-height: 48px;
-  padding: 10px 4px 9px 12px;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 12px;
-  border: 0;
-  border-bottom: 1px solid rgba(10, 10, 10, 0.28);
-  background: none;
-  color: #0a0a0a;
-  font: inherit;
-  font-size: clamp(20px, 6.2vw, 27px);
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-shadow: 0 1px 14px rgba(255, 239, 230, 0.95);
-  cursor: pointer;
-}
-
-.productMobileTrigger i {
-  width: 8px;
-  height: 8px;
-  border-right: 1.5px solid currentColor;
-  border-bottom: 1.5px solid currentColor;
-  transform: translateY(-3px) rotate(45deg);
-  transition: transform 0.25s ease;
-}
-
-.productMobileGroup.isOpen .productMobileTrigger i {
-  transform: translateY(2px) rotate(-135deg);
-}
-
-.productMobileList {
-  display: flex;
-  flex-direction: column;
-}
-
-.productMobileList[hidden] {
-  display: none;
-}
-
-.terrainMobileMenu .productMobileList a {
-  min-height: 42px;
-  font-size: clamp(15px, 4.4vw, 19px);
-  letter-spacing: 0.12em;
-  border-bottom-color: rgba(10, 10, 10, 0.16);
-}
-
-.terrainMobileMenu a[aria-current="page"],
-.productMobileTrigger[aria-current="page"] {
-  text-decoration: underline;
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 8px;
-}
-
-.terrainMobileMenu.terrainInk--white a,
-.terrainMobileMenu.terrainInk--white .productMobileTrigger {
-  color: #ffffff;
-  border-bottom-color: rgba(255, 255, 255, 0.45);
-  text-shadow: 0 1px 14px rgba(80, 40, 50, 0.4);
-}
-
-@media (max-width: 1100px) {
-  .terrainPageNav {
-    gap: 20px;
-    font-size: 11px;
-  }
-}
-
-@media (max-width: 700px) {
-  .terrainHeaderSpacer {
-    height: 60px;
-  }
-
-  .terrainHeader .terrainPageNav {
-    display: none;
-  }
-
-  .terrainMobileMenu.terrainInk--black,
-  .terrainMobileMenu.terrainInk--white {
-    z-index: 59;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .productNavPanel,
-  .productMobileTrigger i {
-    transition: none;
-  }
-}
-
-/* PRODUCT dropdown inside the HOME hero nav: keep panel links
-   clear of the hero link padding / first-child underline. */
-.terrainHero .heroNav .productNavPanel a {
-  display: block;
-  padding: 11px 24px;
-}
-
-.terrainHero .heroNav .productNavPanel a::after {
-  content: none;
-}
-
-/* ======================================================
    PRODUCT — SKINCARE (placeholder, intentionally blank)
 ====================================================== */
 
@@ -2646,4 +2403,243 @@ a {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* ======================================================
+   FONTS — Instrument Serif / Instrument Sans (v13 design)
+====================================================== */
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/assets/fonts/instrument-serif-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/assets/fonts/instrument-serif-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("/assets/fonts/instrument-sans-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("/assets/fonts/instrument-sans-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ======================================================
+   TERRAIN NAV — site-wide top navigation (v13 design)
+   Logo = original TERRAIN logo image at its original size.
+====================================================== */
+
+.terrainNav {
+  --nav-ink: #4a3f38;
+  --nav-ease: cubic-bezier(0.22, 0.7, 0.2, 1);
+  position: relative;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26px clamp(24px, 4.2vw, 64px) 22px;
+}
+
+.terrainNav--overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.terrainNav--inline {
+  background: #f5f0e9;
+}
+
+.terrainNavLogo {
+  display: block;
+  flex: 0 0 auto;
+  width: clamp(190px, 14vw, 260px);
+}
+
+.terrainNavLinks {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.4vw, 40px);
+}
+
+.terrainNavLinks a,
+.productNavTrigger {
+  position: relative;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--nav-ink);
+  font-family: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: normal;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.terrainNavLinks a::after,
+.productNavTrigger::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 100%;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  transition: right 0.35s var(--nav-ease);
+}
+
+.terrainNavLinks a:hover::after,
+.terrainNavLinks a:focus-visible::after,
+.productNavTrigger:hover::after,
+.productNavTrigger:focus-visible::after,
+.terrainNavLinks a[aria-current="page"]::after,
+.productNavItem[data-current="true"] .productNavTrigger::after {
+  right: 0;
+}
+
+.terrainNavLinks a:focus-visible,
+.productNavTrigger:focus-visible {
+  outline: 1px solid #a57f70;
+  outline-offset: 4px;
+}
+
+/* PRODUCT → BEAUTY DEVICE / SKINCARE */
+
+.productNavItem {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.productNavPanel {
+  position: absolute;
+  z-index: 70;
+  top: calc(100% + 12px);
+  left: -20px;
+  padding: 12px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  background: #f5f0e9;
+  border: 1px solid #d8cbbf;
+  border-radius: 14px;
+  box-shadow: 0 18px 40px -24px rgba(74, 47, 34, 0.35);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity 0.25s ease, transform 0.35s var(--nav-ease), visibility 0s 0.25s;
+}
+
+.productNavItem.isOpen .productNavPanel {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.25s ease, transform 0.35s var(--nav-ease), visibility 0s;
+}
+
+.terrainHeaderSpacer {
+  height: 76px;
+}
+
+@media (max-width: 1100px) {
+  .terrainNavLogo {
+    width: 178px;
+  }
+}
+
+@media (max-width: 900px) {
+  .terrainNav {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 22px 22px 8px;
+  }
+
+  .terrainNavLinks {
+    width: 100%;
+    overflow-x: auto;
+    gap: 22px;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+
+  .terrainNavLinks::-webkit-scrollbar {
+    display: none;
+  }
+
+  .terrainNavLinks a,
+  .productNavTrigger {
+    font-size: 10.5px;
+    white-space: nowrap;
+  }
+
+  /* sub-links open inline inside the scrollable row */
+  .productNavItem {
+    gap: 22px;
+  }
+
+  .productNavPanel {
+    position: static;
+    display: none;
+    flex-direction: row;
+    gap: 22px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: none;
+  }
+
+  .productNavItem.isOpen .productNavPanel {
+    display: flex;
+  }
+
+  .productNavPanel a {
+    color: #a57f70;
+  }
+
+  .terrainHeaderSpacer {
+    height: 80px;
+  }
+}
+
+@media (max-width: 700px) {
+  .terrainNavLogo {
+    width: clamp(132px, 38vw, 150px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .terrainNavLinks a::after,
+  .productNavTrigger::after,
+  .productNavPanel {
+    transition: none;
+  }
 }

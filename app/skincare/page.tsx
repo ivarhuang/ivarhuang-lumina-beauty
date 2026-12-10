@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import TerrainPageHeader from "../components/TerrainPageHeader";
+import TerrainNav from "../components/TerrainNav";
 
 export const metadata: Metadata = {
   title: "Skincare | TERRAIN",
@@ -16,7 +16,7 @@ export default function SkincarePage() {
   return (
     <main className="site">
       <section id="skincare" className="skincarePage" aria-labelledby="skincare-title">
-        <TerrainPageHeader active="products" productPage="skincare" variant="black" />
+        <TerrainNav active="products" productPage="skincare" />
         <h1 id="skincare-title" className="skincarePageTitle">
           Skincare
         </h1>
