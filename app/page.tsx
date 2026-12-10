@@ -6,6 +6,8 @@ import {
 } from "react";
 import ExperienceV2 from "./components/ExperienceV2";
 import BrandLogo from "./components/BrandLogo";
+import TerrainPageHeader from "./components/TerrainPageHeader";
+import AIPersonalizedCare from "./components/AIPersonalizedCare";
 
 const shopGallery = [
   {
@@ -175,18 +177,7 @@ export default function Home() {
         >
           {/* TOP */}
 
-          <div className="productHeader">
-            <BrandLogo variant="white" className="productBrand sectionBrandLogo" />
-
-            <nav className="sectionNav">
-              <a href="#home">HOME</a>
-              <a href="#products">PRODUCT</a>
-              <a href="#technology">EXPERIENCE</a>
-              <a href="#about">ABOUT</a>
-              <a href="#shop">SHOP</a>
-              <a href="/studio/index.html">STUDIO</a>
-            </nav>
-          </div>
+          <TerrainPageHeader active="products" variant="white" />
 
           {/* BIG TITLE */}
 
@@ -417,6 +408,12 @@ export default function Home() {
           </div>
         </section>
 
+
+        {/* ==================================================
+            PRODUCT — AI PERSONALIZED CARE
+        ================================================== */}
+
+        <AIPersonalizedCare />
 
         {/* ==================================================
             TECHNOLOGY

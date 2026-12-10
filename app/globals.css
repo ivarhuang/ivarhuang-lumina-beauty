@@ -2384,3 +2384,91 @@ a {
     transition: none;
   }
 }
+
+/* ======================================================
+   TERRAIN PAGE HEADER (inner pages — currently PRODUCT)
+   Mirrors the HOME header: same logo size/position, nav
+   type, spacing, active underline, cart and mobile menu.
+====================================================== */
+
+.terrainPageHeader {
+  position: relative;
+  z-index: 30;
+  /* cancel the section padding so the header lines up with HOME */
+  margin: -20px -22px 0;
+}
+
+.terrainHeader.terrainPageHeaderBar {
+  position: relative;
+}
+
+.terrainPageHeader--white .terrainHeader,
+.terrainPageHeader--white .terrainActions a,
+.terrainPageHeader--white .terrainMenuButton {
+  color: #ffffff;
+}
+
+.terrainPageNav {
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 3.5vw, 62px);
+  color: inherit;
+  font-size: clamp(12px, 0.83vw, 16px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+
+.terrainPageNav a {
+  position: relative;
+  padding: 10px 0;
+  color: inherit;
+  transition: opacity 0.25s ease;
+}
+
+.terrainPageNav a:hover {
+  opacity: 0.7;
+}
+
+.terrainPageNav a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: currentColor;
+}
+
+.terrainPageHeader--white .terrainMobileMenu a {
+  color: #ffffff;
+  border-bottom-color: rgba(255, 255, 255, 0.45);
+  text-shadow: 0 1px 14px rgba(120, 60, 90, 0.35);
+}
+
+@media (max-width: 1100px) {
+  .terrainPageNav {
+    gap: 20px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 700px) {
+  .terrainPageHeader {
+    margin: -14px -12px 0;
+  }
+
+  .terrainPageHeader .terrainPageNav {
+    display: none;
+  }
+
+  .terrainPageHeader .terrainMobileMenu {
+    top: calc(max(78px, env(safe-area-inset-top) + 66px) - 4px);
+  }
+
+  .terrainMobileMenu a[aria-current="page"] {
+    text-decoration: underline;
+    text-underline-offset: 8px;
+    text-decoration-thickness: 1.5px;
+  }
+}

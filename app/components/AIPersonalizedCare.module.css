@@ -1,0 +1,828 @@
+/* ======================================================
+   PRODUCT — AI PERSONALIZED CARE
+   Warm nude / champagne, three-part asymmetric layout.
+====================================================== */
+
+@font-face {
+  font-family: "TERRAIN Cormorant";
+  src: url("/fonts/cormorant-garamond-latin-300-normal.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "TERRAIN Cormorant";
+  src: url("/fonts/cormorant-garamond-latin-300-italic.woff2") format("woff2");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "TERRAIN Cormorant";
+  src: url("/fonts/cormorant-garamond-latin-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+.section {
+  --serif: "TERRAIN Cormorant", "Cormorant Garamond", "Bodoni 72", Didot, Georgia, serif;
+  --sans: Arial, Helvetica, sans-serif;
+  --ink: #fff7f3;
+  --ink-soft: rgba(255, 244, 239, 0.84);
+  --ink-faint: rgba(255, 244, 239, 0.5);
+  --edge: clamp(30px, 7.5vw, 144px);
+
+  --phone-w: clamp(244px, min(20.5vw, 36svh), 348px);
+  --device-h: clamp(340px, min(33vw, 54svh), 560px);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: max(760px, 100svh);
+  color: var(--ink);
+  font-family: var(--sans);
+  background:
+    radial-gradient(120% 90% at 8% 0%, #8f746f 0%, rgba(143, 116, 111, 0) 55%),
+    radial-gradient(70% 60% at 100% 100%, #c89c93 0%, rgba(200, 156, 147, 0) 70%),
+    linear-gradient(160deg, #9c7c76 0%, #b8958e 38%, #d2b0a7 72%, #c9a199 100%);
+}
+
+/* ------------------------------------------------------
+   BACKGROUND LIGHT
+------------------------------------------------------ */
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.glow {
+  position: absolute;
+  left: 54%;
+  top: 46%;
+  width: min(78vw, 1100px);
+  aspect-ratio: 1.15;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 236, 228, 0.92) 0%,
+    rgba(246, 214, 203, 0.55) 38%,
+    rgba(236, 196, 184, 0) 100%
+  );
+}
+
+.silk {
+  position: absolute;
+  inset: -6% -8%;
+  will-change: transform;
+  animation: silkDrift 26s ease-in-out infinite alternate;
+}
+
+.silk svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.silk path {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.silkOne {
+  opacity: 0.8;
+}
+
+.silkTwo {
+  opacity: 0.85;
+  animation-name: silkDriftAlt;
+  animation-duration: 32s;
+}
+
+.silkThree {
+  opacity: 0.6;
+  animation-duration: 38s;
+  animation-delay: -12s;
+}
+
+@keyframes silkDrift {
+  from {
+    transform: translate3d(-1.6%, 1.2%, 0) scale(1.02, 0.97);
+  }
+  to {
+    transform: translate3d(1.8%, -1.4%, 0) scale(0.99, 1.04);
+  }
+}
+
+@keyframes silkDriftAlt {
+  from {
+    transform: translate3d(1.4%, 1.8%, 0) rotate(-0.8deg);
+  }
+  to {
+    transform: translate3d(-1.8%, -1.2%, 0) rotate(0.9deg);
+  }
+}
+
+/* ------------------------------------------------------
+   LAYOUT — desktop: copy+steps | phone | device
+------------------------------------------------------ */
+
+.layout {
+  position: relative;
+  z-index: 1;
+  min-height: inherit;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 0.92fr);
+  grid-template-rows: 1fr auto auto 1fr;
+  grid-template-areas:
+    ".     phone device"
+    "copy  phone device"
+    "steps phone device"
+    ".     phone device";
+  column-gap: clamp(32px, 4.6vw, 96px);
+  padding: clamp(64px, 9svh, 110px) 0 clamp(48px, 7svh, 88px) var(--edge);
+}
+
+/* ------------------------------------------------------
+   COPY
+------------------------------------------------------ */
+
+.copy {
+  grid-area: copy;
+  align-self: end;
+  max-width: 560px;
+}
+
+.eyebrow {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  font-size: clamp(11px, 0.9vw, 14px);
+  font-weight: 400;
+  letter-spacing: 0.42em;
+  color: var(--ink-soft);
+}
+
+.eyebrow i {
+  display: block;
+  width: clamp(56px, 6vw, 100px);
+  height: 1px;
+  background: var(--ink-faint);
+}
+
+.title {
+  margin: clamp(18px, 2.4svh, 28px) 0 0;
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(58px, 5.6vw, 108px);
+  line-height: 0.92;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+  text-shadow: 0 2px 30px rgba(120, 78, 70, 0.18);
+}
+
+.title span {
+  display: block;
+}
+
+.lede {
+  margin: clamp(18px, 2.6svh, 30px) 0 0;
+  max-width: 26em;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(19px, 1.45vw, 26px);
+  line-height: 1.42;
+  letter-spacing: 0.01em;
+  color: var(--ink-soft);
+}
+
+/* ------------------------------------------------------
+   STEPS
+------------------------------------------------------ */
+
+.steps {
+  grid-area: steps;
+  text-shadow: 0 1px 14px rgba(110, 70, 62, 0.35);
+  align-self: start;
+  width: min(100%, 520px);
+  margin-top: clamp(40px, 7svh, 76px);
+}
+
+.stepList {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* the thin rail the dots sit on */
+.stepList::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 244, 239, 0.55), rgba(255, 244, 239, 0.28) 85%, rgba(255, 244, 239, 0));
+}
+
+.stepItem {
+  position: relative;
+  min-width: 0;
+}
+
+.stepButton {
+  --step-ink: rgba(255, 244, 239, 0.66);
+  position: relative;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 0 30px;
+  border: 0;
+  background: none;
+  color: var(--step-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  transition: color 0.5s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.stepButton:hover,
+.stepItem[data-state="active"] .stepButton {
+  color: var(--ink);
+}
+
+.stepButton:focus-visible,
+.pauseButton:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 6px;
+  border-radius: 2px;
+}
+
+.stepNumber {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(28px, 2.2vw, 38px);
+  line-height: 1;
+}
+
+.stepDash {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.stepLabel {
+  font-size: clamp(12px, 0.95vw, 15px);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.stepDot {
+  position: absolute;
+  left: 0;
+  bottom: 1px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 244, 239, 0.75);
+  background: rgba(186, 146, 138, 0.6);
+  transition: background-color 0.5s ease, box-shadow 0.5s ease, transform 0.5s ease;
+}
+
+.stepItem[data-state="done"] .stepDot {
+  background: rgba(255, 244, 239, 0.7);
+}
+
+.stepItem[data-state="active"] .stepDot {
+  background: #fffaf6;
+  border-color: #fffaf6;
+  transform: scale(1.15);
+  box-shadow:
+    0 0 0 4px rgba(255, 238, 228, 0.22),
+    0 0 16px 4px rgba(255, 226, 206, 0.85);
+}
+
+/* progress of the active stage, from its dot toward the next one */
+.stepTrack {
+  position: absolute;
+  left: 14px;
+  right: 6px;
+  bottom: 6px;
+  height: 1px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.stepProgress {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #fffaf6, rgba(255, 232, 220, 0.9));
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: stepProgress 5s linear forwards;
+}
+
+@keyframes stepProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.pauseButton {
+  margin-top: 26px;
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.pauseButton:hover {
+  color: var(--ink);
+}
+
+.pauseIcon {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 244, 239, 0.6);
+  flex: 0 0 auto;
+}
+
+/* two bars = pause */
+.pauseIcon::before,
+.pauseIcon::after {
+  content: "";
+  position: absolute;
+  top: 9px;
+  width: 1.5px;
+  height: 9px;
+  background: currentColor;
+}
+
+.pauseIcon::before {
+  left: 11px;
+}
+
+.pauseIcon::after {
+  left: 15px;
+}
+
+/* triangle = play */
+.pauseIcon[data-paused="true"]::before {
+  left: 11px;
+  top: 8.5px;
+  width: 0;
+  height: 0;
+  background: none;
+  border-style: solid;
+  border-width: 5.5px 0 5.5px 8px;
+  border-color: transparent transparent transparent currentColor;
+}
+
+.pauseIcon[data-paused="true"]::after {
+  display: none;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------
+   PHONE — fixed frame, screens fade inside it
+------------------------------------------------------ */
+
+.phoneStage {
+  grid-area: phone;
+  align-self: center;
+  justify-self: center;
+  position: relative;
+  width: var(--phone-w);
+}
+
+.phone {
+  --bezel: calc(var(--phone-w) * 0.038);
+  --radius: calc(var(--phone-w) * 0.17);
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: var(--bezel);
+  border-radius: var(--radius);
+  background: #120d0c;
+  box-shadow:
+    0 0 0 1.5px #e9c0ae,
+    0 0 0 3px #b98777,
+    0 0 0 3.6px #f6dccf,
+    0 40px 70px -30px rgba(92, 52, 44, 0.55),
+    0 18px 40px -18px rgba(92, 52, 44, 0.45);
+}
+
+.phoneKey {
+  position: absolute;
+  width: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #a87666, #f0cbbb);
+}
+
+.phoneKeyAction {
+  left: -6px;
+  top: 17%;
+  height: 4.5%;
+}
+
+.phoneKeyUp {
+  left: -6px;
+  top: 25%;
+  height: 8%;
+}
+
+.phoneKeyDown {
+  left: -6px;
+  top: 35%;
+  height: 8%;
+}
+
+.phoneKeyPower {
+  right: -6px;
+  top: 28%;
+  height: 12%;
+  background: linear-gradient(90deg, #f0cbbb, #a87666);
+}
+
+.screen {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 0.485;
+  border-radius: calc(var(--radius) - var(--bezel));
+  background: #e5ccc6;
+  transform: translateZ(0);
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  transition: opacity 700ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.slide[data-active="true"] {
+  opacity: 1;
+}
+
+/* original screen artwork: never stretched, never cropped sideways */
+.slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  user-select: none;
+  /* soften only the top edge so the artwork melts into the status area */
+  -webkit-mask-image: linear-gradient(180deg, transparent var(--art-top, 0%), #000 calc(var(--art-top, 0%) + 3.5%));
+  mask-image: linear-gradient(180deg, transparent var(--art-top, 0%), #000 calc(var(--art-top, 0%) + 3.5%));
+}
+
+.island {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--phone-w) * 0.026);
+  left: 50%;
+  width: 30%;
+  height: calc(var(--phone-w) * 0.068);
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: #0d0a09;
+}
+
+.glass {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(255, 255, 255, 0) 26%,
+    rgba(255, 255, 255, 0) 70%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+}
+
+.phoneShadow {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -18px;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(110, 66, 58, 0.38), rgba(110, 66, 58, 0));
+  filter: blur(4px);
+}
+
+/* ------------------------------------------------------
+   DEVICE ON ROCK
+------------------------------------------------------ */
+
+.deviceStage {
+  grid-area: device;
+  align-self: end;
+  justify-self: stretch;
+  position: relative;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  margin-bottom: calc(clamp(48px, 7svh, 88px) * -1 - 2px);
+}
+
+.pedestal {
+  position: relative;
+  width: min(108%, 580px);
+  margin-right: -10%;
+  flex: 0 0 auto;
+}
+
+.rock {
+  position: relative;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 -6px 30px rgba(255, 230, 220, 0.18));
+}
+
+.device {
+  position: relative;
+  z-index: 1;
+  /* rock top surface centre: x ≈ 50.5%, y ≈ 26% of the rock (viewBox 560×320);
+     the photo's base centre sits at 55.7% of its width */
+  left: 50.5%;
+  width: calc(var(--device-h) * 941 / 1672);
+  height: var(--device-h);
+  margin-bottom: -14.6%;
+  transform: translateX(-55.7%);
+}
+
+.device img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  filter: drop-shadow(-10px 18px 24px rgba(108, 62, 52, 0.22));
+}
+
+.contactShadow {
+  position: absolute;
+  z-index: 0;
+  left: 55.7%;
+  bottom: -1.2%;
+  width: 46%;
+  height: 4.6%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(92, 48, 40, 0.55), rgba(92, 48, 40, 0.18) 60%, rgba(92, 48, 40, 0));
+}
+
+/* ------------------------------------------------------
+   TABLET (701–1100): copy on top, phone + device below
+------------------------------------------------------ */
+
+@media (max-width: 1100px) {
+  .section {
+    --edge: 40px;
+    --phone-w: clamp(240px, 34vw, 320px);
+    --device-h: clamp(340px, 50vw, 500px);
+    min-height: 0;
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    grid-template-areas:
+      "copy  copy"
+      "steps steps"
+      "phone device";
+    column-gap: 24px;
+    padding: 96px var(--edge) 0;
+  }
+
+  .copy {
+    max-width: 640px;
+  }
+
+  .phoneStage {
+    margin-top: 56px;
+  }
+
+  .steps {
+    justify-self: start;
+    width: min(100%, 560px);
+    margin: 40px 0 0;
+  }
+
+  .phoneStage {
+    margin-bottom: 72px;
+  }
+
+  .deviceStage {
+    margin-bottom: 0;
+    align-self: end;
+  }
+
+  .pedestal {
+    width: min(112%, 520px);
+    margin-right: -18%;
+  }
+}
+
+/* ------------------------------------------------------
+   MOBILE (≤700): vertical story
+------------------------------------------------------ */
+
+@media (max-width: 700px) {
+  .section {
+    --edge: 22px;
+    --phone-w: min(64vw, 280px);
+    --device-h: min(92vw, 380px);
+    background:
+      radial-gradient(120% 60% at 0% 0%, #8f746f 0%, rgba(143, 116, 111, 0) 60%),
+      linear-gradient(180deg, #a3837d 0%, #c4a199 40%, #d6b4ab 70%, #c79f97 100%);
+  }
+
+  .glow {
+    left: 50%;
+    top: 47%;
+    width: 150vw;
+  }
+
+  /* lighter motion load on phones: no blurred bands, one fewer layer */
+  .silkBand,
+  .silkThree {
+    display: none;
+  }
+
+  .silk {
+    animation-duration: 40s;
+  }
+
+  .silkTwo {
+    animation-duration: 48s;
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "copy"
+      "phone"
+      "steps"
+      "device";
+    padding: 84px var(--edge) 0;
+  }
+
+  .eyebrow {
+    gap: 16px;
+    font-size: 11px;
+    letter-spacing: 0.34em;
+  }
+
+  .title {
+    margin-top: 16px;
+    font-size: clamp(46px, 14vw, 64px);
+  }
+
+  .lede {
+    margin-top: 16px;
+    font-size: 19px;
+  }
+
+  .phoneStage {
+    margin-top: 44px;
+  }
+
+  .steps {
+    width: 100%;
+    max-width: 380px;
+    margin: 40px 0 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .stepList {
+    width: 100%;
+  }
+
+  .stepButton {
+    align-items: center;
+    text-align: center;
+    padding-bottom: 28px;
+  }
+
+  .stepNumber {
+    font-size: 26px;
+  }
+
+  .stepLabel {
+    font-size: 11.5px;
+    letter-spacing: 0;
+  }
+
+  .stepDot {
+    left: 50%;
+    margin-left: -5.5px;
+  }
+
+  .stepTrack {
+    left: calc(50% + 8px);
+    right: calc(-50% + 8px);
+  }
+
+  .stepItem:last-child .stepTrack {
+    right: 0;
+  }
+
+  .stepList::before {
+    left: 12.5%;
+    right: 12.5%;
+    background: rgba(255, 244, 239, 0.4);
+  }
+
+  .pauseButton {
+    margin-top: 18px;
+  }
+
+  .deviceStage {
+    margin: 44px calc(var(--edge) * -1) 0;
+    justify-content: center;
+  }
+
+  .pedestal {
+    width: min(112vw, 520px);
+    margin-right: 0;
+  }
+}
+
+@media (max-width: 360px) {
+  .stepLabel {
+    font-size: 10.5px;
+  }
+}
+
+/* ------------------------------------------------------
+   REDUCED MOTION: still light, instant-feeling fades
+------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  .silk {
+    animation: none;
+  }
+
+  .slide {
+    transition-duration: 300ms;
+  }
+
+  .stepButton,
+  .stepDot {
+    transition: none;
+  }
+}
