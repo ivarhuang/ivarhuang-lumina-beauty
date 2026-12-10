@@ -1990,6 +1990,8 @@ a {
 }
 
 .terrainHero.hero {
+  --serif: "Instrument Serif", "Cormorant Garamond", Georgia, serif;
+  --sans: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
   height: 100dvh;
   min-height: 620px;
   background: #ecd0c4;
@@ -2110,6 +2112,7 @@ a {
   flex-direction: column;
   gap: clamp(10px, 1.2vh, 20px);
   color: #0a0a0a;
+  font-family: var(--serif);
   font-size: clamp(28px, 2.25vw, 44px);
   font-weight: 400;
   line-height: 1.28;

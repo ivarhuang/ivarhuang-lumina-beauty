@@ -3,6 +3,8 @@
   --ink: #382f2b;
   --muted: #796c64;
   --line: #d6ccc3;
+  --serif: "Instrument Serif", "Cormorant Garamond", Georgia, serif;
+  --sans: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
   position: relative;
   z-index: 2;
   width: 100%;
@@ -13,11 +15,13 @@
   overflow: hidden;
   background: var(--paper);
   color: var(--ink);
-  font: 13px Arial, sans-serif;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 400;
 }
 
 .root *, .root *::before, .root *::after { box-sizing: border-box; }
-.root button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.root button { border: 0; background: none; color: inherit; font: inherit; font-family: var(--sans); font-weight: 500; cursor: pointer; }
 
 .hero {
   min-height: 0;
@@ -31,10 +35,10 @@
 }
 
 .heroCopy { position: relative; z-index: 2; min-width: 0; }
-.eyebrow, .sectionLabel, .footerCount { font-size: 10px; letter-spacing: .25em; text-transform: uppercase; }
-.hero h1, .panel h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-weight: 400; }
+.eyebrow, .sectionLabel, .footerCount { font-family: var(--sans); font-size: 10px; font-weight: 500; letter-spacing: .25em; text-transform: uppercase; }
+.hero h1, .panel h2 { margin: 0; font-family: var(--serif); font-weight: 400; }
 .hero h1 { margin: 8px 0; font-size: clamp(32px, 4vw, 58px); line-height: .98; letter-spacing: -.04em; }
-.heroCopy > p { max-width: 390px; margin: 5px 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(11px, 1vw, 14px); font-style: italic; line-height: 1.4; }
+.heroCopy > p { max-width: 390px; margin: 5px 0; font-family: var(--serif); font-size: clamp(11px, 1vw, 14px); font-style: italic; line-height: 1.4; }
 .filters { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 9px; }
 .filters button { position: relative; padding: 5px 0; color: inherit; font-size: 10px; letter-spacing: .08em; opacity: .65; }
 .filters button::after { content: ""; position: absolute; right: 100%; bottom: 0; left: 0; height: 1px; background: currentColor; transition: right .25s ease; }
@@ -78,19 +82,19 @@
 .tags span { padding: 3px 6px; border: 1px solid #cbbeb4; font-size: 9px; }
 .muted { margin: 8px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
 .preference { margin-top: auto; padding-top: 9px; border-top: 1px solid var(--line); }
-.preference i { font-family: Georgia, "Times New Roman", serif; font-size: 13px; }
+.preference i { font-family: var(--serif); font-size: 13px; }
 
 .routineTabs { display: flex; gap: 7px; }
 .routineTabs button { width: 34px; height: 34px; border: 1px solid #b6a69b; border-radius: 50%; font-size: 9px; }
 .routineTabs .activeRoutine { background: var(--ink); color: #fff; }
 .routineTitle { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; }
 .routineTitle h2 { margin: 0; }
-.routineTitle b { font: 20px Georgia, "Times New Roman", serif; }
+.routineTitle b { font: 400 20px var(--sans); }
 .routineLines { min-height: 0; }
 .routineLine { display: grid; grid-template-columns: 24px minmax(0, 1fr) 35px; align-items: center; padding: clamp(8px, 1.6vh, 17px) 0; border-top: 1px solid var(--line); font-size: 13px; }
 .routineLine small { display: block; margin-top: 4px; font-size: 10px; letter-spacing: .08em; }
 .meter { display: inline-block; height: 1px; margin-left: 5px; background: #89776a; vertical-align: middle; }
-.outline, .outlineLink { width: 100%; display: block; margin-top: auto; padding: 12px; border: 1px solid #b9aaa0; color: inherit; font-size: 10px; letter-spacing: .13em; text-align: center; }
+.outline, .outlineLink { width: 100%; display: block; margin-top: auto; padding: 12px; border: 1px solid #b9aaa0; color: inherit; font-family: var(--sans); font-size: 10px; font-weight: 500; letter-spacing: .13em; text-align: center; }
 .outline:disabled { cursor: default; opacity: .65; }
 
 .productList { display: grid; gap: 16px; }
@@ -100,7 +104,7 @@
 .product > span:last-child { min-width: 0; display: grid; gap: 3px; }
 .product strong { font-size: 11px; letter-spacing: .12em; }
 .productName { color: var(--muted); font-size: 11px; }
-.product i { font: italic 13px Georgia, "Times New Roman", serif; }
+.product i { font: italic 13px var(--serif); }
 
 .footer { min-width: 0; display: flex; align-items: center; gap: 16px; margin: 0 8%; }
 .footerCount { flex: 0 0 auto; font-size: 8px; letter-spacing: .14em; }

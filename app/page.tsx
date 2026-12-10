@@ -149,61 +149,74 @@ export default function Home() {
             ABOUT
         ================================================== */}
 
-        <section
-          id="about"
-          className="section contentSection contentSectionAbout aboutFilmSection"
-        >
+        <section id="about" className="section aboutTypographySection">
           <SiteHeader active="about" />
 
-          <div className="contentSectionPageTitle aboutFilmPageTitle">
-            ABOUT
-          </div>
-
-          <div className="aboutPurpose">
-            <div className="aboutPurposeLabel">OUR PURPOSE</div>
-
-            <h3 className="aboutPurposeTitle">
-              Beauty powered
-              <br />
-              by a brighter you.
-            </h3>
-
-            <p className="aboutPurposeText">
-              At TERRAIN, we create intelligent
-              beauty technology that helps you look, feel,
-              and glow like your most radiant self.
-            </p>
-          </div>
-
-          <div className="experienceMain aboutFilmMain">
-            <div className="experienceIntro aboutFilmCopy">
-              <h2
-                className="contentSectionHeroTitle experienceHeroTitle aboutFilmHeroTitle"
-                aria-label="TERRAIN"
+          <main className="terrainAbout">
+            <div className="taWater" aria-hidden="true">
+              <svg
+                viewBox="0 0 1440 900"
+                preserveAspectRatio="xMidYMid slice"
+                xmlns="http://www.w3.org/2000/svg"
               >
-                TERRAIN
-              </h2>
+                <defs>
+                  <filter id="ta-blur">
+                    <feGaussianBlur stdDeviation="13" />
+                  </filter>
+                  <filter id="ta-soft">
+                    <feGaussianBlur stdDeviation="4" />
+                  </filter>
+                </defs>
+                <g
+                  className="taRipple"
+                  fill="none"
+                  stroke="#fff9ef"
+                  filter="url(#ta-blur)"
+                >
+                  <path
+                    strokeWidth="24"
+                    d="M180 950 Q490 590 850 740 T1510 450 M260 1000 Q550 660 920 800 T1550 520 M340 1050 Q610 730 990 860 T1580 590"
+                  />
+                  <path
+                    strokeWidth="15"
+                    d="M480 -90 Q850 280 1460 90 M570 -120 Q940 220 1490 20"
+                  />
+                </g>
+                <g
+                  className="taRipple"
+                  fill="none"
+                  stroke="#fffaf3"
+                  filter="url(#ta-soft)"
+                  strokeWidth="3"
+                >
+                  <path d="M180 950 Q490 590 850 740 T1510 450 M260 1000 Q550 660 920 800 T1550 520 M340 1050 Q610 730 990 860 T1580 590 M480 -90 Q850 280 1460 90 M570 -120 Q940 220 1490 20" />
+                </g>
+              </svg>
             </div>
 
-            <div className="aboutFilmVideoStage">
-              <video
-                className="aboutFilmVideo"
-                src="/about.mp4"
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="auto"
-                disablePictureInPicture
-                aria-hidden="true"
-                style={{ opacity: 0.8 }}
-              />
-            </div>
-          </div>
+            <div className="taMain">
+              <div className="taCopy">
+                <p className="taLabel">ABOUT / OUR PHILOSOPHY</p>
+                <h1>
+                  Beauty begins
+                  <br />
+                  <em>with balance.</em>
+                </h1>
+                <p className="taDescription">
+                  We believe beauty is not a fixed destination, but a personal
+                  experience shaped by science, technology and everyday care.
+                </p>
+                <p className="taScience">SCIENCE. SKIN. SELF.</p>
+              </div>
 
-          <div className="aboutFilmFooter">
-            <span>ADVANCED BEAUTY SYSTEM / ENGINEERED FOR VISIBLE RESULTS</span>
-          </div>
+              <figure className="taPhoto">
+                <img
+                  src="/about-typography.webp"
+                  alt="U27, V34 and front-facing pink beauty device under heart-shaped studio lighting"
+                />
+              </figure>
+            </div>
+          </main>
         </section>
 
         {/* ==================================================
@@ -1830,218 +1843,247 @@ export default function Home() {
         }
 
         /* ==================================================
-           ABOUT / BRAND FILM
-           Scoped styles only — does not affect Hero/Product/Experience
+           ABOUT — TERRAIN_ABOUT_Typography.html
+           Header remains the shared site component above this content.
         ================================================== */
 
-        .aboutFilmSection {
+        .aboutTypographySection {
+          --serif: "Instrument Serif", Georgia, serif;
+          --sans: "Instrument Sans", Arial, sans-serif;
+          min-height: 100svh;
+          padding: 0;
+          justify-content: flex-start;
+          background: #ead7cb;
+          color: #30231d;
+        }
+
+        .terrainAbout {
           position: relative;
-          min-height: 100vh;
+          isolation: isolate;
+          flex: 1 0 auto;
+          min-height: 0;
           overflow: hidden;
-          color: #ffffff;
-          background:
-            radial-gradient(
-              circle at 16% 20%,
-              rgba(118, 242, 235, 0.82) 0%,
-              rgba(118, 242, 235, 0.18) 20%,
-              rgba(118, 242, 235, 0) 42%
-            ),
-            radial-gradient(
-              circle at 50% 18%,
-              rgba(215, 173, 255, 0.88) 0%,
-              rgba(215, 173, 255, 0.18) 24%,
-              rgba(215, 173, 255, 0) 44%
-            ),
-            radial-gradient(
-              circle at 36% 70%,
-              rgba(255, 185, 118, 0.86) 0%,
-              rgba(255, 185, 118, 0.18) 24%,
-              rgba(255, 185, 118, 0) 46%
-            ),
-            radial-gradient(
-              circle at 84% 72%,
-              rgba(255, 103, 133, 0.78) 0%,
-              rgba(255, 103, 133, 0.22) 22%,
-              rgba(255, 103, 133, 0) 44%
-            ),
-            linear-gradient(
-              135deg,
-              #9ddff2 0%,
-              #b59bff 38%,
-              #ff8fb1 68%,
-              #ff9a5a 100%
-            );
-        }
-
-        .aboutFilmSection .brandLockup {
-          color: #ffffff;
-        }
-
-        .aboutFilmHeader {
-          position: relative;
-          z-index: 5;
-        }
-
-        .aboutFilmPageTitle {
-          position: relative;
-          z-index: 5;
-          color: #ffffff;
-        }
-
-        .aboutFilmMain {
-          position: relative;
-          z-index: 2;
-        }
-
-        .aboutPurpose {
-          position: absolute;
-          left: 22px;
-          top: clamp(185px, 22vh, 235px);
-          z-index: 8;
-          width: min(390px, 32vw);
-          color: #ffffff;
-        }
-
-        .aboutPurposeLabel {
-          margin-bottom: 16px;
-          font-size: 10px;
-          line-height: 1;
-          font-weight: 600;
-          letter-spacing: 0.22em;
-          text-transform: uppercase;
-        }
-
-        .aboutPurposeTitle {
-          margin: 0 0 18px;
-          font-size: clamp(26px, 2vw, 38px);
-          line-height: 1.05;
+          padding: clamp(75px, 8vw, 145px) 7vw;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          background: #ead7cb;
+          font-family: var(--sans);
           font-weight: 400;
-          letter-spacing: -0.035em;
         }
 
-        .aboutPurposeText {
-          margin: 0;
-          max-width: 360px;
-          font-size: clamp(13px, 0.9vw, 16px);
-          line-height: 1.45;
+        .taMain {
+          position: relative;
+          z-index: 1;
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          align-items: center;
+          gap: 7vw;
+          min-height: 0;
+        }
+
+        .taCopy {
+          min-height: clamp(310px, 29vw, 490px);
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          justify-content: flex-start;
+        }
+
+        .taLabel {
+          margin: 0 0 2vw;
+          font-family: var(--sans);
+          font-size: 11px;
+          font-weight: 500;
+          letter-spacing: 0.12em;
+        }
+
+        .taCopy h1 {
+          margin: 0 0 2vw;
+          font-family: var(--serif);
+          font-size: clamp(44px, 5.28vw, 76px);
+          font-weight: 400;
+          line-height: 0.99;
           letter-spacing: -0.015em;
-          opacity: 0.78;
         }
 
-        .aboutFilmCopy {
-          position: relative;
-          z-index: 6;
-          overflow: visible;
+        .taCopy h1 em {
+          font-weight: 400;
+          font-style: italic;
         }
 
-        .aboutFilmHeroTitle {
-          position: relative;
-          z-index: 7;
-          color: #ffffff;
-          opacity: 0.5;
-          font-size: clamp(160px, 12vw, 232px) !important;
-          line-height: 0.78 !important;
-          letter-spacing: -0.01em !important;
-          pointer-events: none;
-          overflow: visible;
-          white-space: nowrap;
-          width: max-content;
-          max-width: none;
+        .taDescription {
+          max-width: 39ch;
+          margin: 0;
+          font-family: var(--sans);
+          font-size: 16px;
+          font-weight: 400;
+          line-height: 1.55;
         }
 
-        .aboutFilmVideoStage {
+        .taScience {
+          margin: auto 0 0;
+          padding-top: 3vw;
+          font-family: var(--sans);
+          font-size: 11px;
+          font-weight: 500;
+          letter-spacing: 0.26em;
+        }
+
+        .taPhoto {
           position: relative;
-          top: clamp(46px, 5.5vh, 72px);
-          z-index: 3;
-          width: 100%;
-          aspect-ratio: 16 / 9;
           align-self: center;
+          justify-self: end;
+          width: 100%;
+          max-width: 640px;
+          aspect-ratio: 725 / 452;
+          margin: 0;
           overflow: hidden;
-          border-radius: 18px;
-          background: transparent;
-          box-shadow: 0 26px 70px rgba(16, 10, 30, 0.18);
         }
 
-        .aboutFilmVideo {
+        .taPhoto img {
           display: block;
           width: 100%;
           height: 100%;
           object-fit: cover;
-          object-position: center;
-          background: transparent;
-          mix-blend-mode: normal !important;
+        }
+
+        .taPhoto::before {
+          content: "";
+          position: absolute;
+          inset: 0;
+          z-index: 1;
           pointer-events: none;
-          user-select: none;
+          background: linear-gradient(
+            115deg,
+            transparent 23%,
+            rgba(255, 244, 226, 0.36) 43%,
+            rgba(255, 249, 239, 0.52) 49%,
+            transparent 68%
+          );
+          mix-blend-mode: screen;
+          animation: taShimmer 7s ease-in-out infinite alternate;
         }
 
-        .aboutFilmFooter {
-          position: relative;
-          z-index: 5;
-          display: block;
-          margin-top: clamp(58px, 8vh, 92px);
-          color: #ffffff;
-          font-size: 10px;
-          line-height: 1.35;
-          letter-spacing: 0.18em;
-          text-transform: uppercase;
+        .taPhoto::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+          background: radial-gradient(
+            ellipse at 50% 42%,
+            rgba(255, 239, 221, 0.25),
+            transparent 65%
+          );
+          mix-blend-mode: screen;
+          animation: taLight 6s ease-in-out infinite alternate;
+          transform: translateX(-18%);
+          opacity: 0.3;
         }
 
+        .taWater {
+          position: absolute;
+          inset: 0;
+          z-index: 0;
+          overflow: hidden;
+          pointer-events: none;
+          opacity: 0.85;
+          mask-image: linear-gradient(110deg, transparent 3%, #000 48%);
+        }
 
+        .taWater svg {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+        }
 
-        @media (max-width: 900px) {
-          .aboutFilmSection {
-            min-height: auto;
+        .taRipple {
+          transform-origin: center;
+          animation: taDrift 7s ease-in-out infinite alternate;
+        }
+
+        .taRipple:nth-child(2) {
+          animation-duration: 9s;
+          animation-direction: alternate-reverse;
+        }
+
+        @keyframes taDrift {
+          0% {
+            transform: translate(-100px, -55px) scale(1.03);
+            opacity: 0.45;
           }
-
-          .aboutFilmVideoStage {
-            width: 100%;
-            top: 64px;
-            border-radius: 14px;
+          100% {
+            transform: translate(95px, 45px) scale(1.13);
+            opacity: 1;
           }
+        }
 
-          .aboutPurpose {
-            top: 170px;
-            width: min(340px, 42vw);
+        @keyframes taShimmer {
+          from {
+            transform: translateX(-65%);
+            opacity: 0.45;
           }
-
-          .aboutFilmHeroTitle {
-            font-size: clamp(104px, 12vw, 150px) !important;
-            letter-spacing: -0.008em !important;
+          to {
+            transform: translateX(65%);
+            opacity: 0.9;
           }
+        }
 
+        @keyframes taLight {
+          0% {
+            transform: translateX(-18%) translateY(3%);
+            opacity: 0.25;
+          }
+          100% {
+            transform: translateX(18%) translateY(-4%);
+            opacity: 0.8;
+          }
         }
 
         @media (max-width: 700px) {
-          .aboutFilmPageTitle {
-            font-size: 16vw;
+          .terrainAbout {
+            min-height: 0;
+            padding: 75px 6vw 55px;
           }
 
-          .aboutPurpose {
-            position: relative;
-            left: auto;
-            top: auto;
-            width: 100%;
-            margin: 10px 0 28px;
+          .taMain {
+            grid-template-columns: 1fr;
+            gap: 8vw;
           }
 
-          .aboutPurposeTitle {
-            font-size: 28px;
+          .taCopy {
+            min-height: 0;
           }
 
-          .aboutPurposeText {
-            max-width: 320px;
-            font-size: 14px;
+          .taLabel {
+            margin-bottom: 5vw;
           }
 
-          .aboutFilmHeroTitle {
-            font-size: 24vw !important;
-            line-height: 0.8 !important;
-            letter-spacing: 0 !important;
+          .taCopy h1 {
+            margin-bottom: 4vw;
+            font-size: clamp(46px, 10vw, 64px);
           }
 
-          .aboutFilmFooter {
-            font-size: 8px;
-            letter-spacing: 0.13em;
+          .taScience {
+            margin-top: 2vw;
+            padding-top: 7vw;
+          }
+
+          .taPhoto {
+            justify-self: center;
+          }
+
+          .taWater {
+            opacity: 0.22;
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .taRipple,
+          .taPhoto::before,
+          .taPhoto::after {
+            animation: none;
           }
         }
 
