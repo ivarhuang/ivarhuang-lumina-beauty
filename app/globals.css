@@ -2465,6 +2465,10 @@ a {
   background: linear-gradient(115deg, #887367, #b69b8e);
 }
 
+#about > .siteHeader {
+  background: #ead7cb;
+}
+
 .terrainNav {
   --nav-ink: #4a3f38;
   --nav-ease: cubic-bezier(0.22, 0.7, 0.2, 1);
