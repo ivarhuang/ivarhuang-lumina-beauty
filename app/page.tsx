@@ -1,7 +1,6 @@
 "use client";
 
 import SiteHeader from "./components/SiteHeader";
-import CategoryEntries from "./components/CategoryEntries";
 
 export default function Home() {
   return (
@@ -33,16 +32,10 @@ export default function Home() {
             <i aria-hidden="true" />
           </div>
 
-          <a className="terrainScroll" href="#categories" aria-label="Scroll to product categories">
+          <a className="terrainScroll" href="#products" aria-label="Scroll to products">
             <span /><span />
           </a>
         </section>
-
-        {/* ==================================================
-            PRODUCT CATEGORIES — Skincare / Beauty Device / Wellness
-        ================================================== */}
-
-        <CategoryEntries />
       </main>
 
       <style jsx>{`
