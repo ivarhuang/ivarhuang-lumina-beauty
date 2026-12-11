@@ -5,14 +5,49 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import SiteHeader from "./components/SiteHeader";
 import styles from "./home.module.css";
 
-type Slide = { title: string; image: string | null; href: string | null };
+type Promotion = {
+  headline: string;
+  subtitle: string;
+  learn: string;
+  shop: string;
+};
+
+type Slide = { promotion?: Promotion; title: string; image: string | null; href: string | null };
 
 const slides: Slide[] = [
   { title: "TERRAIN", image: "/terrain-hero.png", href: null },
-  { title: "TERRAIN RF · EP · EMS 居家專業級美容儀，緊緻彈性、導入吸收、透亮細緻", image: "/terrain-beauty-device-ad.png", href: null },
-  { title: "TERRAIN U27 輕透潤色防曬霜 SPF 50+ PA+++", image: "/terrain-u27-ad.png", href: null },
-  { title: "TERRAIN V51 修護平衡精華，舒緩修護、強化屏障、長效保濕", image: "/terrain-v51-ad.png", href: null },
-  { title: "TERRAIN PDRN 水潤修護凝膠，美容儀專用", image: "/terrain-pdrn-ad.png", href: null },
+  { title: "TERRAIN RF · EP · EMS 居家專業級美容儀，緊緻彈性、導入吸收、透亮細緻", image: "/terrain-beauty-device-ad.png", href: null,
+    promotion: {
+      headline: "Beauty, Your Way.",
+      subtitle: "Advanced technology. Personalized skincare.",
+      learn: "/device",
+      shop: "/shop?product=device",
+    },
+  },
+  { title: "TERRAIN U27 輕透潤色防曬霜 SPF 50+ PA+++", image: "/terrain-u27-ad.png", href: null,
+    promotion: {
+      headline: "Face the Day, Beautifully.",
+      subtitle: "Everyday protection. Effortless radiance.",
+      learn: "/skincare#collection",
+      shop: "/shop?product=u27",
+    },
+  },
+  { title: "TERRAIN V51 修護平衡精華，舒緩修護、強化屏障、長效保濕", image: "/terrain-v51-ad.png", href: null,
+    promotion: {
+      headline: "Beauty Begins with Balance.",
+      subtitle: "A moment of care for your everyday ritual.",
+      learn: "/skincare",
+      shop: "/shop?product=v51",
+    },
+  },
+  { title: "TERRAIN PDRN 水潤修護凝膠，美容儀專用", image: "/terrain-pdrn-ad.png", href: null,
+    promotion: {
+      headline: "Better Together.",
+      subtitle: "Designed to pair with your TERRAIN Beauty Device.",
+      learn: "/device#beauty-device-title",
+      shop: "/shop?product=pdrn",
+    },
+  },
 ];
 
 const wrap = (index: number) => (index + slides.length) % slides.length;
@@ -79,7 +114,7 @@ export default function Home() {
             if (moved.current && event.detail) event.preventDefault();
           }}
         >
-          {slides.map(({ title, image, href }, index) => {
+          {slides.map(({ title, image, href, promotion }, index) => {
             const isPortrait = image === "/terrain-hero.png";
             const distance = wrap(index - current);
             const position = distance > 2 ? distance - slides.length : distance;
@@ -105,6 +140,16 @@ export default function Home() {
                     <i aria-hidden="true" />
                   </div>
                 </>}
+                {promotion && (
+                  <div className={styles.promotion}>
+                    <h2>{promotion.headline}</h2>
+                    <p>{promotion.subtitle}</p>
+                    <div className={styles.actions}>
+                      <a href={promotion.learn} draggable={false} tabIndex={position ? -1 : 0}>Learn More</a>
+                      <a href={promotion.shop} draggable={false} tabIndex={position ? -1 : 0}>Shop Now</a>
+                    </div>
+                  </div>
+                )}
                 {href && <a className={styles.link} href={href} aria-label={title} draggable={false} tabIndex={position ? -1 : 0} />}
               </div>
             );
