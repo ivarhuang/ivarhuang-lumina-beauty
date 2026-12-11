@@ -111,12 +111,6 @@ export default function Home() {
         </div>
         <button className={styles.prev} aria-label="Previous slide" onClick={() => go(-1)} />
         <button className={styles.next} aria-label="Next slide" onClick={() => go(1)} />
-        <div className={styles.dots}>
-          {slides.map(({ title }, i) => (
-            <button key={title} aria-label={title} aria-current={i === current}
-              onClick={() => go(i - current)} />
-          ))}
-        </div>
       </section>
     </main>
   );

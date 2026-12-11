@@ -68,23 +68,3 @@
   transform: rotate(135deg);
 }
 .next::before { transform: rotate(-45deg); }
-
-.dots {
-  position: absolute;
-  bottom: max(env(safe-area-inset-bottom), calc(9% - 22px));
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-}
-.dots button { width: 24px; height: 44px; }
-.dots button::before {
-  content: "";
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  border: 2px solid currentColor;
-}
-.dots button[aria-current="true"]::before {
-  background: currentColor;
-  transform: scale(1.35);
-}
