@@ -9,8 +9,8 @@ type Slide = { title: string; image: string | null; href: string | null };
 
 const slides: Slide[] = [
   { title: "TERRAIN", image: "/terrain-hero.png", href: null },
-  { title: "Beauty Device", image: null, href: null },
-  { title: "Skincare", image: null, href: null },
+  { title: "TERRAIN RF · EP · EMS 居家專業級美容儀，緊緻彈性、導入吸收、透亮細緻", image: "/terrain-beauty-device-ad.png", href: null },
+  { title: "TERRAIN U27 輕透潤色防曬霜 SPF 50+ PA+++", image: "/terrain-u27-ad.png", href: null },
   { title: "RF · EP · EMS", image: null, href: null },
   { title: "Terrain World", image: null, href: null },
 ];
@@ -80,6 +80,7 @@ export default function Home() {
           }}
         >
           {slides.map(({ title, image, href }, index) => {
+            const isPortrait = image === "/terrain-hero.png";
             const distance = wrap(index - current);
             const position = distance > 2 ? distance - slides.length : distance;
             return (
@@ -89,11 +90,11 @@ export default function Home() {
                   transform: `translateX(calc(${position * 100}% + ${drag ?? 0}px))`,
                 }}>
                 {image ? (
-                  <Image fill unoptimized className="terrainHeroPortrait" src={image} draggable={false}
-                    alt={index ? title : "Platinum-blonde TERRAIN beauty portrait"}
+                  <Image fill unoptimized className={image === "/terrain-beauty-device-ad.png" ? styles.ad : "terrainHeroPortrait"} src={image} draggable={false}
+                    alt={isPortrait ? "Platinum-blonde TERRAIN beauty portrait" : title}
                     fetchPriority={index ? "auto" : "high"} />
                 ) : <span className={styles.placeholder}>{title}</span>}
-                {index === 0 && <>
+                {isPortrait && <>
                   <div className="terrainHeroWash" aria-hidden="true" />
                   <div className="terrainLight terrainLight--one" aria-hidden="true" />
                   <div className="terrainLight terrainLight--two" aria-hidden="true" />

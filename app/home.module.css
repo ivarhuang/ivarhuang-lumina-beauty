@@ -68,3 +68,8 @@
   transform: rotate(135deg);
 }
 .next::before { transform: rotate(-45deg); }
+
+.ad {
+  object-fit: cover;
+  object-position: 50% 40%;
+}
