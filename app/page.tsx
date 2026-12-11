@@ -11,8 +11,8 @@ const slides: Slide[] = [
   { title: "TERRAIN", image: "/terrain-hero.png", href: null },
   { title: "TERRAIN RF · EP · EMS 居家專業級美容儀，緊緻彈性、導入吸收、透亮細緻", image: "/terrain-beauty-device-ad.png", href: null },
   { title: "TERRAIN U27 輕透潤色防曬霜 SPF 50+ PA+++", image: "/terrain-u27-ad.png", href: null },
-  { title: "RF · EP · EMS", image: null, href: null },
-  { title: "Terrain World", image: null, href: null },
+  { title: "TERRAIN V51 修護平衡精華，舒緩修護、強化屏障、長效保濕", image: "/terrain-v51-ad.png", href: null },
+  { title: "TERRAIN PDRN 水潤修護凝膠，美容儀專用", image: "/terrain-pdrn-ad.png", href: null },
 ];
 
 const wrap = (index: number) => (index + slides.length) % slides.length;
@@ -90,7 +90,7 @@ export default function Home() {
                   transform: `translateX(calc(${position * 100}% + ${drag ?? 0}px))`,
                 }}>
                 {image ? (
-                  <Image fill unoptimized className={image === "/terrain-beauty-device-ad.png" ? styles.ad : "terrainHeroPortrait"} src={image} draggable={false}
+                  <Image fill unoptimized style={image === "/terrain-v51-ad.png" || image === "/terrain-pdrn-ad.png" ? { objectPosition: "center" } : undefined} className={image === "/terrain-beauty-device-ad.png" ? styles.ad : "terrainHeroPortrait"} src={image} draggable={false}
                     alt={isPortrait ? "Platinum-blonde TERRAIN beauty portrait" : title}
                     fetchPriority={index ? "auto" : "high"} />
                 ) : <span className={styles.placeholder}>{title}</span>}
