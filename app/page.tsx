@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { type CSSProperties, useCallback, useEffect, useRef, useState } from "react";
 import SiteHeader from "./components/SiteHeader";
 import styles from "./home.module.css";
 
@@ -12,11 +12,13 @@ type Promotion = {
   shop: string;
 };
 
-type Slide = { promotion?: Promotion; title: string; image: string | null; href: string | null };
+// focus: object-position on desktop; mobileFocus: object-position on narrow screens,
+// where only the middle quarter of a 2:1 banner is visible.
+type Slide = { promotion?: Promotion; title: string; image: string | null; href: string | null; focus?: string; mobileFocus?: string };
 
 const slides: Slide[] = [
   { title: "TERRAIN", image: "/terrain-hero.png", href: null },
-  { title: "TERRAIN RF · EP · EMS 居家專業級美容儀，緊緻彈性、導入吸收、透亮細緻", image: "/terrain-beauty-device-ad.png", href: null,
+  { title: "TERRAIN RF · EP · EMS 居家專業級美容儀，緊緻彈性、導入吸收、透亮細緻", image: "/terrain-beauty-device-ad.png", href: null, focus: "50% 40%", mobileFocus: "66% 40%",
     promotion: {
       headline: "Beauty, Your Way.",
       subtitle: "Advanced technology. Personalized skincare.",
@@ -24,7 +26,7 @@ const slides: Slide[] = [
       shop: "/shop?product=device",
     },
   },
-  { title: "TERRAIN U27 輕透潤色防曬霜 SPF 50+ PA+++", image: "/terrain-u27-ad.png", href: null,
+  { title: "TERRAIN U27 輕透潤色防曬霜 SPF 50+ PA+++", image: "/terrain-u27-ad.png", href: null, focus: "center", mobileFocus: "60% center",
     promotion: {
       headline: "Face the Day, Beautifully.",
       subtitle: "Everyday protection. Effortless radiance.",
@@ -32,7 +34,7 @@ const slides: Slide[] = [
       shop: "/shop?product=u27",
     },
   },
-  { title: "TERRAIN V51 修護平衡精華，舒緩修護、強化屏障、長效保濕", image: "/terrain-v51-ad.png", href: null,
+  { title: "TERRAIN V51 修護平衡精華，舒緩修護、強化屏障、長效保濕", image: "/terrain-v51-ad.png", href: null, focus: "center", mobileFocus: "51% center",
     promotion: {
       headline: "Beauty Begins with Balance.",
       subtitle: "A moment of care for your everyday ritual.",
@@ -40,7 +42,7 @@ const slides: Slide[] = [
       shop: "/shop?product=v51",
     },
   },
-  { title: "TERRAIN PDRN 水潤修護凝膠，美容儀專用", image: "/terrain-pdrn-ad.png", href: null,
+  { title: "TERRAIN PDRN 水潤修護凝膠，美容儀專用", image: "/terrain-pdrn-ad.png", href: null, focus: "center", mobileFocus: "50% center",
     promotion: {
       headline: "Better Together.",
       subtitle: "Designed to pair with your TERRAIN Beauty Device.",
@@ -114,7 +116,7 @@ export default function Home() {
             if (moved.current && event.detail) event.preventDefault();
           }}
         >
-          {slides.map(({ title, image, href, promotion }, index) => {
+          {slides.map(({ title, image, href, promotion, focus, mobileFocus }, index) => {
             const isPortrait = image === "/terrain-hero.png";
             const distance = wrap(index - current);
             const position = distance > 2 ? distance - slides.length : distance;
@@ -125,7 +127,9 @@ export default function Home() {
                   transform: `translateX(calc(${position * 100}% + ${drag ?? 0}px))`,
                 }}>
                 {image ? (
-                  <Image fill unoptimized style={image === "/terrain-v51-ad.png" || image === "/terrain-pdrn-ad.png" ? { objectPosition: "center" } : undefined} className={image === "/terrain-beauty-device-ad.png" ? styles.ad : "terrainHeroPortrait"} src={image} draggable={false}
+                  <Image fill unoptimized src={image} draggable={false}
+                    className={isPortrait ? "terrainHeroPortrait" : styles.ad}
+                    style={isPortrait ? undefined : { "--focus": focus, "--focus-mobile": mobileFocus } as CSSProperties}
                     alt={isPortrait ? "Platinum-blonde TERRAIN beauty portrait" : title}
                     fetchPriority={index ? "auto" : "high"} />
                 ) : <span className={styles.placeholder}>{title}</span>}
