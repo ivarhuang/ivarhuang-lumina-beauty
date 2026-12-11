@@ -8,12 +8,12 @@ import { ProductNavMenu, type ProductPage } from "./ProductNav";
 
 type NavPage = "home" | "products" | "technology" | "about" | "shop";
 
-const LINKS_BEFORE = [{ id: "home", label: "HOME", href: "/#home" }] as const;
+const LINKS_BEFORE = [{ id: "home", label: "HOME", href: "/" }] as const;
 
 const LINKS_AFTER = [
-  { id: "technology", label: "EXPERIENCE", href: "/#technology" },
-  { id: "about", label: "ABOUT", href: "/#about" },
-  { id: "shop", label: "SHOP", href: "/#shop" },
+  { id: "technology", label: "EXPERIENCE", href: "/experience" },
+  { id: "about", label: "ABOUT", href: "/about" },
+  { id: "shop", label: "SHOP", href: "/shop" },
   { id: "studio", label: "STUDIO", href: "/studio/index.html" },
 ] as const;
 
@@ -91,7 +91,7 @@ export default function SiteHeader({ active, productPage }: SiteHeaderProps) {
   return (
     <header ref={headerRef} className="siteHeader">
       <nav className="terrainNav" aria-label="Primary navigation">
-        <Link className="terrainNavLogo" href="/#home" aria-label="TERRAIN home">
+        <Link className="terrainNavLogo" href="/" aria-label="TERRAIN home">
           <BrandLogo />
         </Link>
         <div className="terrainNavLinks">

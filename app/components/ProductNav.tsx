@@ -5,15 +5,16 @@ import { useEffect, useId, useRef, useState } from "react";
 
 /* ======================================================
    PRODUCT sub-navigation
-   Clicking PRODUCT opens BEAUTY DEVICE / SKINCARE.
+   Clicking PRODUCT opens SKINCARE / BEAUTY DEVICE / WELLNESS.
    Desktop: a small panel under PRODUCT.
-   Mobile (≤900px): the two links open inline in the
+   Mobile (≤900px): the links open inline in the
    scrollable link row, right after PRODUCT.
 ====================================================== */
 
 export const PRODUCT_LINKS = [
-  { id: "device", label: "BEAUTY DEVICE", href: "/#products" },
   { id: "skincare", label: "SKINCARE", href: "/skincare" },
+  { id: "device", label: "BEAUTY DEVICE", href: "/device" },
+  { id: "wellness", label: "WELLNESS", href: "/wellness" },
 ] as const;
 
 export type ProductPage = (typeof PRODUCT_LINKS)[number]["id"];
