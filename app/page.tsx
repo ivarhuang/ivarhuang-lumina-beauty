@@ -31,10 +31,6 @@ export default function Home() {
             <span>SEE, FEEL AND TRUST.</span>
             <i aria-hidden="true" />
           </div>
-
-          <a className="terrainScroll" href="#products" aria-label="Scroll to products">
-            <span /><span />
-          </a>
         </section>
       </main>
 
