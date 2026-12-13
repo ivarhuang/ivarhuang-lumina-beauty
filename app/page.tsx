@@ -15,7 +15,27 @@ type Promotion = {
 
 // focus: object-position on desktop; mobileFocus: object-position on narrow screens,
 // where only the middle quarter of a 2:1 banner is visible.
-type Feature = { eyebrow: string; lines: string[]; icons?: { icon: FeatureIconName; label: string[] }[] };
+// short: the label used on narrow screens, where icons sit in one row.
+type FeatureIconItem = { icon: FeatureIconName; label: string[]; short?: string };
+
+// Headline copy and icons layered over the artwork (images carry no text).
+// variant "caps": spaced uppercase eyebrow, rule under the title.
+// variant "product": no eyebrow, larger first title line, rule under the title.
+type Feature = {
+  eyebrow?: string;
+  lines: string[];
+  variant?: "caps" | "product";
+  top?: string;
+  tagline?: string[];
+  points?: string;
+  icons?: FeatureIconItem[];
+  sideIcons?: FeatureIconItem[];
+  circledSideIcons?: boolean;
+  // first label line of each side icon is set as a small serif heading
+  titledSideIcons?: boolean;
+  // soft gradient behind the headline on narrow screens, for art that reaches the top edge
+  mobileShade?: boolean;
+};
 
 type Slide = { promotion?: Promotion; feature?: Feature; title: string; image: string | null; href: string | null; focus?: string; mobileFocus?: string };
 
@@ -38,7 +58,22 @@ const slides: Slide[] = [
       shop: "/shop?product=device",
     },
   },
-  { title: "TERRAIN U27 輕透潤色防曬霜 SPF 50+ PA+++", image: "/terrain-u27-ad.png", href: null, focus: "center", mobileFocus: "60% center",
+  { title: "TERRAIN U27 輕透潤色防曬霜 SPF 50+ PA+++", image: "/terrain-u27-ad.png", href: null, focus: "center", mobileFocus: "58.2% center",
+    feature: {
+      eyebrow: "Daily UV Defense",
+      lines: ["U27", "Tinted Sunscreen"],
+      variant: "caps",
+      top: "22%",
+      mobileShade: true,
+      tagline: ["All-in-One Daily Protection"],
+      points: "UV Defense · Tone Enhancement · Hydration",
+      sideIcons: [
+        { icon: "sun", label: ["SPF 50+", "PA+++"], short: "SPF 50+" },
+        { icon: "sparkles", label: ["Tone Refining", "Natural Radiance"], short: "Tone Refining" },
+        { icon: "drop", label: ["Soothing &", "Hydrating"], short: "Hydrating" },
+        { icon: "shield", label: ["Daily Protection", "Lightweight &", "Non-Greasy"], short: "Non-Greasy" },
+      ],
+    },
     promotion: {
       headline: "Face the Day, Beautifully.",
       subtitle: "Everyday protection. Effortless radiance.",
@@ -46,7 +81,19 @@ const slides: Slide[] = [
       shop: "/shop?product=u27",
     },
   },
-  { title: "TERRAIN V51 修護平衡精華，舒緩修護、強化屏障、長效保濕", image: "/terrain-v51-ad.png", href: null, focus: "center", mobileFocus: "51% center",
+  { title: "TERRAIN V51 修護平衡精華，舒緩修護、強化屏障、長效保濕", image: "/terrain-v51-ad.png", href: null, focus: "center", mobileFocus: "50% center",
+    feature: {
+      lines: ["V51", "Renew", "Balancing Essence"],
+      variant: "product",
+      top: "16%",
+      tagline: ["Balanced Care for", "Healthier, More Stable Skin"],
+      circledSideIcons: true,
+      sideIcons: [
+        { icon: "waves", label: ["Soothes & Repairs"], short: "Soothes & Repairs" },
+        { icon: "shield", label: ["Strengthens", "Skin Barrier"], short: "Skin Barrier" },
+        { icon: "drop", label: ["Long-Lasting", "Hydration"], short: "Hydration" },
+      ],
+    },
     promotion: {
       headline: "Beauty Begins with Balance.",
       subtitle: "A moment of care for your everyday ritual.",
@@ -54,7 +101,21 @@ const slides: Slide[] = [
       shop: "/shop?product=v51",
     },
   },
-  { title: "TERRAIN PDRN 水潤修護凝膠，美容儀專用", image: "/terrain-pdrn-ad.png", href: null, focus: "center", mobileFocus: "50% center",
+  { title: "TERRAIN PDRN 水潤修護凝膠，美容儀專用", image: "/terrain-pdrn-ad.png", href: null, focus: "center", mobileFocus: "49.6% center",
+    feature: {
+      lines: ["PDRN", "Treatment Gel", "for Beauty Device"],
+      variant: "product",
+      top: "18%",
+      mobileShade: true,
+      points: "Intensive Repair · Deep Hydration · Firming Care",
+      circledSideIcons: true,
+      titledSideIcons: true,
+      sideIcons: [
+        { icon: "dna", label: ["PDRN", "Skin Regeneration", "& Repair"], short: "PDRN" },
+        { icon: "drop", label: ["7 Types Peptide", "Hydration & Elasticity"], short: "7 Types Peptide" },
+        { icon: "shield", label: ["Adenosine", "Strengthens Skin Barrier", "& Maintains Healthy Skin"], short: "Adenosine" },
+      ],
+    },
     promotion: {
       headline: "Better Together.",
       subtitle: "Designed to pair with your TERRAIN Beauty Device.",
@@ -157,10 +218,14 @@ export default function Home() {
                   </div>
                 </>}
                 {feature && (
-                  <div className={styles.feature}>
-                    <span>{feature.eyebrow}</span>
-                    <i aria-hidden="true" />
+                  <div className={styles.feature} data-variant={feature.variant} data-shade={feature.mobileShade || undefined}
+                    style={feature.top ? { "--feature-top": feature.top } as CSSProperties : undefined}>
+                    {feature.eyebrow && <span>{feature.eyebrow}</span>}
+                    {!feature.variant && <i aria-hidden="true" />}
                     <h3>{feature.lines.map(line => <span key={line}>{line}</span>)}</h3>
+                    {feature.variant && <i aria-hidden="true" />}
+                    {feature.tagline && <p className={styles.tagline}>{feature.tagline.map(line => <span key={line}>{line}</span>)}</p>}
+                    {feature.points && <p className={styles.points}>{feature.points}</p>}
                     {feature.icons && (
                       <ul className={styles.icons}>
                         {feature.icons.map(({ icon, label }) => (
@@ -169,6 +234,17 @@ export default function Home() {
                       </ul>
                     )}
                   </div>
+                )}
+                {feature?.sideIcons && (
+                  <ul className={styles.sideIcons} data-circled={feature.circledSideIcons || undefined} data-titled={feature.titledSideIcons || undefined}>
+                    {feature.sideIcons.map(({ icon, label, short }) => (
+                      <li key={icon}>
+                        <FeatureIcon name={icon} />
+                        <span className={short ? styles.full : undefined}>{label.map(part => <span key={part}>{part}</span>)}</span>
+                        {short && <span className={styles.short}>{short}</span>}
+                      </li>
+                    ))}
+                  </ul>
                 )}
                 {promotion && (
                   <div className={styles.promotion}>
