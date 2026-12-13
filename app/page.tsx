@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { type CSSProperties, useCallback, useEffect, useRef, useState } from "react";
+import FeatureIcon, { type FeatureIconName } from "./components/FeatureIcon";
 import SiteHeader from "./components/SiteHeader";
 import styles from "./home.module.css";
 
@@ -14,11 +15,22 @@ type Promotion = {
 
 // focus: object-position on desktop; mobileFocus: object-position on narrow screens,
 // where only the middle quarter of a 2:1 banner is visible.
-type Slide = { promotion?: Promotion; title: string; image: string | null; href: string | null; focus?: string; mobileFocus?: string };
+type Feature = { eyebrow: string; lines: string[]; icons?: { icon: FeatureIconName; label: string[] }[] };
+
+type Slide = { promotion?: Promotion; feature?: Feature; title: string; image: string | null; href: string | null; focus?: string; mobileFocus?: string };
 
 const slides: Slide[] = [
   { title: "TERRAIN", image: "/terrain-hero.png", href: null },
-  { title: "TERRAIN RF · EP · EMS 居家專業級美容儀，緊緻彈性、導入吸收、透亮細緻", image: "/terrain-beauty-device-ad.png", href: null, focus: "50% 40%", mobileFocus: "66% 40%",
+  { title: "TERRAIN RF · EP · EMS 居家專業級美容儀，緊緻彈性、導入吸收、透亮細緻", image: "/terrain-beauty-device-ad.png", href: null, focus: "50% 40%", mobileFocus: "51% 40%",
+    feature: {
+      eyebrow: "RF · EP · EMS",
+      lines: ["Professional", "Home Beauty Device"],
+      icons: [
+        { icon: "waves", label: ["Firm & Lift"] },
+        { icon: "drop", label: ["Enhance", "Absorption"] },
+        { icon: "sparkles", label: ["Refine", "Skin Texture"] },
+      ],
+    },
     promotion: {
       headline: "Beauty, Your Way.",
       subtitle: "Advanced technology. Personalized skincare.",
@@ -116,7 +128,7 @@ export default function Home() {
             if (moved.current && event.detail) event.preventDefault();
           }}
         >
-          {slides.map(({ title, image, href, promotion, focus, mobileFocus }, index) => {
+          {slides.map(({ title, image, href, promotion, feature, focus, mobileFocus }, index) => {
             const isPortrait = image === "/terrain-hero.png";
             const distance = wrap(index - current);
             const position = distance > 2 ? distance - slides.length : distance;
@@ -144,6 +156,20 @@ export default function Home() {
                     <i aria-hidden="true" />
                   </div>
                 </>}
+                {feature && (
+                  <div className={styles.feature}>
+                    <span>{feature.eyebrow}</span>
+                    <i aria-hidden="true" />
+                    <h3>{feature.lines.map(line => <span key={line}>{line}</span>)}</h3>
+                    {feature.icons && (
+                      <ul className={styles.icons}>
+                        {feature.icons.map(({ icon, label }) => (
+                          <li key={icon}><FeatureIcon name={icon} /><span>{label.map(part => <span key={part}>{part}</span>)}</span></li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                )}
                 {promotion && (
                   <div className={styles.promotion}>
                     <h2>{promotion.headline}</h2>
