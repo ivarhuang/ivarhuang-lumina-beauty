@@ -63,6 +63,7 @@ export default function ShopEditorial() {
                 src={product.hero ?? product.image}
                 alt={product.subtitle}
                 data-product={product.id}
+                data-fill={product.hero ? "" : undefined}
               />
               <button
                 className={`${styles.arrow} ${styles.prev}`}

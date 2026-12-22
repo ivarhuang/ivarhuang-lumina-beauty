@@ -31,6 +31,7 @@ export const shopProducts: readonly ShopProduct[] = [
     subtitle: "Tinted Sunscreen",
     description: "A daily skincare essential for your morning ritual.",
     image: "/shop-v4-u27.png",
+    hero: "/shop-v4-u27-hero.webp",
     price: null,
   },
   {
@@ -42,6 +43,7 @@ export const shopProducts: readonly ShopProduct[] = [
     description:
       "A serum designed to complement your everyday skincare routine.",
     image: "/shop-v4-v34.png",
+    hero: "/shop-v4-v34-hero.webp",
     price: null,
   },
 ] as const;

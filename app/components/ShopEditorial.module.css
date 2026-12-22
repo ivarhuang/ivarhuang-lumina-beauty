@@ -54,7 +54,7 @@
   touch-action: pan-y;
 }
 
-.visual:has(img[data-product="device"]) {
+.visual:has(img[data-fill]) {
   background: #ead7ce;
 }
 
@@ -69,7 +69,8 @@
   pointer-events: none;
 }
 
-.visual img[data-product="device"] {
+/* full-bleed photos (products with a hero image) */
+.visual img[data-fill] {
   width: 100%;
   height: 100%;
   max-width: none;
@@ -77,8 +78,8 @@
   object-fit: cover;
 }
 
-.visual img[data-product="u27"],
-.visual img[data-product="v34"] {
+.visual img[data-product="u27"]:not([data-fill]),
+.visual img[data-product="v34"]:not([data-fill]) {
   width: auto;
   height: min(68%, 400px);
   max-width: 75%;
