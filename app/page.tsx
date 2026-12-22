@@ -41,7 +41,7 @@ type Slide = { promotion?: Promotion; feature?: Feature; title: string; image: s
 
 const slides: Slide[] = [
   { title: "TERRAIN", image: "/terrain-hero.png", href: null },
-  { title: "TERRAIN RF · EP · EMS 居家專業級美容儀，緊緻彈性、導入吸收、透亮細緻", image: "/terrain-beauty-device-ad.png", href: null, focus: "50% 40%", mobileFocus: "51% 40%",
+  { title: "TERRAIN RF · EP · EMS 居家專業級美容儀，緊緻彈性、導入吸收、透亮細緻", image: "/terrain-beauty-device-ad.png", href: null, focus: "center", mobileFocus: "50% center",
     feature: {
       eyebrow: "RF · EP · EMS",
       lines: ["Professional", "Home Beauty Device"],
