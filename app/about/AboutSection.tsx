@@ -1,12 +1,52 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import SiteHeader from "../components/SiteHeader";
+
+/**
+ * Product photos shown on the right, cross-fading automatically.
+ * To add a photo: put the file in public/about/ and add one line here.
+ */
+const ABOUT_PHOTOS = [
+  {
+    src: "/about/product-set-01.webp",
+    alt: "TERRAIN beauty device, U27 Total Radiance sunscreen and V34 Intensive Repair serum side by side in pink studio light",
+  },
+  {
+    src: "/about/product-set-02-u27.webp",
+    alt: "U27 Tinted Sunscreen tube on a pink pedestal",
+  },
+  {
+    src: "/about/product-set-03-v34.webp",
+    alt: "V34 Skin Recovery System serum bottle on a pink pedestal",
+  },
+  {
+    src: "/about/product-set-04-device.webp",
+    alt: "TERRAIN beauty device in side profile against a pink wall",
+  },
+];
+
+const ROTATE_MS = 5000;
 
 /**
  * ABOUT — the former #about section of the home page.
  * Markup and styled-jsx rules moved verbatim from the former one-page app/page.tsx.
  */
 export default function AboutSection() {
+  const [current, setCurrent] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const count = ABOUT_PHOTOS.length;
+
+  useEffect(() => {
+    if (count < 2 || paused) return;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) return;
+    const timer = window.setInterval(() => {
+      if (!document.hidden) setCurrent((index) => (index + 1) % count);
+    }, ROTATE_MS);
+    return () => window.clearInterval(timer);
+  }, [count, paused]);
+
   return (
     <>
       <main className="site">
@@ -70,11 +110,36 @@ export default function AboutSection() {
                 <p className="taScience">SCIENCE. SKIN. SELF.</p>
               </div>
 
-              <figure className="taPhoto">
-                <img
-                  src="/about-typography.webp"
-                  alt="U27, V34 and front-facing pink beauty device under heart-shaped studio lighting"
-                />
+              <figure
+                className="taPhoto"
+                aria-roledescription={count > 1 ? "carousel" : undefined}
+                onMouseEnter={() => setPaused(true)}
+                onMouseLeave={() => setPaused(false)}
+              >
+                {ABOUT_PHOTOS.map((photo, index) => (
+                  <img
+                    key={photo.src}
+                    src={photo.src}
+                    alt={photo.alt}
+                    className={index === current ? "isActive" : undefined}
+                    aria-hidden={index === current ? undefined : true}
+                    loading={index === 0 ? "eager" : "lazy"}
+                    draggable={false}
+                  />
+                ))}
+                {count > 1 && (
+                  <div className="taDots">
+                    {ABOUT_PHOTOS.map((photo, index) => (
+                      <button
+                        key={photo.src}
+                        type="button"
+                        aria-label={`Show photo ${index + 1} of ${count}`}
+                        aria-current={index === current ? "true" : undefined}
+                        onClick={() => setCurrent(index)}
+                      />
+                    ))}
+                  </div>
+                )}
               </figure>
             </div>
           </main>
@@ -176,16 +241,49 @@ export default function AboutSection() {
           justify-self: end;
           width: 100%;
           max-width: 640px;
-          aspect-ratio: 725 / 452;
+          aspect-ratio: 16 / 9;
           margin: 0;
           overflow: hidden;
         }
 
         .taPhoto img {
+          position: absolute;
+          inset: 0;
           display: block;
           width: 100%;
           height: 100%;
           object-fit: cover;
+          opacity: 0;
+          transition: opacity 1.2s ease;
+        }
+
+        .taPhoto img.isActive {
+          opacity: 1;
+        }
+
+        .taDots {
+          position: absolute;
+          left: 50%;
+          bottom: 14px;
+          z-index: 2;
+          display: flex;
+          gap: 8px;
+          transform: translateX(-50%);
+        }
+
+        .taDots button {
+          width: 7px;
+          height: 7px;
+          padding: 0;
+          border: 1px solid rgba(255, 255, 255, 0.9);
+          border-radius: 50%;
+          background: transparent;
+          cursor: pointer;
+          transition: background 0.3s ease;
+        }
+
+        .taDots button[aria-current="true"] {
+          background: #fff;
         }
 
         .taPhoto::before {
@@ -324,6 +422,10 @@ export default function AboutSection() {
           .taPhoto::before,
           .taPhoto::after {
             animation: none;
+          }
+
+          .taPhoto img {
+            transition: none;
           }
         }
       `}</style>
