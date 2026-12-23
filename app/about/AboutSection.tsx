@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import SiteHeader from "../components/SiteHeader";
 
 /** Full-bleed background photo behind the About copy (the carousel was retired). */
@@ -14,6 +15,12 @@ const ABOUT_PHOTO = {
  * Markup and styled-jsx rules moved verbatim from the former one-page app/page.tsx.
  */
 export default function AboutSection() {
+  // the photo fades in once decoded instead of popping in over the beige base
+  const photoRef = useRef<HTMLImageElement | null>(null);
+  const [photoReady, setPhotoReady] = useState(false);
+  useEffect(() => {
+    if (photoRef.current?.complete) setPhotoReady(true);
+  }, []);
 
   return (
     <>
@@ -23,10 +30,22 @@ export default function AboutSection() {
 
           <main className="terrainAbout">
             <figure className="taPhoto">
+              <link rel="preload" as="image" href={ABOUT_PHOTO.wideSrc} media="(min-width: 701px)" fetchPriority="high" />
+              <link rel="preload" as="image" href={ABOUT_PHOTO.src} media="(max-width: 700px)" fetchPriority="high" />
               <picture>
                 {/* desktop: the 2.4:1 wide artwork fills any window shape */}
                 <source media="(min-width: 701px)" srcSet={ABOUT_PHOTO.wideSrc} />
-                <img className="taPhotoMain" src={ABOUT_PHOTO.src} alt={ABOUT_PHOTO.alt} loading="eager" draggable={false} />
+                <img
+                  ref={photoRef}
+                  className="taPhotoMain"
+                  data-ready={photoReady ? "true" : undefined}
+                  src={ABOUT_PHOTO.src}
+                  alt={ABOUT_PHOTO.alt}
+                  loading="eager"
+                  fetchPriority="high"
+                  draggable={false}
+                  onLoad={() => setPhotoReady(true)}
+                />
               </picture>
             </figure>
 
@@ -97,7 +116,7 @@ export default function AboutSection() {
         ================================================== */
 
         .aboutTypographySection {
-          --serif: "Instrument Serif", Georgia, serif;
+          --serif: "Instrument Serif", "Instrument Serif Fallback", Georgia, serif;
           --sans: "Instrument Sans", Arial, sans-serif;
           min-height: 100svh;
           padding: 0;
@@ -206,6 +225,15 @@ export default function AboutSection() {
           width: 100%;
           height: 100%;
           object-fit: cover;
+        }
+
+        .taPhoto img.taPhotoMain {
+          opacity: 0;
+          transition: opacity 0.6s ease;
+        }
+
+        .taPhoto img.taPhotoMain[data-ready="true"] {
+          opacity: 1;
         }
 
         .taPhoto {
@@ -360,6 +388,10 @@ export default function AboutSection() {
           .taPhoto::before,
           .taPhoto::after {
             animation: none;
+          }
+
+          .taPhoto img.taPhotoMain {
+            transition: none;
           }
         }
 

@@ -2424,6 +2424,29 @@ a {
   font-display: swap;
 }
 
+/* Fallback shown for the moment before Instrument Serif arrives:
+   local Georgia scaled to the same widths and line metrics, so the swap
+   does not re-wrap or move the text (no "jump" on reload). */
+@font-face {
+  font-family: "Instrument Serif Fallback";
+  src: local("Georgia"), local("Gelasio Regular"), local("Gelasio-Regular"), local("Times New Roman");
+  font-style: normal;
+  size-adjust: 75%;
+  ascent-override: 132%;
+  descent-override: 41.3%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Instrument Serif Fallback";
+  src: local("Georgia Italic"), local("Georgia-Italic"), local("Gelasio Italic"), local("Gelasio-Italic"), local("Times New Roman Italic");
+  font-style: italic;
+  size-adjust: 77%;
+  ascent-override: 128.6%;
+  descent-override: 40.3%;
+  line-gap-override: 0%;
+}
+
 @font-face {
   font-family: "Instrument Sans";
   src: url("/assets/fonts/instrument-sans-400-normal.woff2") format("woff2");
