@@ -98,7 +98,7 @@ const slides: Slide[] = [
       shop: "/shop?product=v51",
     },
   },
-  { title: "TERRAIN PDRN 水潤修護凝膠，美容儀專用", image: "/terrain-pdrn-ad.png", href: null, focus: "center", mobileFocus: "49.6% center",
+  { title: "TERRAIN PDRN 水潤修護凝膠，美容儀專用", image: "/terrain-pdrn-ad-v2.webp", href: null, focus: "center", mobileFocus: "49.9% center",
     feature: {
       lines: ["PDRN", "Treatment Gel", "for Beauty Device"],
       variant: "product",
