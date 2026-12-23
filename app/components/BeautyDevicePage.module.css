@@ -77,11 +77,16 @@
   padding: 2vh 0;
 }
 
+/* copy type follows the HOME first-slide statement:
+   Instrument Serif 400, uppercase, 0.17em, 1.28, near-black — two sizes only */
 .eyebrow {
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.26em;
-  color: var(--clay);
+  font-family: var(--serif);
+  font-size: clamp(12px, 0.9vw, 16px);
+  font-weight: 400;
+  line-height: 1.28;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: #0a0a0a;
   display: flex;
   align-items: center;
   gap: 14px;
@@ -98,11 +103,13 @@
 .title {
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(34px, min(3.8vw, 8.4vh), 76px);
-  line-height: 0.98;
-  letter-spacing: -0.015em;
+  font-size: clamp(28px, 2.25vw, 44px);
+  line-height: 1.28;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: #0a0a0a;
   margin: 3.4vh 0 3vh;
-  min-height: 2.94em;
+  min-height: 3.84em;
   display: flex;
   align-items: flex-end;
 }
@@ -112,17 +119,21 @@
 }
 
 .title i {
-  font-style: italic;
-  color: var(--clay-deep);
+  font-style: normal;
+  color: inherit;
 }
 
 .lede {
   margin: 0;
   max-width: 34ch;
-  font-size: clamp(13px, 0.95vw, 16px);
-  line-height: 1.7;
-  color: var(--muted);
-  min-height: 5.1em;
+  font-family: var(--serif);
+  font-size: clamp(12px, 0.9vw, 16px);
+  font-weight: 400;
+  line-height: 1.28;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: #0a0a0a;
+  min-height: 6.4em;
 }
 
 .next {
@@ -914,15 +925,25 @@
     padding: 28px 8px 30px;
   }
 
+  /* the HOME first slide's mobile statement: 17–22px, 0.13em, 1.36 */
   .title {
-    font-size: clamp(40px, 11vw, 64px);
-    min-height: 2.94em;
-    margin: 20px 0 18px;
+    font-size: clamp(17px, 5vw, 22px);
+    line-height: 1.36;
+    letter-spacing: 0.13em;
+    min-height: 4.08em;
+    margin: 16px 0 14px;
+  }
+
+  .eyebrow,
+  .lede {
+    font-size: 11px;
+    line-height: 1.36;
+    letter-spacing: 0.13em;
   }
 
   .lede {
     max-width: none;
-    min-height: 5.1em;
+    min-height: 5.44em;
   }
 
   .next {

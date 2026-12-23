@@ -36,8 +36,8 @@ export default function SkincareContent() {
       <section className={styles.hero}>
         <img
           className={styles.heroArt}
-          src="/skincare/hero.webp"
-          alt="Silver skincare tube and dark glass serum bottle on natural stone"
+          src="/skincare/hero-v3.webp"
+          alt="U27 tinted sunscreen and V34 serum with their boxes on a frosted display, in teal and coral light"
         />
         <div className={styles.copy}>
           <div className={styles.eyebrow}>SKINCARE</div>

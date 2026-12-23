@@ -34,7 +34,8 @@
   display: flex;
   align-items: center;
   overflow: hidden;
-  background: linear-gradient(145deg, #8c746a, #c8ada0 75%, #e7d5c9);
+  /* matches the left edge of the hero photo (teal → grey) */
+  background: linear-gradient(145deg, #7dbcc1, #9fbdbf 60%, #b9bcbe);
 }
 
 .heroArt {
@@ -53,17 +54,21 @@
 .copy {
   width: 27%;
   margin: 3.4vw 0 4vw 9%;
-  color: #fff8ee;
+  color: #0a0a0a;
 }
 
 .eyebrow {
   display: flex;
   align-items: center;
   gap: 16px;
-  font-family: var(--sans);
-  font-size: clamp(11px, 1vw, 17px);
-  font-weight: 500;
-  letter-spacing: 0.29em;
+  /* type follows the HOME first-slide statement: Instrument Serif 400,
+     uppercase, 0.17em tracking, 1.28 line height — two sizes only */
+  font-family: var(--serif);
+  font-size: clamp(12px, 0.9vw, 16px);
+  font-weight: 400;
+  line-height: 1.28;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
 }
 
 .eyebrow::after {
@@ -76,16 +81,17 @@
 
 .copy h1 {
   margin: 1.6vw 0 1.3vw;
-  font: 400 clamp(42px, 4.3vw, 90px) / 0.94 var(--serif);
-  letter-spacing: -0.035em;
+  font: 400 clamp(28px, 2.25vw, 44px) / 1.28 var(--serif);
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
 }
 
 .copy p {
   max-width: 340px;
   margin: 0 0 2vw;
-  font-size: clamp(14px, 1.18vw, 22px);
-  font-style: italic;
-  line-height: 1.45;
+  font: 400 clamp(12px, 0.9vw, 16px) / 1.28 var(--serif);
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
 }
 
 .content .cta {
@@ -93,7 +99,7 @@
   align-items: center;
   gap: 18px;
   padding: 12px 24px;
-  border: 1px solid #ffffff99;
+  border: 1px solid rgba(10, 10, 10, 0.45);
   color: inherit;
   text-decoration: none;
   font-family: var(--sans);
@@ -102,7 +108,7 @@
 }
 
 .cta:hover {
-  background: #ffffff22;
+  background: rgba(255, 255, 255, 0.25);
 }
 
 .values {
@@ -120,7 +126,9 @@
   gap: 14px;
   border-right: 1px solid #d9cdc5;
   color: #302a26;
-  font-size: clamp(11px, 0.9vw, 16px);
+  font: 400 clamp(12px, 0.9vw, 16px) / 1.28 var(--serif);
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
 }
 
 .value:last-child {
@@ -148,7 +156,9 @@
 
 .collection h2 {
   margin: 24px 0 0;
-  font: 400 clamp(30px, 3vw, 62px) / 0.98 var(--serif);
+  font: 400 clamp(28px, 2.25vw, 44px) / 1.28 var(--serif);
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
 }
 
 .collection .eyebrow::after {
@@ -186,13 +196,14 @@
   mix-blend-mode: multiply;
 }
 
-.product strong {
-  font-size: 14px;
-  font-weight: 500;
+.product strong,
+.product span {
+  font: 400 clamp(12px, 0.9vw, 16px) / 1.28 var(--serif);
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
 }
 
 .product span {
-  font-size: 12px;
   white-space: normal;
 }
 
@@ -232,9 +243,26 @@
     margin: 30px 8% 20px;
   }
 
+  /* the HOME first slide's mobile statement: 17–22px, 0.13em, 1.36 */
+  .copy h1,
+  .collection h2 {
+    font-size: clamp(17px, 5vw, 22px);
+    line-height: 1.36;
+    letter-spacing: 0.13em;
+  }
+
   .copy h1 {
-    margin: 20px 0;
-    font-size: 54px;
+    margin: 16px 0;
+  }
+
+  .eyebrow,
+  .copy p,
+  .value,
+  .product strong,
+  .product span {
+    font-size: 11px;
+    line-height: 1.36;
+    letter-spacing: 0.13em;
   }
 
   .copy p {
