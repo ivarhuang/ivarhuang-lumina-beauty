@@ -170,3 +170,100 @@
 @media (max-width: 700px) {
   .portrait { width: 100%; max-width: 420px; align-self: center; }
 }
+
+/* ======================================================================
+   TYPE — follows the HOME first-slide statement: Instrument Serif 400,
+   uppercase, 0.17em tracking, 1.28 line height, no italics, two sizes
+   (title / small). Colours stay as they are on this page. Buttons
+   (outline CTAs, routine number tabs, next arrow) keep their own design.
+   ====================================================================== */
+.root {
+  --title: clamp(28px, 2.25vw, 44px);
+  --small: clamp(12px, 0.9vw, 16px);
+  font-family: var(--serif);
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.root .eyebrow,
+.root .sectionLabel,
+.root .footerCount,
+.root .meta,
+.root .tags span,
+.root .muted,
+.root .heroCopy > p,
+.root .filters button,
+.root .preference i,
+.root .routineLine,
+.root .routineLine small,
+.root .routineTitle b,
+.root .product strong,
+.root .productName,
+.root .product i,
+.root .person,
+.root .demoNote,
+.root .portrait small {
+  font-family: var(--serif);
+  font-style: normal;
+  font-weight: 400;
+  font-size: var(--small);
+  line-height: 1.28;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.root .hero h1,
+.root .panel h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: var(--title);
+  line-height: 1.28;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.root .hero h1 { margin: 10px 0; }
+.root .portrait small { font-size: 9px; }
+.root .mapLabels, .root .pin text, .root .mapInstruction { font-family: var(--serif); }
+.root .outlineLink { text-transform: none; }
+.root .routineLine { grid-template-columns: 34px minmax(0, 1fr) 56px; }
+.root .routineLine > span:last-child { text-align: right; }
+.root .eyebrow span { letter-spacing: 0; }
+
+/* the routine panel never squeezes its rows: the note/button always sit below them */
+.panel > * { flex-shrink: 0; }
+.root .routineLines { margin-bottom: 12px; }
+.root .routineLine { padding: clamp(6px, 1.2vh, 14px) 0; }
+
+/* short desktop windows (e.g. 1280 × 640): tighter rhythm so the three panels fit */
+@media (min-width: 761px) and (max-height: 760px) {
+  .root { --title: clamp(24px, 2vw, 36px); --small: clamp(11px, 0.85vw, 14px); }
+  .root .hero h1 { margin: 6px 0; }
+  .routineTitle { margin-top: 6px; }
+  .root .routineLine { padding: 4px 0; }
+  .routineLine small { margin-top: 1px; }
+  .routineTabs button { width: 28px; height: 28px; }
+  .root .routineLines { margin-bottom: 8px; }
+  .outline, .outlineLink { padding: 7px; letter-spacing: 0.1em; }
+  .sectionLabel { margin-bottom: 6px; }
+  /* the button already says PREVIEW ONLY; drop the repeat note when space is short */
+  .outline + .muted { display: none; }
+}
+
+/* mobile: the HOME first slide's mobile statement — 17–22px, 0.13em, 1.36 */
+@media (max-width: 760px) {
+  .root { --title: clamp(17px, 5vw, 22px); --small: 11px; letter-spacing: 0.13em; }
+  .root .eyebrow, .root .sectionLabel, .root .footerCount, .root .meta, .root .tags span,
+  .root .muted, .root .heroCopy > p, .root .filters button, .root .preference i,
+  .root .routineLine, .root .routineLine small, .root .routineTitle b, .root .product strong,
+  .root .productName, .root .product i, .root .person, .root .demoNote,
+  .root .hero h1, .root .panel h2 { line-height: 1.36; letter-spacing: 0.13em; }
+}
+
+/* narrow desktops (761–1100px): the profile column is tight — closer tracking for its body copy */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .root .panel:first-child .muted,
+  .root .tags span { letter-spacing: 0.08em; }
+  .root .tags span { padding: 2px 5px; }
+  .root .panel:first-child h2 { font-size: clamp(20px, 2.2vw, 26px); }
+}
