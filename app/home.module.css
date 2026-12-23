@@ -134,7 +134,7 @@
   padding: 0;
   list-style: none;
   color: white;
-  text-shadow: 0 1px 4px #42251d8c, 0 2px 14px #42251d4d;
+  text-shadow: 0 0 2px #3a1f1ab3, 0 1px 4px #3a1f1acc, 0 0 18px #3a1f1a73;
   pointer-events: none;
 }
 
@@ -143,7 +143,7 @@
   align-items: center;
   gap: clamp(12px, 1.2vw, 22px);
   padding: clamp(10px, 1.6svh, 20px) 0;
-  border-bottom: 1px solid #ffffffa6;
+  border-bottom: 1px solid #fff;
   font: 400 clamp(12px, 1vw, 18px)/1.3 var(--serif);
 }
 
@@ -162,13 +162,13 @@
 .sideIcons svg {
   width: clamp(30px, 2.4vw, 44px);
   flex: none;
-  filter: drop-shadow(0 1px 3px #42251d66);
+  filter: drop-shadow(0 0 1.5px #3a1f1ab3) drop-shadow(0 1px 5px #3a1f1ab3);
 }
 
 /* icons and their small labels keep the white treatment */
 .icons {
   color: white;
-  text-shadow: 0 1px 4px #42251d8c, 0 2px 14px #42251d4d;
+  text-shadow: 0 0 2px #3a1f1ab3, 0 1px 4px #3a1f1acc, 0 0 18px #3a1f1a73;
   display: flex;
   gap: clamp(18px, 2.2vw, 40px);
   margin: clamp(22px, 4svh, 48px) 0 0;
@@ -193,7 +193,7 @@
   padding: clamp(10px, .8vw, 15px);
   border: 1px solid currentColor;
   border-radius: 50%;
-  filter: drop-shadow(0 1px 3px #42251d66);
+  filter: drop-shadow(0 0 1.5px #3a1f1ab3) drop-shadow(0 1px 5px #3a1f1ab3);
 }
 
 .promotion {

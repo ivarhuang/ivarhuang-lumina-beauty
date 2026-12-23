@@ -58,7 +58,7 @@ const slides: Slide[] = [
       shop: "/shop?product=device",
     },
   },
-  { title: "TERRAIN U27 輕透潤色防曬霜 SPF 50+ PA+++", image: "/terrain-u27-ad.png", href: null, focus: "center", mobileFocus: "58.2% center",
+  { title: "TERRAIN U27 輕透潤色防曬霜 SPF 50+ PA+++", image: "/terrain-u27-ad-v2.webp", href: null, focus: "center", mobileFocus: "53.8% center",
     feature: {
       eyebrow: "Daily UV Defense",
       lines: ["U27", "Tinted Sunscreen"],
