@@ -1,6 +1,11 @@
+/* type follows the HOME first-slide statement: Instrument Serif 400,
+   uppercase, 0.17em tracking, 1.28 line height, no italics, two sizes.
+   The quantity stepper, ADD TO BAG and the arrows keep their own design. */
 .page {
   --serif: "Instrument Serif", Georgia, serif;
   --sans: "Instrument Sans", Arial, sans-serif;
+  --title: clamp(28px, 2.25vw, 44px);
+  --small: clamp(12px, 0.9vw, 16px);
   min-height: 100svh;
   overflow-x: clip;
   background: #f8f4f0;
@@ -24,10 +29,20 @@
   margin-bottom: 18px;
 }
 
-.label {
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.18em;
+.label,
+.tabs button,
+.editorial,
+.subtitle,
+.description,
+.price,
+.note,
+.status {
+  font-family: var(--serif);
+  font-style: normal;
+  font-weight: 400;
+  font-size: var(--small);
+  line-height: 1.28;
+  letter-spacing: 0.17em;
   text-transform: uppercase;
 }
 
@@ -135,8 +150,6 @@
   border-bottom: 2px solid transparent;
   background: none;
   color: inherit;
-  font: inherit;
-  font-size: 12px;
   cursor: pointer;
 }
 
@@ -150,33 +163,43 @@
   gap: 12px;
   margin-top: 18px;
   color: #75645b;
-  font-size: 10px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
 }
 
 .detail {
   padding: 12px 0;
 }
 
+.copyStack {
+  display: grid;
+}
+
+.copy {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+
+.copy[data-active] {
+  visibility: visible;
+}
+
 .detail h1 {
-  margin: 24px 0;
+  margin: clamp(14px, 2vh, 24px) 0;
   font-family: var(--serif);
-  font-size: clamp(52px, 5.7vw, 94px);
+  font-size: var(--title);
   font-weight: 400;
-  line-height: 0.94;
-  letter-spacing: -0.035em;
+  line-height: 1.28;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
 }
 
 .subtitle {
-  margin: 0 0 20px;
-  font-size: 20px;
+  margin: 0 0 14px;
 }
 
 .description {
-  max-width: 390px;
+  max-width: 34em;
+  margin: 0;
   color: #75645b;
-  line-height: 1.7;
 }
 
 .price {
@@ -230,8 +253,6 @@
 .note,
 .status {
   color: #75645b;
-  font-size: 12px;
-  line-height: 1.5;
 }
 
 .note {
@@ -270,8 +291,23 @@
     padding: 0 0 20px;
   }
 
+  /* the HOME first slide's mobile statement: 17–22px, 0.13em, 1.36 */
+  .page {
+    --title: clamp(17px, 5vw, 22px);
+    --small: 11px;
+  }
+
+  .label,
+  .tabs button,
+  .editorial,
+  .subtitle,
+  .description,
+  .price,
+  .note,
+  .status,
   .detail h1 {
-    font-size: 58px;
+    line-height: 1.36;
+    letter-spacing: 0.13em;
   }
 
   .editorial {
@@ -280,10 +316,6 @@
 }
 
 @media (max-width: 420px) {
-  .detail h1 {
-    font-size: clamp(46px, 14vw, 58px);
-  }
-
   .buy {
     align-items: stretch;
   }

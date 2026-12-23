@@ -108,10 +108,23 @@ export default function ShopEditorial() {
           </section>
 
           <section className={styles.detail} aria-live="polite">
-            <span className={styles.label}>{product.category}</span>
-            <h1>{product.title}</h1>
-            <p className={styles.subtitle}>{product.subtitle}</p>
-            <p className={styles.description}>{product.description}</p>
+            {/* every product's copy is stacked in the same cell, so the panel is
+                always as tall as the longest one and the price / buttons never move */}
+            <div className={styles.copyStack}>
+              {shopProducts.map((item, index) => (
+                <div
+                  key={item.id}
+                  className={styles.copy}
+                  data-active={index === current || undefined}
+                  aria-hidden={index === current ? undefined : true}
+                >
+                  <span className={styles.label}>{item.category}</span>
+                  <h1>{item.title}</h1>
+                  <p className={styles.subtitle}>{item.subtitle}</p>
+                  <p className={styles.description}>{item.description}</p>
+                </div>
+              ))}
+            </div>
 
             <div className={styles.price}>
               <span className={styles.label}>Price</span>
