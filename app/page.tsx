@@ -81,7 +81,7 @@ const slides: Slide[] = [
       shop: "/shop?product=u27",
     },
   },
-  { title: "TERRAIN V51 修護平衡精華，舒緩修護、強化屏障、長效保濕", image: "/terrain-v51-ad.png", href: null, focus: "center", mobileFocus: "50% center",
+  { title: "TERRAIN V51 修護平衡精華，舒緩修護、強化屏障、長效保濕", image: "/terrain-v51-ad-v2.webp", href: null, focus: "center", mobileFocus: "49.8% center",
     feature: {
       lines: ["V51", "Renew", "Balancing Essence"],
       variant: "product",
