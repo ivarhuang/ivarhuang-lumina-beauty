@@ -2648,8 +2648,14 @@ a {
     display: flex;
   }
 
+  /* same ink as the other links, so they read on every page's header (incl. EXPERIENCE's brown band) */
   .productNavPanel a {
-    color: #a57f70;
+    color: var(--nav-ink);
+    opacity: 0.78;
+  }
+
+  .productNavPanel a[aria-current="page"] {
+    opacity: 1;
   }
 
 }

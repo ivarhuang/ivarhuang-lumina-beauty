@@ -31,6 +31,15 @@ export function ProductNavMenu({ current = null }: ProductNavMenuProps) {
 
   useEffect(() => {
     if (!open) return;
+    // mobile: the sub-links open inside the horizontally scrolling row — bring them into view
+    if (window.matchMedia("(max-width: 900px)").matches) {
+      const row = rootRef.current?.closest(".terrainNavLinks");
+      const last = rootRef.current?.querySelector(".productNavPanel a:last-child");
+      if (row && last) {
+        const overflow = last.getBoundingClientRect().right - row.getBoundingClientRect().right;
+        if (overflow > 0) row.scrollBy({ left: overflow + 8, behavior: "smooth" });
+      }
+    }
     const onPointer = (event: PointerEvent) => {
       if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
     };
