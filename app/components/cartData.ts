@@ -20,7 +20,7 @@ export const shopProducts: readonly ShopProduct[] = [
     description:
       "Personalized beauty technology, designed to complement your daily skincare ritual.",
     image: "/shop-v4-device.webp",
-    hero: "/shop-v4-device-hero-model.webp",
+    hero: "/shop-v4-device-hero-model-02.webp",
     price: null,
   },
   {
