@@ -4,7 +4,8 @@ import SiteHeader from "../components/SiteHeader";
 
 /** Full-bleed background photo behind the About copy (the carousel was retired). */
 const ABOUT_PHOTO = {
-  src: "/about/product-grid.webp",
+  src: "/about/product-grid.webp", // mobile (16:9)
+  wideSrc: "/about/product-grid-wide.webp", // desktop (2.4:1)
   alt: "TERRAIN beauty device, U27 sunscreen and V34 serum shown alone and together against pink fluted glass",
 };
 
@@ -22,8 +23,11 @@ export default function AboutSection() {
 
           <main className="terrainAbout">
             <figure className="taPhoto">
-              <img className="taPhotoFill" src={ABOUT_PHOTO.src} alt="" aria-hidden="true" draggable={false} />
-              <img className="taPhotoMain" src={ABOUT_PHOTO.src} alt={ABOUT_PHOTO.alt} loading="eager" draggable={false} />
+              <picture>
+                {/* desktop: the 2.4:1 wide artwork fills any window shape */}
+                <source media="(min-width: 701px)" srcSet={ABOUT_PHOTO.wideSrc} />
+                <img className="taPhotoMain" src={ABOUT_PHOTO.src} alt={ABOUT_PHOTO.alt} loading="eager" draggable={false} />
+              </picture>
             </figure>
 
             <div className="taWater" aria-hidden="true">
@@ -204,28 +208,8 @@ export default function AboutSection() {
           object-fit: cover;
         }
 
-        /* the whole four-up photo always shows (contain);
-           a blurred copy of it fills whatever the window shape leaves over */
         .taPhoto {
           opacity: 0.85;
-        }
-
-        .taPhoto img.taPhotoFill {
-          display: none;
-        }
-
-        /* desktop only: show the whole four-up photo whatever the window shape;
-           a blurred copy fills the bands that are left over */
-        @media (min-width: 701px) {
-          .taPhoto img.taPhotoFill {
-            display: block;
-            filter: blur(28px) saturate(1.05);
-            transform: scale(1.12);
-          }
-
-          .taPhoto img.taPhotoMain {
-            object-fit: contain;
-          }
         }
 
         .taPhoto::before {
