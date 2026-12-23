@@ -2485,11 +2485,8 @@ a {
 }
 
 #technology > .siteHeader {
-  background: linear-gradient(115deg, #887367, #b69b8e);
-  /* one gradient box spanning header + hero, so the two meet without a seam */
-  background-size: 100% calc(100% + var(--experience-hero-h, 0px));
-  background-position: top;
-  background-repeat: no-repeat;
+  /* EXPERIENCE: same blush surface as the page below */
+  background: #f4e6e1;
 }
 
 #technology > .siteHeader + * > :first-child {
