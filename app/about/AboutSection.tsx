@@ -22,7 +22,8 @@ export default function AboutSection() {
 
           <main className="terrainAbout">
             <figure className="taPhoto">
-              <img src={ABOUT_PHOTO.src} alt={ABOUT_PHOTO.alt} loading="eager" draggable={false} />
+              <img className="taPhotoFill" src={ABOUT_PHOTO.src} alt="" aria-hidden="true" draggable={false} />
+              <img className="taPhotoMain" src={ABOUT_PHOTO.src} alt={ABOUT_PHOTO.alt} loading="eager" draggable={false} />
             </figure>
 
             <div className="taWater" aria-hidden="true">
@@ -201,7 +202,30 @@ export default function AboutSection() {
           width: 100%;
           height: 100%;
           object-fit: cover;
+        }
+
+        /* the whole four-up photo always shows (contain);
+           a blurred copy of it fills whatever the window shape leaves over */
+        .taPhoto {
           opacity: 0.85;
+        }
+
+        .taPhoto img.taPhotoFill {
+          display: none;
+        }
+
+        /* desktop only: show the whole four-up photo whatever the window shape;
+           a blurred copy fills the bands that are left over */
+        @media (min-width: 701px) {
+          .taPhoto img.taPhotoFill {
+            display: block;
+            filter: blur(28px) saturate(1.05);
+            transform: scale(1.12);
+          }
+
+          .taPhoto img.taPhotoMain {
+            object-fit: contain;
+          }
         }
 
         .taPhoto::before {
@@ -340,6 +364,11 @@ export default function AboutSection() {
           .taWater {
             opacity: 0.22;
           }
+
+          /* mobile: frame the right-hand column (device + U27 + V34 above, U27 below) */
+          .taPhoto img.taPhotoMain {
+            object-position: 86% center;
+          }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -347,6 +376,114 @@ export default function AboutSection() {
           .taPhoto::before,
           .taPhoto::after {
             animation: none;
+          }
+        }
+
+        /* ==================================================
+           CENTRED EDITORIAL LAYOUT (the user's About mock-up):
+           italic caps eyebrow · large serif title, second line italic ·
+           centred sentence-case description, over the four-up photo.
+        ================================================== */
+        .taMain {
+          grid-template-columns: 1fr;
+          justify-items: center;
+          gap: 0;
+        }
+
+        .taMain::before {
+          content: "";
+          position: absolute;
+          left: 50%;
+          top: 50%;
+          z-index: -1;
+          width: min(64vw, 1100px);
+          height: 150%;
+          transform: translate(-50%, -50%);
+          background: radial-gradient(
+            ellipse at center,
+            rgba(250, 232, 229, 0.78) 0%,
+            rgba(250, 232, 229, 0.5) 38%,
+            rgba(250, 232, 229, 0) 70%
+          );
+          pointer-events: none;
+        }
+
+        .taCopy {
+          min-height: 0;
+          align-items: center;
+          text-align: center;
+          color: #2e1f19;
+        }
+
+        .taLabel {
+          margin: 0 0 clamp(18px, 2.2vw, 40px);
+          font-size: clamp(13px, 1.15vw, 20px);
+          font-style: italic;
+          letter-spacing: 0.2em;
+        }
+
+        .taCopy h1 {
+          margin: 0 0 clamp(14px, 1.6vw, 30px);
+          font-size: clamp(48px, 5.6vw, 104px);
+          line-height: 1.02;
+          letter-spacing: -0.005em;
+          text-transform: none;
+        }
+
+        .taCopy h1 em {
+          font-style: italic;
+        }
+
+        .taDescription {
+          max-width: 17.5em;
+          font-size: clamp(17px, 1.65vw, 30px);
+          line-height: 1.3;
+          letter-spacing: 0;
+          text-transform: none;
+        }
+
+        .taScience {
+          margin: 0;
+          padding-top: clamp(18px, 2vw, 36px);
+          font-size: clamp(11px, 0.8vw, 14px);
+          letter-spacing: 0.2em;
+        }
+
+        @media (max-width: 700px) {
+          .taLabel {
+            margin-bottom: 18px;
+            font-size: 12px;
+            letter-spacing: 0.18em;
+          }
+
+          .taCopy h1 {
+            margin-bottom: 14px;
+            font-size: clamp(38px, 11vw, 46px);
+            line-height: 1.04;
+            letter-spacing: 0;
+          }
+
+          .taDescription {
+            font-size: 16px;
+            line-height: 1.35;
+            letter-spacing: 0;
+          }
+
+          .taScience {
+            margin: 0;
+            padding-top: 18px;
+            font-size: 10.5px;
+          }
+
+          .taMain::before {
+            width: 130vw;
+            height: 140%;
+            background: radial-gradient(
+              ellipse at center,
+              rgba(250, 232, 229, 0.88) 0%,
+              rgba(250, 232, 229, 0.62) 42%,
+              rgba(250, 232, 229, 0) 72%
+            );
           }
         }
       `}</style>
