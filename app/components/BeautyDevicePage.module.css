@@ -44,8 +44,16 @@
 .hero {
   --gap: clamp(12px, 1.2vw, 20px);
   --radius: clamp(18px, 2vw, 30px);
+  /* both stages are 4:3 and the same size: as wide as the row allows
+     after the copy column, but never taller than the row */
+  --boxW: min(
+    calc((100cqw - 2 * var(--gap) - clamp(300px, 28cqw, 460px)) / 2),
+    calc(100cqh * 4 / 3)
+  );
+  container-type: size;
   display: grid;
-  grid-template-columns: minmax(0, 30fr) minmax(0, 25fr) minmax(0, 45fr);
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
   column-gap: var(--gap);
   min-height: 0;
   padding: clamp(10px, 2.2vh, 28px) clamp(14px, 1.4vw, 22px) clamp(14px, 1.4vw, 22px) 0;
@@ -57,6 +65,7 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
+  min-height: calc(var(--boxW) * 0.75);
   padding: 0 clamp(8px, 1.4vw, 28px) 0 clamp(24px, 3.6vw, 60px);
 }
 
@@ -155,6 +164,7 @@
   display: flex;
   align-items: flex-end;
   gap: clamp(10px, 1vw, 18px);
+  margin-top: clamp(18px, 4vh, 44px);
   padding: 0 0 clamp(18px, 3vh, 34px);
 }
 
@@ -293,6 +303,12 @@
 
 /* ---------- product photo carousel (centre) ---------- */
 
+.product,
+.visual {
+  width: var(--boxW);
+  aspect-ratio: 4 / 3;
+}
+
 .product {
   position: relative;
   min-width: 0;
@@ -370,11 +386,12 @@
 .ghost {
   position: absolute;
   z-index: 0;
-  left: 3cqw;
-  bottom: -7cqh;
+  /* fully inside the 4:3 stage, clear of the phone in the middle */
+  left: 3.4cqw;
+  bottom: 4.5cqh;
   font-family: var(--serif);
-  font-size: min(44cqh, 30cqw);
-  line-height: 1;
+  font-size: min(34cqh, 20cqw);
+  line-height: 0.8;
   color: #fff;
   opacity: 0.22;
   letter-spacing: -0.04em;
@@ -419,8 +436,10 @@
   background: #030405;
 }
 
+/* step 04 (video): same corner number as 01–03, above the video */
 .visual.dark .ghost {
-  opacity: 0;
+  z-index: 2;
+  opacity: 0.2;
 }
 
 .visual.dark .stagelabel {
@@ -444,41 +463,8 @@
   pointer-events: none;
 }
 
-.panel {
-  position: absolute;
-  z-index: 2;
-  right: 3.2cqw;
-  bottom: 3.6cqh;
-  min-width: 200px;
-  padding: 20px 22px 18px;
-  border-radius: 18px;
-  color: #fff;
-  font-size: 10.5px;
-  font-weight: 500;
-  letter-spacing: 0.22em;
-  background: #ffffff1c;
-  border: 1px solid #ffffff33;
-  backdrop-filter: blur(18px) saturate(1.2);
-  -webkit-backdrop-filter: blur(18px) saturate(1.2);
-}
 
-.panel strong {
-  display: block;
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: 44px;
-  letter-spacing: 0;
-  line-height: 1;
-  margin: 12px 0 10px;
-}
 
-.panel em {
-  font-style: normal;
-  letter-spacing: 0.06em;
-  font-size: 13px;
-  font-weight: 400;
-  opacity: 0.85;
-}
 
 /* ---------- phone mockups ---------- */
 
@@ -896,9 +882,21 @@
   }
 
   .hero {
+    container-type: normal;
     display: flex;
     flex-direction: column;
     padding: 0 14px 14px;
+  }
+
+  .copy {
+    min-height: 0;
+  }
+
+  .product,
+  .visual {
+    width: 100%;
+    height: auto;
+    min-height: 0;
   }
 
   .copy {
@@ -907,8 +905,6 @@
 
   .product {
     order: 0;
-    height: min(72svh, 620px);
-    min-height: 420px;
     margin-top: 4px;
   }
 
@@ -934,8 +930,6 @@
 
   .visual {
     order: 2;
-    height: min(78svh, 720px);
-    min-height: 500px;
   }
 
   .rail {
@@ -948,14 +942,7 @@
     font-size: 16px;
   }
 
-  .panel {
-    min-width: 0;
-    padding: 16px 18px 14px;
-  }
 
-  .panel strong {
-    font-size: 34px;
-  }
 
   .stagelabel {
     top: 20px;
@@ -993,5 +980,16 @@
     padding: 13px 18px 12px;
     letter-spacing: 0.14em;
     white-space: nowrap;
+  }
+}
+
+/* ---------- small 4:3 stages (phones, narrow desktops) ----------
+   keep the phone mockup clear of the stage label at the top */
+
+@container (max-width: 420px) {
+  .appframe {
+    height: 78cqh;
+    width: min(78cqw, 43.5cqh);
+    margin-top: 11cqh;
   }
 }

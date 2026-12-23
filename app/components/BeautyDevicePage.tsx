@@ -6,9 +6,10 @@ import styles from "./BeautyDevicePage.module.css";
 
 /* ======================================================
    PRODUCT — BEAUTY DEVICE  (TERRAIN preview v13)
-   Three columns: copy + step rail (30%), product photo
-   carousel (25%), rounded AI stage (45%). Steps 1–3 autoplay 5 s, step 4 (device video)
-   9.5 s. Finished steps turn clay; round pause / play.
+   Three columns: copy + step rail, then two equal 4:3
+   stages — product photos and the AI steps — that change
+   on the same timer. Steps 1–3 autoplay 5 s, step 4 (device video)
+   10 s. Finished steps turn clay; round pause / play.
 ====================================================== */
 
 const STEP_COPY: { eyebrow: string; title: ReactNode; lede: string }[] = [
@@ -64,14 +65,13 @@ const STEP_COPY: { eyebrow: string; title: ReactNode; lede: string }[] = [
 
 const NAMES = ["Scan", "Analyze", "Set Goals", "Personalize"] as const;
 
-/* product photo carousel (centre column) — independent of the AI steps */
+/* product photo carousel (centre column) — advances on the same timer as the AI steps */
 const PRODUCT_PHOTOS = [
   { src: "/product/device/01-angle.webp", alt: "TERRAIN beauty device, three-quarter front view" },
   { src: "/product/device/02-front.webp", alt: "TERRAIN beauty device, front view" },
   { src: "/product/device/03-side.webp", alt: "TERRAIN beauty device, side view" },
   { src: "/product/device/04-back.webp", alt: "TERRAIN beauty device, back view" },
 ];
-const PHOTO_MS = 5000;
 
 const METRICS: [string, number][] = [
   ["Texture", 42],
@@ -89,7 +89,7 @@ const GOALS: [string, string, string][] = [
   ["Skin tone", "Even-looking complexion", "M12 3 A9 9 0 1 0 12 21 A9 9 0 1 0 12 3 M12 3 V21"],
 ];
 
-const duration = (step: number) => (step === 3 ? 9500 : 5000);
+const duration = (step: number) => (step === 3 ? 10000 : 5000);
 
 export default function BeautyDevicePage() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -105,7 +105,6 @@ export default function BeautyDevicePage() {
   const [chosen, setChosen] = useState([true, false, false, false]);
 
   const [photo, setPhoto] = useState(0);
-  const [photoHover, setPhotoHover] = useState(false);
 
   const textTimer = useRef<number | undefined>(undefined);
 
@@ -123,7 +122,7 @@ export default function BeautyDevicePage() {
 
   useEffect(() => () => window.clearTimeout(textTimer.current), []);
 
-  /* autoplay timer (5 s / 9.5 s) */
+  /* autoplay timer (5 s / 10 s) */
   const showRef = useRef(show);
   useEffect(() => {
     showRef.current = show;
@@ -131,17 +130,13 @@ export default function BeautyDevicePage() {
 
   useEffect(() => {
     if (!playing || !inView) return;
-    const t = window.setTimeout(() => showRef.current((step + 1) % 4), duration(step));
+    const t = window.setTimeout(() => {
+      showRef.current((step + 1) % 4);
+      // product photos change on the same beat as the AI stage (5 s / 10 s)
+      setPhoto((p) => (p + 1) % PRODUCT_PHOTOS.length);
+    }, duration(step));
     return () => window.clearTimeout(t);
   }, [step, cycle, playing, inView]);
-
-  /* product photos: own 5 s cross-fade, paused on hover / off screen / reduced motion */
-  useEffect(() => {
-    if (photoHover || !inView) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = window.setTimeout(() => setPhoto((p) => (p + 1) % PRODUCT_PHOTOS.length), PHOTO_MS);
-    return () => window.clearTimeout(t);
-  }, [photo, photoHover, inView]);
 
   /* only run while the page is on screen; restart the step on return */
   useEffect(() => {
@@ -250,8 +245,6 @@ export default function BeautyDevicePage() {
           className={styles.product}
           aria-roledescription="carousel"
           aria-label="TERRAIN beauty device photos"
-          onMouseEnter={() => setPhotoHover(true)}
-          onMouseLeave={() => setPhotoHover(false)}
         >
           {PRODUCT_PHOTOS.map((p, j) => (
             <img
@@ -428,7 +421,7 @@ export default function BeautyDevicePage() {
             <video
               ref={videoRef}
               className={styles.deviceVideo}
-              src="/assets/beauty-device/beauty-device.mp4"
+              src="/assets/beauty-device/beauty-device-v2.mp4"
               autoPlay
               muted
               loop
@@ -436,10 +429,6 @@ export default function BeautyDevicePage() {
               preload="auto"
               aria-label="TERRAIN beauty device video"
             />
-            <div className={styles.panel}>
-              YOUR RITUAL<strong>04</strong>
-              <em>Personalized care</em>
-            </div>
           </div>
         </div>
       </div>
