@@ -181,9 +181,10 @@ export default function AboutSection() {
           position: relative;
           z-index: 1;
           display: grid;
-          grid-template-columns: 1fr 1fr;
+          /* copy 40% · photo 60% on desktop */
+          grid-template-columns: 2fr 3fr;
           align-items: center;
-          gap: 7vw;
+          gap: 5vw;
           min-height: 0;
         }
 
@@ -195,44 +196,54 @@ export default function AboutSection() {
           justify-content: flex-start;
         }
 
+        /* type follows the HOME first-slide statement: Instrument Serif 400,
+           uppercase, 0.17em tracking, 1.28 line height, no italics,
+           two sizes (title / small). Colours unchanged. */
         .taLabel {
           margin: 0 0 2vw;
-          font-family: var(--sans);
-          font-size: 11px;
-          font-weight: 500;
-          letter-spacing: 0.12em;
+          font-family: var(--serif);
+          font-size: clamp(12px, 0.9vw, 16px);
+          font-weight: 400;
+          line-height: 1.28;
+          letter-spacing: 0.17em;
+          text-transform: uppercase;
         }
 
         .taCopy h1 {
           margin: 0 0 2vw;
           font-family: var(--serif);
-          font-size: clamp(44px, 5.28vw, 76px);
+          font-size: clamp(28px, 2.25vw, 44px);
           font-weight: 400;
-          line-height: 0.99;
-          letter-spacing: -0.015em;
+          line-height: 1.28;
+          letter-spacing: 0.17em;
+          text-transform: uppercase;
         }
 
         .taCopy h1 em {
           font-weight: 400;
-          font-style: italic;
+          font-style: normal;
         }
 
         .taDescription {
-          max-width: 39ch;
+          max-width: 30em;
           margin: 0;
-          font-family: var(--sans);
-          font-size: 16px;
+          font-family: var(--serif);
+          font-size: clamp(12px, 0.9vw, 16px);
           font-weight: 400;
-          line-height: 1.55;
+          line-height: 1.28;
+          letter-spacing: 0.17em;
+          text-transform: uppercase;
         }
 
         .taScience {
           margin: auto 0 0;
           padding-top: 3vw;
-          font-family: var(--sans);
-          font-size: 11px;
-          font-weight: 500;
-          letter-spacing: 0.26em;
+          font-family: var(--serif);
+          font-size: clamp(12px, 0.9vw, 16px);
+          font-weight: 400;
+          line-height: 1.28;
+          letter-spacing: 0.17em;
+          text-transform: uppercase;
         }
 
         .taPhoto {
@@ -240,7 +251,7 @@ export default function AboutSection() {
           align-self: center;
           justify-self: end;
           width: 100%;
-          max-width: 640px;
+          max-width: 900px;
           aspect-ratio: 16 / 9;
           margin: 0;
           overflow: hidden;
@@ -398,9 +409,20 @@ export default function AboutSection() {
             margin-bottom: 5vw;
           }
 
+          /* the HOME first slide's mobile statement: 17–22px, 0.13em, 1.36 */
           .taCopy h1 {
             margin-bottom: 4vw;
-            font-size: clamp(46px, 10vw, 64px);
+            font-size: clamp(17px, 5vw, 22px);
+            line-height: 1.36;
+            letter-spacing: 0.13em;
+          }
+
+          .taLabel,
+          .taDescription,
+          .taScience {
+            font-size: 11px;
+            line-height: 1.36;
+            letter-spacing: 0.13em;
           }
 
           .taScience {
