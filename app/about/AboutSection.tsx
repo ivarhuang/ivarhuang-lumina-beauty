@@ -431,64 +431,66 @@ export default function AboutSection() {
           color: #2e1f19;
         }
 
+        /* type = the HOME first-slide statement, one face only:
+           Instrument Serif 400, all caps, 0.17em tracking, 1.28 line height,
+           no italics; two sizes (title / small), one colour */
+        .taLabel,
+        .taCopy h1,
+        .taCopy h1 em,
+        .taDescription,
+        .taScience {
+          font-family: var(--serif);
+          font-weight: 400;
+          font-style: normal;
+          line-height: 1.28;
+          letter-spacing: 0.17em;
+          text-transform: uppercase;
+          color: #0a0a0a;
+        }
+
         .taLabel {
-          margin: 0 0 clamp(18px, 2.2vw, 40px);
-          font-size: clamp(13px, 1.15vw, 20px);
-          font-style: italic;
-          letter-spacing: 0.2em;
+          margin: 0 0 clamp(16px, 1.6vw, 30px);
+          font-size: clamp(12px, 0.9vw, 16px);
         }
 
         .taCopy h1 {
-          margin: 0 0 clamp(14px, 1.6vw, 30px);
-          font-size: clamp(48px, 5.6vw, 104px);
-          line-height: 1.02;
-          letter-spacing: -0.005em;
-          text-transform: none;
-        }
-
-        .taCopy h1 em {
-          font-style: italic;
+          margin: 0 0 clamp(16px, 1.6vw, 30px);
+          font-size: clamp(28px, 2.25vw, 44px);
         }
 
         .taDescription {
-          max-width: 17.5em;
-          font-size: clamp(17px, 1.65vw, 30px);
-          line-height: 1.3;
-          letter-spacing: 0;
-          text-transform: none;
+          max-width: 34em;
+          font-size: clamp(12px, 0.9vw, 16px);
         }
 
         .taScience {
           margin: 0;
-          padding-top: clamp(18px, 2vw, 36px);
-          font-size: clamp(11px, 0.8vw, 14px);
-          letter-spacing: 0.2em;
+          padding-top: clamp(16px, 1.6vw, 30px);
+          font-size: clamp(12px, 0.9vw, 16px);
         }
 
         @media (max-width: 700px) {
+          .taLabel,
+          .taDescription,
+          .taScience {
+            font-size: 11px;
+            line-height: 1.36;
+            letter-spacing: 0.13em;
+          }
+
           .taLabel {
-            margin-bottom: 18px;
-            font-size: 12px;
-            letter-spacing: 0.18em;
+            margin-bottom: 14px;
           }
 
           .taCopy h1 {
             margin-bottom: 14px;
-            font-size: clamp(38px, 11vw, 46px);
-            line-height: 1.04;
-            letter-spacing: 0;
-          }
-
-          .taDescription {
-            font-size: 16px;
-            line-height: 1.35;
-            letter-spacing: 0;
+            font-size: clamp(17px, 5vw, 22px);
+            line-height: 1.36;
+            letter-spacing: 0.13em;
           }
 
           .taScience {
-            margin: 0;
-            padding-top: 18px;
-            font-size: 10.5px;
+            padding-top: 14px;
           }
 
           .taMain::before {
