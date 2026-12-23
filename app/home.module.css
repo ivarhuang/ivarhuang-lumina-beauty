@@ -74,54 +74,68 @@
   object-position: var(--focus, center);
 }
 
+/* ---------- slide headline copy ----------
+   Follows the first slide's statement exactly: Instrument Serif 400,
+   uppercase, 0.17em tracking, 1.28 line height, near-black, same left
+   edge and the same 31.5% starting height. Only two sizes: the
+   statement size for titles, one small size for eyebrow + description. */
 .feature {
+  --small: clamp(12px, 0.9vw, 16px);
   position: absolute;
-  left: clamp(24px, 4.5vw, 96px);
-  top: var(--feature-top, 33%);
-  display: grid;
-  justify-items: start;
-  /* headline copy matches the first slide's statement: Instrument Serif, near-black */
+  left: clamp(54px, 8.3vw, 160px);
+  top: 31.5%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   color: #0a0a0a;
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  white-space: nowrap;
   pointer-events: none;
 }
 
+/* eyebrow sits above the 31.5% line so every title starts at the same height */
 .feature > span {
-  font: 400 clamp(13px, 1.1vw, 20px)/1 var(--serif);
-  letter-spacing: .2em;
-  text-transform: uppercase;
-}
-
-.feature > i {
-  width: clamp(56px, 6vw, 112px);
-  height: 1px;
-  margin: clamp(12px, 1.4vw, 22px) 0;
-  background: rgba(10, 10, 10, 0.58);
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + clamp(10px, 1.2vh, 20px));
+  font-size: var(--small);
+  line-height: 1.28;
 }
 
 .feature h3 {
-  display: grid;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.2vh, 20px);
   margin: 0;
-  font: 400 clamp(28px, 3.1vw, 56px)/1.12 var(--serif);
+  font: inherit;
+  font-size: clamp(28px, 2.25vw, 44px);
+  line-height: 1.28;
+  letter-spacing: inherit;
 }
 
-.feature[data-variant="caps"] > span {
-  font-style: normal;
-  font-size: clamp(12px, .95vw, 18px);
-  letter-spacing: .32em;
-  text-transform: uppercase;
-  margin-bottom: clamp(12px, 1.4vw, 24px);
+.feature > i {
+  width: 64px;
+  height: 1px;
+  margin: clamp(22px, 4vh, 52px) 0 clamp(16px, 2.4vh, 28px);
+  background: rgba(10, 10, 10, 0.58);
 }
 
-.feature:is([data-variant="caps"], [data-variant="product"]) h3 { font-size: clamp(32px, 3.5vw, 64px); }
-.feature:is([data-variant="caps"], [data-variant="product"]) > i { margin-block: clamp(16px, 2vw, 32px); }
-.feature[data-variant="product"] h3 > span:first-child { font-size: 1.3em; line-height: 1.05; margin-bottom: .1em; }
+.tagline, .points {
+  margin: 0;
+  font-size: var(--small);
+  line-height: 1.28;
+}
 
-.tagline, .points { margin: 0; }
-.tagline { display: grid; font: 400 clamp(18px, 1.6vw, 30px)/1.25 var(--serif); }
-.points {
-  margin-top: clamp(6px, .7vw, 12px);
-  font: 400 clamp(13px, 1vw, 18px)/1.4 var(--serif);
-  letter-spacing: .04em;
+.tagline { display: flex; flex-direction: column; gap: clamp(4px, 0.6vh, 8px); }
+.points { margin-top: clamp(4px, 0.6vh, 8px); }
+
+/* same as the first slide's statement between 701 and 1100px */
+@media (min-width: 701px) and (max-width: 1100px) {
+  .feature { left: 6vw; }
+  .feature h3 { font-size: clamp(25px, 2.6vw, 34px); }
 }
 
 .sideIcons {
@@ -167,6 +181,9 @@
 
 /* icons and their small labels keep the white treatment */
 .icons {
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: normal;
   color: white;
   text-shadow: 0 0 2px #3a1f1ab3, 0 1px 4px #3a1f1acc, 0 0 18px #3a1f1a73;
   display: flex;
@@ -262,21 +279,23 @@
 
 @media (max-width: 700px) {
   .ad { object-position: var(--focus-mobile, var(--focus, center)); }
-  .feature > span { font-size: 11px; }
-  .feature > i { width: 44px; margin: 9px 0; }
-  .feature h3 { font-size: clamp(22px, 6.4vw, 28px); }
   /* default variant (slide two): narrow column so the title wraps beside the centred product */
-  .feature:not([data-variant]) h3 { max-width: 6.2em; font-size: clamp(18px, 4.9vw, 21px); }
-  .feature { inset: 0; padding: clamp(18px, 4svh, 36px) 20px 0; align-content: start; }
-  .feature[data-variant="caps"] > span { font-size: 10px; margin-bottom: 6px; }
-  .feature:is([data-variant="caps"], [data-variant="product"]) h3 { display: flex; flex-wrap: wrap; column-gap: .3em; font-size: clamp(22px, 6.4vw, 28px); }
-  .feature[data-variant="product"] h3 > span:first-child { font-size: 1em; line-height: inherit; margin: 0; }
-  .feature[data-shade] {
-    background: linear-gradient(180deg, #fff6f2bf 0, #fff6f280 20%, transparent 34%);
+  /* mobile: the first slide's mobile statement — 17–22px, 0.13em, 1.36 */
+  .feature {
+    --small: 10.5px;
+    inset: 0;
+    padding: clamp(18px, 4svh, 36px) 20px 0;
+    letter-spacing: 0.13em;
+    white-space: normal;
   }
-  .feature:is([data-variant="caps"], [data-variant="product"]) > i { display: none; }
-  .tagline { display: flex; flex-wrap: wrap; column-gap: .3em; margin-top: 6px; font-size: 16px; }
-  .points { margin-top: 3px; font-size: 10.5px; }
+  .feature > span { position: static; margin-bottom: 6px; }
+  .feature h3 { gap: 2px; font-size: clamp(17px, 5vw, 22px); line-height: 1.36; }
+  .feature > i { width: 48px; margin: 10px 0 8px; }
+  .tagline { gap: 1px; }
+  .points { margin-top: 2px; }
+  .feature {
+    background: linear-gradient(180deg, #fff6f2b3 0, #fff6f270 20%, #fff6f21f 30%, transparent 36%);
+  }
   /* One icon row style on every slide: same pill, same height, same position. */
   .icons, .sideIcons {
     position: absolute;

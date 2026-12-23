@@ -25,7 +25,6 @@ type Feature = {
   eyebrow?: string;
   lines: string[];
   variant?: "caps" | "product";
-  top?: string;
   tagline?: string[];
   points?: string;
   icons?: FeatureIconItem[];
@@ -63,7 +62,6 @@ const slides: Slide[] = [
       eyebrow: "Daily UV Defense",
       lines: ["U27", "Tinted Sunscreen"],
       variant: "caps",
-      top: "22%",
       mobileShade: true,
       tagline: ["All-in-One Daily Protection"],
       points: "UV Defense · Tone Enhancement · Hydration",
@@ -85,7 +83,6 @@ const slides: Slide[] = [
     feature: {
       lines: ["V51", "Renew", "Balancing Essence"],
       variant: "product",
-      top: "16%",
       tagline: ["Balanced Care for", "Healthier, More Stable Skin"],
       circledSideIcons: true,
       sideIcons: [
@@ -105,7 +102,6 @@ const slides: Slide[] = [
     feature: {
       lines: ["PDRN", "Treatment Gel", "for Beauty Device"],
       variant: "product",
-      top: "18%",
       mobileShade: true,
       points: "Intensive Repair · Deep Hydration · Firming Care",
       circledSideIcons: true,
@@ -218,12 +214,10 @@ export default function Home() {
                   </div>
                 </>}
                 {feature && (
-                  <div className={styles.feature} data-variant={feature.variant} data-shade={feature.mobileShade || undefined}
-                    style={feature.top ? { "--feature-top": feature.top } as CSSProperties : undefined}>
+                  <div className={styles.feature} data-variant={feature.variant} data-shade={feature.mobileShade || undefined}>
                     {feature.eyebrow && <span>{feature.eyebrow}</span>}
-                    {!feature.variant && <i aria-hidden="true" />}
                     <h3>{feature.lines.map(line => <span key={line}>{line}</span>)}</h3>
-                    {feature.variant && <i aria-hidden="true" />}
+                    <i aria-hidden="true" />
                     {feature.tagline && <p className={styles.tagline}>{feature.tagline.map(line => <span key={line}>{line}</span>)}</p>}
                     {feature.points && <p className={styles.points}>{feature.points}</p>}
                     {feature.icons && (
