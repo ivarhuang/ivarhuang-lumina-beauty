@@ -6,8 +6,8 @@ import styles from "./BeautyDevicePage.module.css";
 
 /* ======================================================
    PRODUCT — BEAUTY DEVICE  (TERRAIN preview v13)
-   Copy + step rail on the left, rounded stage on the
-   right. Steps 1–3 autoplay 5 s, step 4 (device video)
+   Three columns: copy + step rail (30%), product photo
+   carousel (25%), rounded AI stage (45%). Steps 1–3 autoplay 5 s, step 4 (device video)
    9.5 s. Finished steps turn clay; round pause / play.
 ====================================================== */
 
@@ -64,6 +64,15 @@ const STEP_COPY: { eyebrow: string; title: ReactNode; lede: string }[] = [
 
 const NAMES = ["Scan", "Analyze", "Set Goals", "Personalize"] as const;
 
+/* product photo carousel (centre column) — independent of the AI steps */
+const PRODUCT_PHOTOS = [
+  { src: "/product/device/01-angle.webp", alt: "TERRAIN beauty device, three-quarter front view" },
+  { src: "/product/device/02-front.webp", alt: "TERRAIN beauty device, front view" },
+  { src: "/product/device/03-side.webp", alt: "TERRAIN beauty device, side view" },
+  { src: "/product/device/04-back.webp", alt: "TERRAIN beauty device, back view" },
+];
+const PHOTO_MS = 5000;
+
 const METRICS: [string, number][] = [
   ["Texture", 42],
   ["Pores", 65],
@@ -95,6 +104,9 @@ export default function BeautyDevicePage() {
   const [inView, setInView] = useState(true);
   const [chosen, setChosen] = useState([true, false, false, false]);
 
+  const [photo, setPhoto] = useState(0);
+  const [photoHover, setPhotoHover] = useState(false);
+
   const textTimer = useRef<number | undefined>(undefined);
 
   /* show step n: scene + rail now, copy fades out → swaps after 280 ms → in */
@@ -122,6 +134,14 @@ export default function BeautyDevicePage() {
     const t = window.setTimeout(() => showRef.current((step + 1) % 4), duration(step));
     return () => window.clearTimeout(t);
   }, [step, cycle, playing, inView]);
+
+  /* product photos: own 5 s cross-fade, paused on hover / off screen / reduced motion */
+  useEffect(() => {
+    if (photoHover || !inView) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = window.setTimeout(() => setPhoto((p) => (p + 1) % PRODUCT_PHOTOS.length), PHOTO_MS);
+    return () => window.clearTimeout(t);
+  }, [photo, photoHover, inView]);
 
   /* only run while the page is on screen; restart the step on return */
   useEffect(() => {
@@ -223,6 +243,38 @@ export default function BeautyDevicePage() {
             >
               <span className={styles.sr}>{playing ? "Ⅱ  PAUSE" : "▷  PLAY"}</span>
             </button>
+          </div>
+        </div>
+
+        <div
+          className={styles.product}
+          aria-roledescription="carousel"
+          aria-label="TERRAIN beauty device photos"
+          onMouseEnter={() => setPhotoHover(true)}
+          onMouseLeave={() => setPhotoHover(false)}
+        >
+          {PRODUCT_PHOTOS.map((p, j) => (
+            <img
+              key={p.src}
+              src={p.src}
+              alt={p.alt}
+              className={j === photo ? styles.photoOn : undefined}
+              aria-hidden={j === photo ? undefined : true}
+              loading={j === 0 ? "eager" : "lazy"}
+              decoding="async"
+              draggable={false}
+            />
+          ))}
+          <div className={styles.photoDots}>
+            {PRODUCT_PHOTOS.map((p, j) => (
+              <button
+                key={p.src}
+                type="button"
+                aria-label={`Show photo ${j + 1} of ${PRODUCT_PHOTOS.length}`}
+                aria-current={j === photo ? "true" : undefined}
+                onClick={() => setPhoto(j)}
+              />
+            ))}
           </div>
         </div>
 
