@@ -338,7 +338,8 @@
   position: absolute;
   z-index: 2;
   left: 50%;
-  bottom: clamp(14px, 2.4vh, 24px);
+  /* below the device base (bases sit at ~95% of the photo height) */
+  bottom: 1.7%;
   display: flex;
   gap: 9px;
   transform: translateX(-50%);
