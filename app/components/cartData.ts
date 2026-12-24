@@ -1,5 +1,5 @@
 export type ShopProduct = {
-  id: "device" | "u27" | "v34" | "pren-gel";
+  id: "device" | "u27" | "v34" | "pdrn";
   /** product name on the SHOP page and in its bottom selector */
   name: string;
   /** product name in the shopping bag */
@@ -49,9 +49,9 @@ export const shopProducts: readonly ShopProduct[] = [
     price: null,
   },
   {
-    id: "pren-gel",
-    name: "PREN Gel",
-    subtitle: "PREN Gel",
+    id: "pdrn",
+    name: "PDRN Gel",
+    subtitle: "PDRN Gel",
     slogan: "Better Together.",
     description: "Designed to pair with your TERRAIN Beauty Device.",
     image: "/shop/pren-gel.webp",
