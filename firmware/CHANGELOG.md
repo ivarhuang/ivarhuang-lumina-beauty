@@ -1,5 +1,21 @@
 # A1 Firmware Change Log
 
+## 1.0.24 — 充電鎖定測試版 / Preview
+
+充電鎖定測試版。請先拔除充電線再用手機更新。實機插拔與螢幕顯示待驗證。
+
+- 開機動畫、藍牙等待、模式選擇、療程及換邊暫停期間均偵測充電訊號。
+- 偵測到充電時停止療程、關閉升壓及燈光，切換到充電圖示。滿電後顯示滿電圖示。
+- 充電期間中斷藍牙並鎖定按鍵，包含工程模式快捷鍵。拔線後回到關機待機，不自動續作。若按住按鍵，需先放開再重新開機。
+- 沿用 1.0.22 的 EP、RF、EMS 參數。1.0.22 仍可選取。
+
+Charging lock preview. Disconnect the charger before updating. Physical display and plug/unplug behavior still need device testing.
+
+- Detect charging during startup, pairing, mode selection, treatment and the halfway pause.
+- Stop treatment, boost and lighting. Show charging and full battery icons.
+- Disconnect BLE and lock keys including the engineering shortcut. Unplugging returns to idle without resuming treatment. Release any held key before powering on.
+- EP, RF and EMS settings are unchanged from 1.0.22, which remains available.
+
 ## 1.0.22 — 2026-12-24
 
 本次正式版取代同號測試版。已安裝舊 1.0.22 的使用者請重新讀取 GitHub 清單，手動選取 1.0.22 重新安裝。僅看版本號無法區分兩版。
