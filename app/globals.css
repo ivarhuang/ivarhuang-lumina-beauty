@@ -2499,8 +2499,9 @@ a {
   background: #ead7cb;
 }
 
+/* SHOP: the full-screen background runs behind the header */
 #shop > .siteHeader {
-  background: #f8f4f0;
+  background: transparent;
 }
 
 /* HOME: the portrait already runs under the header, so let it show through */

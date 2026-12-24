@@ -244,7 +244,13 @@ function CartDrawer() {
               const quantity = items[product.id] ?? 0;
               return (
                 <article className={styles.cartItem} key={product.id}>
-                  <img src={product.image} alt="" />
+                  <img
+                    src={product.image}
+                    alt=""
+                    onError={(event) => {
+                      event.currentTarget.style.visibility = "hidden";
+                    }}
+                  />
                   <div>
                     <strong>{product.subtitle}</strong>
                     <p>{formatPrice(product.price)}</p>

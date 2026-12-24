@@ -1,0 +1,320 @@
+/* type follows the HOME first-slide statement: Instrument Serif 400,
+   uppercase, 0.17em tracking (0.13em on phones) */
+.page {
+  --serif: "Instrument Serif", "Instrument Serif Fallback", Georgia, serif;
+  --sans: "Instrument Sans", Arial, sans-serif;
+  --title: clamp(24px, 2.1vw, 40px);
+  --small: clamp(12px, 0.9vw, 16px);
+  --tracking: 0.17em;
+  --muted: #5f5149;
+  --line: #a99f99;
+  position: relative;
+  isolation: isolate;
+  height: 100svh;
+  min-height: 540px;
+  overflow: hidden;
+  background: #f2f2f3;
+  color: #382e29;
+  font-family: var(--sans);
+}
+
+.background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+/* covers the whole screen, header included, so the product sits in its exact centre */
+.stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: 100% / minmax(0, 1fr) 36vw minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(16px, 2vw, 40px);
+  padding: 0 clamp(24px, 4.2vw, 64px);
+}
+
+.product {
+  grid-area: 1 / 2;
+  position: relative;
+  height: 70%;
+}
+
+.product img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  user-select: none;
+}
+
+/* 400 ms in total: the old product fades out, then the new one fades in */
+.fade {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 200ms ease, visibility 0s 200ms;
+}
+
+.fade[data-active] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 200ms ease 200ms, visibility 0s 200ms;
+}
+
+/* every product's text shares one cell, so nothing moves when it changes */
+.copy,
+.summary {
+  display: grid;
+  align-items: center;
+}
+
+.copy > *,
+.summary > * {
+  grid-area: 1 / 1;
+}
+
+.copy {
+  grid-area: 1 / 1;
+  max-width: 340px;
+}
+
+.slogan,
+.summary h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: var(--title);
+  font-weight: 400;
+  line-height: 1.28;
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+}
+
+.description,
+.price,
+.selector button {
+  font-family: var(--serif);
+  font-size: var(--small);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+}
+
+.description {
+  margin: 20px 0 0;
+  color: var(--muted);
+}
+
+.purchase {
+  grid-area: 1 / 3;
+  justify-self: end;
+  width: min(100%, 330px);
+}
+
+.price {
+  margin: 12px 0 0;
+}
+
+.buy {
+  display: flex;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.quantity {
+  flex: none;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  font-size: 15px;
+}
+
+.quantity button {
+  width: 34px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.quantity span {
+  min-width: 24px;
+  text-align: center;
+}
+
+.add {
+  flex: 1;
+  min-width: 0;
+  padding: 0 12px;
+  border: 0;
+  background: #49362f;
+  color: #fff;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.selector {
+  position: absolute;
+  bottom: clamp(10px, 2.6vh, 32px);
+  left: 50%;
+  display: flex;
+  transform: translateX(-50%);
+}
+
+.selector button {
+  position: relative;
+  min-height: 44px;
+  padding: 0 clamp(16px, 2vw, 36px);
+  border: 0;
+  background: none;
+  color: var(--muted);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.selector button + button::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 1px;
+  height: 12px;
+  margin-top: -9px;
+  background: var(--line);
+}
+
+.selector span {
+  display: inline-block;
+  /* the tracking after the last letter would push the word off centre */
+  margin-right: calc(var(--tracking) * -1);
+  padding-bottom: 5px;
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+  transition: background-size 400ms ease;
+}
+
+.selector button[aria-pressed="true"] {
+  color: inherit;
+}
+
+.selector button[aria-pressed="true"] span {
+  background-size: calc(100% - var(--tracking)) 1px;
+}
+
+.selector button:focus-visible,
+.quantity button:focus-visible,
+.add:focus-visible {
+  outline: 2px solid #896b60;
+  outline-offset: 2px;
+}
+
+/* same width at which the shared header changes to its stacked layout */
+@media (max-width: 900px) {
+  .page {
+    --title: clamp(17px, 5vw, 22px);
+    --small: 11px;
+    --tracking: 0.13em;
+    height: auto;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* the plainer right side of the artwork, so its fine lines stay clear of the small text */
+  .background {
+    object-position: 82% center;
+  }
+
+  .stage {
+    position: static;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 16px 28px;
+  }
+
+  .product {
+    flex: 1 0 auto;
+    width: 100%;
+    height: max(42svh, 240px);
+  }
+
+  .selector {
+    position: static;
+    width: 100%;
+    max-width: 480px;
+    justify-content: space-between;
+    margin-top: 12px;
+    transform: none;
+  }
+
+  .selector button {
+    flex: 1 0 auto;
+    padding: 0 4px;
+  }
+
+  .copy {
+    max-width: 480px;
+    margin-top: 16px;
+    text-align: center;
+  }
+
+  .description {
+    margin-top: 8px;
+  }
+
+  .purchase {
+    width: 100%;
+    max-width: 480px;
+    margin-top: 22px;
+  }
+
+  .summary > * {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .price {
+    margin: 0;
+  }
+
+  .buy {
+    margin-top: 14px;
+  }
+
+  .quantity button {
+    width: 44px;
+  }
+}
+
+/* narrow phones: all four names stay on one line */
+@media (max-width: 359px) {
+  .selector button {
+    font-size: 10px;
+    letter-spacing: 0.06em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade,
+  .fade[data-active],
+  .selector span {
+    transition: none;
+  }
+}
