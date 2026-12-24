@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 
-/** drawn anew for every column on every visit: cards per second, and seconds at that steady speed */
-const SPEED = [1, 1.5] as const;
-const CRUISE = [3, 3.8] as const;
+/** cards per second in turn: a fast column, then a slow one (measured from ivar's reference video) */
+const SPEEDS = [1.7, 1.23] as const;
+/** drawn anew for every column on every visit: speed variation, and seconds at the steady speed */
+const VARIATION = [0.92, 1.08] as const;
+const CRUISE = [2.6, 3.2] as const;
 /** seconds to slow down from the steady speed to a stop */
 const SETTLE = 1.8;
 /** a parabola: starts at exactly the steady speed, so the change is not visible */
@@ -13,13 +15,12 @@ const PHOTO_WAIT = 1200;
 const between = ([min, max]: readonly [number, number]) => min + Math.random() * (max - min);
 
 /**
- * Opening motion of the creator wall. The columns roll steadily, each at its own
- * speed and neighbours in opposite directions (first up, second down, ...), then
- * slow down and settle in the normal layout.
+ * Opening motion of the creator wall. All columns roll upwards at a steady pace,
+ * fast and slow ones side by side, then slow down and settle in the normal layout.
  *
  * The list items move, never the cards inside them, so this cannot clash with
- * the filter and open/close animations. A column rolling up needs photos above
- * its first card: it borrows its own last ones, which are far below the screen.
+ * the filter and open/close animations. A rolling column needs photos above its
+ * first card: it borrows its own last ones, which are far below the screen.
  */
 export function useWallIntro(wallRef: RefObject<HTMLUListElement | null>) {
   /** "waiting" is also what the server renders: the wall is hidden until it can move */
@@ -52,18 +53,19 @@ export function useWallIntro(wallRef: RefObject<HTMLUListElement | null>) {
       const style = getComputedStyle(wall);
       const columnCount = style.gridTemplateColumns.split(" ").length;
       const pitch = items[0].offsetHeight + parseFloat(style.rowGap);
-      const rowsOnScreen = Math.ceil(window.innerHeight / pitch);
+      const rowsOnScreen = Math.ceil((window.innerHeight - wall.getBoundingClientRect().top) / pitch);
 
       const moves: { item: HTMLElement; to: number; travel: number; cruise: number; borrowed: boolean }[] = [];
       const photos: HTMLImageElement[] = [];
       for (let column = 0; column < columnCount; column += 1) {
         const cells = items.filter((_, index) => index % columnCount === column);
-        const cruise = between(CRUISE);
-        // never so far that the column runs out of photos
-        const cards = Math.max(0, Math.min(between(SPEED) * (cruise + SETTLE / 2), cells.length - rowsOnScreen - 2));
-        const rollsUp = column % 2 === 0;
-        const travel = cards * pitch * (rollsUp ? 1 : -1);
-        const borrowedCount = rollsUp ? Math.ceil(cards) + 1 : 0;
+        const speed = SPEEDS[column % SPEEDS.length] * between(VARIATION);
+        // stop earlier, not slower, when the column would run out of photos
+        const mostCards = Math.max(1, cells.length - rowsOnScreen - 2);
+        const cruise = Math.max(0, Math.min(between(CRUISE), mostCards / speed - SETTLE / 2));
+        const cards = speed * (cruise + SETTLE / 2);
+        const travel = cards * pitch;
+        const borrowedCount = Math.ceil(cards) + 1;
         cells.forEach((item, row) => {
           const borrowed = row >= cells.length - borrowedCount;
           const to = borrowed ? -cells.length * pitch : 0;
