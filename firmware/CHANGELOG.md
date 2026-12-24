@@ -1,5 +1,10 @@
 # A1 Firmware Change Log
 
+## 1.0.22 — 僅限模擬負載測試 / Bench only
+
+未驗證電極輸出與溫升，請勿用於人體。Do not use on skin.
+內建 M1 EP PWM 占空比由 25% 改為 50%，頻率維持 75 kHz。EMS、RF 設定不變。
+
 ## 1.0.21 — 2026-12-18
 
 - MODE1–4 及 CUSTOM MODE 改為手動雙擊啟動，精華液造成的阻抗讀值變動不再自動啟動療程。
