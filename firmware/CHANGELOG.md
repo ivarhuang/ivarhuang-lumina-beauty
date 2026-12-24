@@ -1,9 +1,21 @@
 # A1 Firmware Change Log
 
-## 1.0.22 — 僅限模擬負載測試 / Bench only
+## 1.0.22 — 2026-12-24
 
-未驗證電極輸出與溫升，請勿用於人體。Do not use on skin.
-內建 M1 EP PWM 占空比由 25% 改為 50%，頻率維持 75 kHz。EMS、RF 設定不變。
+本次正式版取代同號測試版。已安裝舊 1.0.22 的使用者請重新讀取 GitHub 清單，手動選取 1.0.22 重新安裝。僅看版本號無法區分兩版。
+
+- App 自訂 EP、EP + EMS 的 EP 占空比由低 5%、中 10%、高 25% 改為低 25%、中 35%、高 50%。已儲存的步驟也適用，請先確認所選等級。App 無需更新。
+- 內建 M1 的 EP 為 50%（1.0.21 為 25%，舊 1.0.22 已為 50%）。M4 由 5% 改為 25%。M2、M3 維持關閉 EP。
+- EP 頻率維持 75 kHz。升壓、RF、EMS、燈光與計時設定不變。無效的 EP 等級會關閉 EP 輸出。
+- 百分比為 PWM 占空比，無法直接換算為電極輸出功率。
+
+This release replaces the 1.0.22 preview. Refresh the GitHub list and manually reinstall 1.0.22 if you used the preview. The displayed version is unchanged.
+
+- Custom EP and EP + EMS steps, including saved steps, now use 25%, 35% and 50% EP duty instead of 5%, 10% and 25%. Review your selected levels. No app update is required.
+- M1 uses 50% (25% in 1.0.21, 50% in the preview). M4 changes from 5% to 25%. EP stays off in M2 and M3.
+- EP remains at 75 kHz. Boost, RF, EMS, lighting and timing settings are unchanged. Invalid EP levels disable EP output. PWM duty does not directly indicate electrode power.
+
+OTA SHA-256  f2ec8eac7d26282f6503485e67596d1c6b4433b8246b57eff551f7cc32ec9a5d
 
 ## 1.0.21 — 2026-12-18
 
