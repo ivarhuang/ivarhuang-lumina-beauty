@@ -12,6 +12,12 @@
       "url": "https://github.com/ivarhuang/ivarhuang-lumina-beauty/releases/download/fw-v1.0.22/A1_FW_1.0.22.dfu.bin"
     },
     {
+      "version": "1.0.24",
+      "size": 589264,
+      "sha256": "98e6b52031ab6820cac00046b458005b226f5ea224707c537f2ccbf2443e68e4",
+      "url": "https://github.com/ivarhuang/ivarhuang-lumina-beauty/releases/download/fw-v1.0.24/A1_FW_1.0.24.dfu.bin"
+    },
+    {
       "version": "1.0.21",
       "url": "https://github.com/ivarhuang/ivarhuang-lumina-beauty/releases/download/fw-v1.0.21/A1_FW_1.0.21.dfu.bin",
       "sha256": "56814bcf02f4f42a18d7ad01ddc41abf6b623432bcb12400884354498548b299",
