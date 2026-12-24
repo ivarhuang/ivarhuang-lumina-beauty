@@ -5,7 +5,7 @@ import SiteHeader from "../components/SiteHeader";
 
 /** Full-bleed background photo behind the About copy (the carousel was retired). */
 const ABOUT_PHOTO = {
-  src: "/about/product-grid.webp", // mobile (16:9)
+  src: "/about/product-grid-mobile.webp", // mobile (9:16, empty band across the middle for the copy)
   wideSrc: "/about/product-grid-wide.webp", // desktop (2.4:1)
   alt: "TERRAIN beauty device, U27 sunscreen and V34 serum shown alone and together against pink fluted glass",
 };
@@ -377,9 +377,9 @@ export default function AboutSection() {
             opacity: 0.22;
           }
 
-          /* mobile: frame the right-hand column (device + U27 + V34 above, U27 below) */
+          /* mobile: the 9:16 artwork; its empty middle band holds the centred copy */
           .taPhoto img.taPhotoMain {
-            object-position: 86% center;
+            object-position: center 50%;
           }
         }
 
@@ -479,18 +479,18 @@ export default function AboutSection() {
           }
 
           .taLabel {
-            margin-bottom: 14px;
+            margin-bottom: 9px;
           }
 
           .taCopy h1 {
-            margin-bottom: 14px;
+            margin-bottom: 9px;
             font-size: clamp(17px, 5vw, 22px);
             line-height: 1.36;
             letter-spacing: 0.13em;
           }
 
           .taScience {
-            padding-top: 14px;
+            padding-top: 9px;
           }
 
           .taMain::before {
