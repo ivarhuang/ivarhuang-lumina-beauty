@@ -30,7 +30,7 @@ export default function ShopShowcase({ cutouts }: { cutouts: string[] }) {
 
   return (
     <main id="shop" className={styles.page}>
-      <img className={styles.background} src="/shop/background.webp" alt="" fetchPriority="high" />
+      <div className={styles.background} />
 
       <SiteHeader active="shop" />
 
