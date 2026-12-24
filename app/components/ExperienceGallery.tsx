@@ -28,7 +28,7 @@ export default function ExperienceGallery() {
   /** the chosen filter; the wall follows once the leaving cards have faded */
   const [region, setRegion] = useState<RegionCode>("ALL");
   const [shownRegion, setShownRegion] = useState<RegionCode>("ALL");
-  const [opened, setOpened] = useState<{ kol: Kol; thumb: string } | null>(null);
+  const [opened, setOpened] = useState<{ kol: Kol; thumb: string; byPointer: boolean } | null>(null);
   const cards = useRef(new Map<string, HTMLButtonElement>());
   const previousRects = useRef<Map<string, DOMRect> | null>(null);
   const leaveTimer = useRef(0);
@@ -96,10 +96,8 @@ export default function ExperienceGallery() {
 
   return (
     <div className={styles.root}>
-      <div className={styles.intro}>
-        <p className={styles.eyebrow}>EXPERIENCE</p>
+      <header>
         <h1>Shared Rituals.</h1>
-        <p className={styles.lede}>Discover how creators across Asia shape their daily skincare rituals with TERRAIN.</p>
         <div className={styles.filters} role="group" aria-label="Creator regions">
           {REGION_ORDER.map((code) => (
             <button key={code} type="button" aria-pressed={region === code} onClick={() => selectRegion(code)}>
@@ -107,7 +105,7 @@ export default function ExperienceGallery() {
             </button>
           ))}
         </div>
-      </div>
+      </header>
 
       <ul className={styles.wall} aria-label="Demo creators">
         {shownKols.map((kol, index) => (
@@ -126,7 +124,11 @@ export default function ExperienceGallery() {
               aria-haspopup="dialog"
               aria-label={`View routine: ${kol.name}, ${kolPlace(kol)}, ${countryLabel(kol.region)}`}
               onClick={(event) =>
-                setOpened({ kol, thumb: event.currentTarget.querySelector("img")?.currentSrc ?? kol.avatar })
+                setOpened({
+                  kol,
+                  thumb: event.currentTarget.querySelector("img")?.currentSrc ?? kol.avatar,
+                  byPointer: event.detail > 0,
+                })
               }
             >
               <Image
@@ -151,6 +153,7 @@ export default function ExperienceGallery() {
           key={opened.kol.id}
           kol={opened.kol}
           thumb={opened.thumb}
+          byPointer={opened.byPointer}
           presets={presetLibrary.get(opened.kol.id) ?? []}
           getOrigin={getOrigin}
           onClosed={handleClosed}

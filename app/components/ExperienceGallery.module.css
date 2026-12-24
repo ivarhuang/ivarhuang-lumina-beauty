@@ -22,9 +22,9 @@
   --tracking: 0.17em;
   --gap: clamp(12px, 1.15vw, 22px);
   --radius: clamp(12px, 1.25vw, 22px);
-  /* the title block's height: columns 3 to 5 rise beside it */
-  --rise: clamp(200px, 16vw, 300px);
-  padding: 14px clamp(24px, 4.2vw, 64px) 0;
+  /* the lowest column starts this much below the highest one */
+  --drop: clamp(22px, 1.9vw, 36px);
+  padding: 4px clamp(24px, 4.2vw, 64px) 0;
   color: var(--ink);
   font-family: var(--serif);
   font-size: var(--small);
@@ -36,22 +36,9 @@
 
 .root :is(h1, p, ul) { margin: 0; padding: 0; }
 
-/* ---------------- title and filters: the width of two columns ---------------- */
-.intro {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  width: calc((100% - 4 * var(--gap)) / 5 * 2 + var(--gap));
-  min-height: var(--rise);
-}
-
-.eyebrow { display: flex; align-items: center; gap: 14px; }
-.eyebrow::after { content: ""; width: 52px; height: 1px; background: currentColor; }
-.intro h1 { margin-top: 12px; font-size: var(--title); font-weight: 400; line-height: 1.28; }
-.intro .lede { max-width: 32em; margin-top: 12px; }
-
-.filters { display: flex; margin: auto 0 10px; }
+/* ---------------- title and filters ---------------- */
+.root h1 { font-size: var(--title); font-weight: 400; line-height: 1.28; }
+.filters { display: flex; margin-bottom: 6px; }
 .filters button {
   position: relative;
   min-height: 44px;
@@ -94,14 +81,15 @@
   gap: var(--gap);
   list-style: none;
 }
-.root .wall { padding-bottom: calc(var(--rise) * 0.22 + 56px); }
+.root .wall { padding-bottom: calc(var(--drop) + 56px); }
 
-/* every column starts at its own height; the gaps stay equal */
-.wall li { position: relative; aspect-ratio: 1; }
-.wall li:nth-child(5n + 2) { top: calc(var(--rise) * 0.22); }
-.wall li:nth-child(5n + 3) { top: calc(var(--rise) * -0.52); }
-.wall li:nth-child(5n + 4) { top: calc(var(--rise) * -0.96); }
-.wall li:nth-child(5n) { top: calc(var(--rise) * -0.68); }
+/* every column starts at a slightly different height; the gaps stay equal */
+.wall li { position: relative; top: calc(var(--drop) * var(--step, 0)); aspect-ratio: 1; }
+.wall li:nth-child(5n + 1) { --step: 1; }
+.wall li:nth-child(5n + 2) { --step: 0.55; }
+.wall li:nth-child(5n + 3) { --step: 0.85; }
+.wall li:nth-child(5n + 4) { --step: 0; }
+.wall li:nth-child(5n) { --step: 0.7; }
 
 .card {
   position: relative;
@@ -150,14 +138,16 @@
 
 /* ---------------- tablets: three columns ---------------- */
 @media (max-width: 1100px) {
-  .root { --rise: 190px; }
-  .intro { width: 100%; }
   .filters button { padding: 0 16px; }
   .wall { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .root .wall { padding-bottom: 112px; }
-  .wall li:nth-child(n) { top: 0; }
-  .wall li:nth-child(3n + 2) { top: 56px; }
-  .wall li:nth-child(3n) { top: 24px; }
+  .wall li:nth-child(3n + 1) { --step: 1; }
+  .wall li:nth-child(3n + 2) { --step: 0; }
+  .wall li:nth-child(3n) { --step: 0.7; }
+}
+
+/* the shared header narrows its side margins here */
+@media (max-width: 900px) {
+  .root { padding-inline: 22px; }
 }
 
 /* ---------------- phones: two columns ---------------- */
@@ -168,18 +158,17 @@
     --tracking: 0.13em;
     --gap: 10px;
     --radius: 14px;
-    --rise: 0px;
-    padding: 22px 22px 0;
+    --drop: 18px;
+    padding: 14px 22px 0;
     line-height: 1.36;
   }
-  .filters { justify-content: space-between; margin: 16px 0 8px; }
+  .filters { justify-content: space-between; }
   .filters button { padding: 0 0 0 clamp(6px, 2.4vw, 12px); letter-spacing: 0.06em; }
   .filters span { margin-right: -0.06em; }
   .filters button[aria-pressed="true"] span { background-size: calc(100% - 0.06em) 1px; }
   .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .root .wall { padding-bottom: 76px; }
-  .wall li:nth-child(n) { top: 0; }
-  .wall li:nth-child(2n) { top: 36px; }
+  .wall li:nth-child(2n + 1) { --step: 0; }
+  .wall li:nth-child(2n) { --step: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {

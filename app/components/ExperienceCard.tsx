@@ -42,12 +42,14 @@ type Props = {
   kol: Kol;
   /** the picture already loaded on the wall, shown until the original arrives */
   thumb: string;
+  /** opened with a mouse or finger, not the keyboard */
+  byPointer: boolean;
   presets: Preset[];
   getOrigin: () => HTMLElement | null;
   onClosed: () => void;
 };
 
-export default function ExperienceCard({ kol, thumb, presets, getOrigin, onClosed }: Props) {
+export default function ExperienceCard({ kol, thumb, byPointer, presets, getOrigin, onClosed }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const scrimRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -100,8 +102,10 @@ export default function ExperienceCard({ kol, thumb, presets, getOrigin, onClose
       html.style.overflow = previous.overflow;
       body.style.paddingRight = previous.padding;
       dialog.close();
+      /* focus goes back to the wall card; after a click it must not stay highlighted */
+      if (byPointer) (document.activeElement as HTMLElement | null)?.blur();
     };
-  }, [run]);
+  }, [run, byPointer]);
 
   const close = useCallback(() => {
     if (closing.current) return;
