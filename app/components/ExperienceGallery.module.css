@@ -91,6 +91,13 @@
 .wall li:nth-child(5n + 4) { --step: 0; }
 .wall li:nth-child(5n) { --step: 0.7; }
 
+/* opening motion (useWallIntro.ts): hidden until the columns can start, then
+   photos rolling past the top edge are cut off below the filters */
+.wall[data-intro] { clip-path: inset(0 -100vw 0 -100vw); pointer-events: none; }
+.wall[data-intro="waiting"] { opacity: 0; animation: wallShow 0.4s 4s forwards; }
+.wall[data-intro="playing"] { animation: wallShow 0.6s ease; }
+@keyframes wallShow { from { opacity: 0; } to { opacity: 1; } }
+
 .card {
   position: relative;
   display: block;
@@ -174,4 +181,5 @@
 @media (prefers-reduced-motion: reduce) {
   .caption,
   .filters span { transition: none; }
+  .wall[data-intro] { opacity: 1; animation: none; }
 }

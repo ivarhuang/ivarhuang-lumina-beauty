@@ -6,6 +6,7 @@ import ExperienceCard from "./ExperienceCard";
 import { KOLS, OFFICIAL_PRESETS, REGION_ORDER, kolPlace, type Kol, type RegionCode } from "./experienceData";
 import { countryLabel } from "./kolPlacement";
 import { buildPresetLibrary } from "./presetGenerator";
+import { useWallIntro } from "./useWallIntro";
 import styles from "./ExperienceGallery.module.css";
 
 const EASE = "cubic-bezier(0.22, 0.7, 0.2, 1)";
@@ -32,12 +33,15 @@ export default function ExperienceGallery() {
   const cards = useRef(new Map<string, HTMLButtonElement>());
   const previousRects = useRef<Map<string, DOMRect> | null>(null);
   const leaveTimer = useRef(0);
+  const wallRef = useRef<HTMLUListElement>(null);
+  const { phase, endIntro } = useWallIntro(wallRef);
   const presetLibrary = useMemo(() => buildPresetLibrary(KOLS, OFFICIAL_PRESETS), []);
 
   const shownKols = shownRegion === "ALL" ? MIXED_KOLS : MIXED_KOLS.filter((kol) => kol.region === shownRegion);
 
   const selectRegion = (next: RegionCode) => {
     if (next === region) return;
+    endIntro();
     window.clearTimeout(leaveTimer.current);
     setRegion(next);
 
@@ -107,7 +111,7 @@ export default function ExperienceGallery() {
         </div>
       </header>
 
-      <ul className={styles.wall} aria-label="Demo creators">
+      <ul ref={wallRef} className={styles.wall} data-intro={phase === "done" ? undefined : phase} aria-label="Demo creators">
         {shownKols.map((kol, index) => (
           <li key={kol.id}>
             <button
@@ -123,13 +127,14 @@ export default function ExperienceGallery() {
               data-open={openedId === kol.id || undefined}
               aria-haspopup="dialog"
               aria-label={`View routine: ${kol.name}, ${kolPlace(kol)}, ${countryLabel(kol.region)}`}
-              onClick={(event) =>
+              onClick={(event) => {
+                endIntro();
                 setOpened({
                   kol,
                   thumb: event.currentTarget.querySelector("img")?.currentSrc ?? kol.avatar,
                   byPointer: event.detail > 0,
-                })
-              }
+                });
+              }}
             >
               <Image
                 src={kol.avatar}
