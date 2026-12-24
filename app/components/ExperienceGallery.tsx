@@ -34,18 +34,19 @@ export default function ExperienceGallery() {
   const previousRects = useRef<Map<string, DOMRect> | null>(null);
   const leaveTimer = useRef(0);
   const wallRef = useRef<HTMLUListElement>(null);
-  const { phase, endIntro } = useWallIntro(wallRef);
+  const { phase, endIntro, pauseIntro, resumeIntro } = useWallIntro(wallRef);
   const presetLibrary = useMemo(() => buildPresetLibrary(KOLS, OFFICIAL_PRESETS), []);
 
   const shownKols = shownRegion === "ALL" ? MIXED_KOLS : MIXED_KOLS.filter((kol) => kol.region === shownRegion);
 
   const selectRegion = (next: RegionCode) => {
     if (next === region) return;
-    endIntro();
+    pauseIntro();
     window.clearTimeout(leaveTimer.current);
     setRegion(next);
 
     if (reducedMotion()) {
+      endIntro();
       setShownRegion(next);
       return;
     }
@@ -65,6 +66,7 @@ export default function ExperienceGallery() {
 
     leaveTimer.current = window.setTimeout(() => {
       previousRects.current = new Map([...cards.current].map(([id, card]) => [id, card.getBoundingClientRect()]));
+      endIntro();
       setShownRegion(next);
     }, leaving ? LEAVE_MS : 0);
   };
@@ -96,7 +98,10 @@ export default function ExperienceGallery() {
 
   const openedId = opened?.kol.id;
   const getOrigin = useCallback(() => (openedId ? cards.current.get(openedId) ?? null : null), [openedId]);
-  const handleClosed = useCallback(() => setOpened(null), []);
+  const handleClosed = useCallback(() => {
+    setOpened(null);
+    resumeIntro();
+  }, [resumeIntro]);
 
   return (
     <div className={styles.root}>
@@ -128,7 +133,7 @@ export default function ExperienceGallery() {
               aria-haspopup="dialog"
               aria-label={`View routine: ${kol.name}, ${kolPlace(kol)}, ${countryLabel(kol.region)}`}
               onClick={(event) => {
-                endIntro();
+                pauseIntro();
                 setOpened({
                   kol,
                   thumb: event.currentTarget.querySelector("img")?.currentSrc ?? kol.avatar,
