@@ -2755,3 +2755,47 @@ a {
     font-size: 10.5px;
   }
 }
+
+/* ==================================================
+   ABOUT OPENING FILM (computers only, see app/about/useAboutIntro.ts)
+   Kept here, not in the page's styled-jsx, because it must apply to the first
+   paint and styled-jsx rules only arrive with the page's JavaScript.
+================================================== */
+.taIntro {
+  display: none;
+}
+
+@media (min-width: 701px) {
+  .terrainAbout[data-intro="playing"] {
+    position: relative;
+    flex: 1 0 auto;
+    overflow: hidden;
+    background: #0b0907;
+  }
+
+  .terrainAbout[data-intro] .taIntro {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: #0b0907;
+  }
+
+  .terrainAbout[data-intro="playing"] .taPhoto {
+    opacity: 1;
+  }
+
+  .terrainAbout[data-intro="playing"] .taMain {
+    opacity: 0;
+  }
+
+  .terrainAbout[data-intro="ending"] .taIntro {
+    opacity: 0;
+  }
+
+  .terrainAbout[data-intro="ending"] :is(.taIntro, .taPhoto, .taMain) {
+    transition: opacity 1.2s ease;
+  }
+}

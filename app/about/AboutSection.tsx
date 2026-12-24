@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import SiteHeader from "../components/SiteHeader";
+import { introScript, useAboutIntro } from "./useAboutIntro";
 
 /** Full-bleed background photo behind the About copy (the carousel was retired). */
 const ABOUT_PHOTO = {
@@ -22,13 +23,24 @@ export default function AboutSection() {
     if (photoRef.current?.complete) setPhotoReady(true);
   }, []);
 
+  // computers only: the brand film plays once, then the page returns to normal
+  const pageRef = useRef<HTMLElement | null>(null);
+  const introRef = useRef<HTMLVideoElement | null>(null);
+  useAboutIntro(pageRef, introRef);
+
   return (
     <>
       <main className="site">
         <section id="about" className="section aboutTypographySection">
           <SiteHeader active="about" />
 
-          <main className="terrainAbout">
+          <main ref={pageRef} className="terrainAbout" suppressHydrationWarning>
+            {/* text/plain in the browser: React warns about rendering executable scripts there */}
+            <script
+              type={typeof window === "undefined" ? "text/javascript" : "text/plain"}
+              suppressHydrationWarning
+              dangerouslySetInnerHTML={{ __html: introScript }}
+            />
             <figure className="taPhoto">
               <link rel="preload" as="image" href={ABOUT_PHOTO.wideSrc} media="(min-width: 701px)" fetchPriority="high" />
               <link rel="preload" as="image" href={ABOUT_PHOTO.src} media="(max-width: 700px)" fetchPriority="high" />
@@ -47,6 +59,8 @@ export default function AboutSection() {
                   onLoad={() => setPhotoReady(true)}
                 />
               </picture>
+              {/* inside the figure, so the page's light effects keep flowing over the film */}
+              <video ref={introRef} className="taIntro" muted playsInline preload="none" aria-hidden="true" tabIndex={-1} />
             </figure>
 
             <div className="taWater" aria-hidden="true">
