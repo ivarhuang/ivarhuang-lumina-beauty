@@ -2485,8 +2485,8 @@ a {
 }
 
 #technology > .siteHeader {
-  /* EXPERIENCE: same blush surface as the page below */
-  background: #f4e6e1;
+  /* EXPERIENCE: the page background runs behind the header */
+  background: transparent;
 }
 
 #technology > .siteHeader + * > :first-child {

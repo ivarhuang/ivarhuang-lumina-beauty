@@ -1,0 +1,188 @@
+/* ======================================================================
+   EXPERIENCE: staggered creator wall.
+   TYPE is the site rule (HOME first slide): Instrument Serif 400, uppercase,
+   0.17em tracking (0.13em on phones), 1.28 line height, no italics.
+   ====================================================================== */
+.page {
+  min-height: 100svh;
+  background:
+    radial-gradient(ellipse 90% 700px at 12% 0, rgba(255, 249, 246, 0.75), transparent),
+    radial-gradient(ellipse 80% 900px at 90% 100%, rgba(236, 205, 198, 0.6), transparent),
+    #f4e6e1;
+}
+
+.root {
+  --ink: #2c211d;
+  --muted: #7d6a63;
+  --line: rgba(120, 82, 72, 0.32);
+  --accent: #93524c;
+  --serif: "Instrument Serif", "Instrument Serif Fallback", Georgia, serif;
+  --title: clamp(28px, 2.25vw, 44px);
+  --small: clamp(12px, 0.9vw, 16px);
+  --tracking: 0.17em;
+  --gap: clamp(12px, 1.15vw, 22px);
+  --radius: clamp(12px, 1.25vw, 22px);
+  /* the title block's height: columns 3 to 5 rise beside it */
+  --rise: clamp(200px, 16vw, 300px);
+  padding: 14px clamp(24px, 4.2vw, 64px) 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: var(--small);
+  font-weight: 400;
+  line-height: 1.28;
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+}
+
+.root :is(h1, p, ul) { margin: 0; padding: 0; }
+
+/* ---------------- title and filters: the width of two columns ---------------- */
+.intro {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: calc((100% - 4 * var(--gap)) / 5 * 2 + var(--gap));
+  min-height: var(--rise);
+}
+
+.eyebrow { display: flex; align-items: center; gap: 14px; }
+.eyebrow::after { content: ""; width: 52px; height: 1px; background: currentColor; }
+.intro h1 { margin-top: 12px; font-size: var(--title); font-weight: 400; line-height: 1.28; }
+.intro .lede { max-width: 32em; margin-top: 12px; }
+
+.filters { display: flex; margin: auto 0 10px; }
+.filters button {
+  position: relative;
+  min-height: 44px;
+  padding: 0 clamp(7px, 0.95vw, 18px);
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  letter-spacing: 0.12em;
+  text-transform: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.filters button:first-child { padding-left: 0; }
+.filters button + button::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 1px;
+  height: 12px;
+  margin-top: -8px;
+  background: var(--line);
+}
+/* same selected line as the SHOP selector */
+.filters span {
+  display: inline-block;
+  margin-right: -0.12em;
+  padding-bottom: 5px;
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+  transition: background-size 400ms ease;
+}
+.filters button[aria-pressed="true"] { color: var(--accent); }
+.filters button[aria-pressed="true"] span { background-size: calc(100% - 0.12em) 1px; }
+
+/* ---------------- wall ---------------- */
+.wall {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--gap);
+  list-style: none;
+}
+.root .wall { padding-bottom: calc(var(--rise) * 0.22 + 56px); }
+
+/* every column starts at its own height; the gaps stay equal */
+.wall li { position: relative; aspect-ratio: 1; }
+.wall li:nth-child(5n + 2) { top: calc(var(--rise) * 0.22); }
+.wall li:nth-child(5n + 3) { top: calc(var(--rise) * -0.52); }
+.wall li:nth-child(5n + 4) { top: calc(var(--rise) * -0.96); }
+.wall li:nth-child(5n) { top: calc(var(--rise) * -0.68); }
+
+.card {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius);
+  background: #ead3ca;
+  color: #fff;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  text-transform: inherit;
+  cursor: pointer;
+}
+.card img { object-fit: cover; }
+/* its photo is in the opened card meanwhile */
+.card[data-open] { opacity: 0; }
+
+.caption {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 3px;
+  padding: clamp(12px, 1.15vw, 22px);
+  background: linear-gradient(rgba(44, 33, 29, 0.06) 30%, rgba(44, 33, 29, 0.62));
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+.captionName { font-size: clamp(16px, 1.3vw, 24px); }
+.captionLink { margin-top: 7px; padding-bottom: 3px; border-bottom: 1px solid currentColor; }
+
+.card:focus-visible .caption { opacity: 1; }
+@media (hover: hover) {
+  .card:hover .caption { opacity: 1; }
+}
+
+.card:focus-visible,
+.filters button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* ---------------- tablets: three columns ---------------- */
+@media (max-width: 1100px) {
+  .root { --rise: 190px; }
+  .intro { width: 100%; }
+  .filters button { padding: 0 16px; }
+  .wall { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .root .wall { padding-bottom: 112px; }
+  .wall li:nth-child(n) { top: 0; }
+  .wall li:nth-child(3n + 2) { top: 56px; }
+  .wall li:nth-child(3n) { top: 24px; }
+}
+
+/* ---------------- phones: two columns ---------------- */
+@media (max-width: 700px) {
+  .root {
+    --title: clamp(17px, 5vw, 22px);
+    --small: 11px;
+    --tracking: 0.13em;
+    --gap: 10px;
+    --radius: 14px;
+    --rise: 0px;
+    padding: 22px 22px 0;
+    line-height: 1.36;
+  }
+  .filters { justify-content: space-between; margin: 16px 0 8px; }
+  .filters button { padding: 0 0 0 clamp(6px, 2.4vw, 12px); letter-spacing: 0.06em; }
+  .filters span { margin-right: -0.06em; }
+  .filters button[aria-pressed="true"] span { background-size: calc(100% - 0.06em) 1px; }
+  .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .root .wall { padding-bottom: 76px; }
+  .wall li:nth-child(n) { top: 0; }
+  .wall li:nth-child(2n) { top: 36px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caption,
+  .filters span { transition: none; }
+}
