@@ -63,7 +63,7 @@
 }
 
 .fade[data-active] {
-  opacity: 1;
+  opacity: var(--shown, 1);
   visibility: visible;
   transition: opacity 200ms ease 200ms, visibility 0s 200ms;
 }

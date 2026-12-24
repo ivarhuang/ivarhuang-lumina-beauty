@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { useCart } from "../components/CartProvider";
 import { formatPrice, shopProducts } from "../components/cartData";
 import SiteHeader from "../components/SiteHeader";
@@ -44,6 +44,7 @@ export default function ShopShowcase({ cutouts }: { cutouts: string[] }) {
                 data-active={index === current || undefined}
                 src={`/shop/${item.cutout}`}
                 alt={item.name}
+                style={{ "--shown": item.cutoutOpacity } as CSSProperties}
               />
             ) : null,
           )}

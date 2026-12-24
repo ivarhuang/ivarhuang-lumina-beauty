@@ -10,6 +10,8 @@ export type ShopProduct = {
   image: string;
   /** transparent cut-out on the SHOP page: public/shop/<cutout> */
   cutout: string;
+  /** opacity of the cut-out on the SHOP page, 1 when left out */
+  cutoutOpacity?: number;
   price: number | null;
 };
 
@@ -25,6 +27,7 @@ export const shopProducts: readonly ShopProduct[] = [
       "Personalized beauty technology, designed to complement your daily skincare ritual.",
     image: "/shop-v4-device.webp",
     cutout: "beauty-device.webp",
+    cutoutOpacity: 0.95,
     price: null,
   },
   {
