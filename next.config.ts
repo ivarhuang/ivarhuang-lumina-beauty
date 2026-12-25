@@ -5,8 +5,8 @@ const nextConfig: NextConfig = {
   experimental: {
     agentFeedback: true,
   },
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Off for Cloudflare: OpenNext does not fully support Cache Components yet.
+  cacheComponents: false,
   turbopack: {
     rules: {
       // Keep Tailwind's transform scoped to the global stylesheet so that

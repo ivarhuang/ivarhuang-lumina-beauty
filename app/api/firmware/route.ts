@@ -1,5 +1,5 @@
 const MANIFEST_URL =
-  "https://api.github.com/repos/ivarhuang/ivarhuang-lumina-beauty/contents/firmware/latest.json";
+  "https://raw.githubusercontent.com/ivarhuang/ivarhuang-lumina-beauty/main/firmware/latest.json";
 
 type FirmwareRelease = {
   version: string;
