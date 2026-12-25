@@ -4,5 +4,10 @@
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
-  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" }
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "terrainofficial.com", "custom_domain": true },
+    { "pattern": "www.terrainofficial.com", "custom_domain": true }
+  ]
 }
